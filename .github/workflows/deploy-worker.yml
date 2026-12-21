@@ -55,7 +55,29 @@ jobs:
       - name: "Smoke test"
         env:
           URL: ${{ steps.deploy.outputs.url }}
+          APP_KEY: ${{ secrets.HUB_APP_KEY }}
         run: |
           sleep 5
           curl -fsS "$URL/health"
           echo
+          sign() { # sign <path> -> prints "-H X-Orbit-Ts:.. -H X-Orbit-Sig:.."
+            ts=$(date +%s)
+            sig=$(printf 'GET\n%s\n%s' "$1" "$ts" | openssl dgst -sha256 -hmac "$APP_KEY" -r | cut -d' ' -f1)
+            echo "-H X-Orbit-Ts:$ts -H X-Orbit-Sig:$sig"
+          }
+          if [ -n "$APP_KEY" ]; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/hub.json")
+            [ "$code" = "401" ] || { echo "::error::/hub.json without signature returned $code (expected 401)"; exit 1; }
+            echo "unsigned /hub.json -> 401 (ok)"
+          fi
+          # shellcheck disable=SC2046
+          curl -fsS $(sign /hub.json) "$URL/hub.json" -o hub.json
+          python3 -c "import json;d=json.load(open('hub.json'));print('hub.json ok, apps:',[a['id'] for a in d['apps']])"
+          # shellcheck disable=SC2046
+          curl -fsS $(sign /stats) "$URL/stats"; echo
+          tag=$(python3 -c "import json;d=json.load(open('hub.json'));a=[x for x in d['apps'] if x['id']=='files'][0];print(a['latest']['tag'])")
+          file=$(python3 -c "import json;d=json.load(open('hub.json'));a=[x for x in d['apps'] if x['id']=='files'][0];print(a['latest']['build']['fileName'])")
+          # shellcheck disable=SC2046
+          code=$(curl -s -o /dev/null -w '%{http_code}' $(sign "/dl/$tag/$file") "$URL/dl/$tag/$file")
+          [ "$code" = "302" ] || { echo "::error::/dl/$tag/$file returned $code (expected 302)"; exit 1; }
+          echo "/dl/$tag/$file -> 302 (ok)"
