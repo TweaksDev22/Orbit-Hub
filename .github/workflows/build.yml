@@ -84,7 +84,7 @@ jobs:
         with:
           name: orbit-hub
           path: out/
-          retention-days: 3
+          retention-days: 1
 
       - name: "GitHub Release"
         if: env.PUBLISH == 'true'
