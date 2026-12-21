@@ -1,0 +1,24 @@
+name: "Remove non-Hub releases"
+permissions:
+  contents: write
+
+# One-off housekeeping: deletes every GitHub Release (and its tag) of this repository whose tag does
+# not start with "hub-". The other Orbit apps are distributed only through the private channel.
+on:
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Delete releases and tags"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("hub-") | not) | .tag_name' | while read -r tag; do
+            echo "Deleting release $tag"
+            gh release delete "$tag" --repo "$REPO" --yes --cleanup-tag
+          done
+          echo "Remaining:"; gh release list --repo "$REPO"

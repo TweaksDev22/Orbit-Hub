@@ -1,0 +1,11 @@
+# Orbit channel worker: the only door to the private orbit-channel repository.
+# Deployed by .github/workflows/deploy-worker.yml; secrets GITHUB_TOKEN and APP_KEY are set there.
+name = "orbit-hub"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[vars]
+CHANNEL_REPO = "TweaksDev22/orbit-channel"
+# Seconds a signed request stays valid (clock skew allowance).
+SIGNATURE_WINDOW = "600"

@@ -1,0 +1,198 @@
+<resources>
+    <string name="app_name">Orbit Hub</string>
+    <string name="by_developer">من تطوير %1$s</string>
+    <string name="made_by">صُنع بـ 🪐 بواسطة %1$s</string>
+    <string name="hero_caption">Orbit Hub · من تطوير %1$s</string>
+
+    <!-- Intro -->
+    <string name="intro_pitch">كل تطبيقات Orbit في مكان واحد: ثبّتها وحدّثها وتأكد من توقيعها.</string>
+    <string name="intro_start">ابدأ</string>
+    <string name="language_system">لغة النظام</string>
+
+    <!-- Common actions -->
+    <string name="action_install">تثبيت</string>
+    <string name="action_update">تحديث</string>
+    <string name="action_open">فتح</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_dismiss">إخفاء</string>
+    <string name="cd_more">خيارات إضافية</string>
+    <string name="cd_back">رجوع</string>
+
+    <!-- Status -->
+    <string name="status_not_installed">غير مثبّت</string>
+    <string name="status_update">يوجد تحديث</string>
+    <string name="status_up_to_date">محدّث</string>
+    <string name="offline_cached">بدون اتصال، تُعرض النسخة المحفوظة</string>
+    <string name="version_latest">الأحدث %1$s</string>
+    <string name="version_update">المثبّت %1$s · المتوفر %2$s</string>
+    <string name="version_installed">المثبّت %1$s</string>
+    <string name="downloads_count">%1$s تنزيل</string>
+    <string name="count_thousands">%1$s ألف</string>
+    <string name="count_millions">%1$s مليون</string>
+
+    <!-- Tasks -->
+    <string name="task_downloading">جارٍ التنزيل %1$d%% · %2$s من %3$s</string>
+    <string name="task_verifying">جارٍ التحقق من الملف والتوقيع…</string>
+    <string name="task_installing">جارٍ التثبيت…</string>
+    <string name="task_failed">حدث خطأ ما</string>
+    <string name="task_done">تم التثبيت</string>
+
+    <!-- Home -->
+    <string name="section_core">الأساسية</string>
+    <string name="section_tools">الأدوات</string>
+    <string name="section_hub">المركز</string>
+    <plurals name="hero_apps">
+        <item quantity="zero">%d تطبيقات</item>
+        <item quantity="one">تطبيق واحد</item>
+        <item quantity="two">تطبيقان</item>
+        <item quantity="few">%d تطبيقات</item>
+        <item quantity="many">%d تطبيقًا</item>
+        <item quantity="other">%d تطبيق</item>
+    </plurals>
+    <plurals name="hero_installed">
+        <item quantity="zero">%d مثبّت</item>
+        <item quantity="one">%d مثبّت</item>
+        <item quantity="two">%d مثبّت</item>
+        <item quantity="few">%d مثبّتة</item>
+        <item quantity="many">%d مثبّتًا</item>
+        <item quantity="other">%d مثبّت</item>
+    </plurals>
+    <plurals name="hero_updates">
+        <item quantity="zero">لا تحديثات</item>
+        <item quantity="one">تحديث واحد</item>
+        <item quantity="two">تحديثان</item>
+        <item quantity="few">%d تحديثات</item>
+        <item quantity="many">%d تحديثًا</item>
+        <item quantity="other">%d تحديث</item>
+    </plurals>
+    <string name="hero_checked">آخر فحص %1$s</string>
+    <string name="hero_catalog_date">الفهرس بتاريخ %1$s</string>
+    <string name="error_title">تعذّر تحميل الفهرس</string>
+    <string name="install_all_title">ثبّت كل شيء</string>
+    <plurals name="install_all_body">
+        <item quantity="zero">كل التطبيقات الأساسية موجودة.</item>
+        <item quantity="one">تطبيق أساسي واحد ناقص. تُثبَّت الخدمات ثم المرافق ثم المدير واحدًا تلو الآخر.</item>
+        <item quantity="two">تطبيقان أساسيان ناقصان. تُثبَّت الخدمات ثم المرافق ثم المدير واحدًا تلو الآخر.</item>
+        <item quantity="few">%d تطبيقات أساسية ناقصة. تُثبَّت الخدمات ثم المرافق ثم المدير واحدًا تلو الآخر.</item>
+        <item quantity="many">%d تطبيقًا أساسيًا ناقصًا. تُثبَّت الخدمات ثم المرافق ثم المدير واحدًا تلو الآخر.</item>
+        <item quantity="other">%d تطبيق أساسي ناقص. تُثبَّت الخدمات ثم المرافق ثم المدير واحدًا تلو الآخر.</item>
+    </plurals>
+    <string name="install_all_action">تثبيت الكل</string>
+    <string name="share_body">%1$s %2$s — %3$s</string>
+
+    <!-- Card menu -->
+    <string name="menu_details">التفاصيل</string>
+    <string name="menu_report">بلاغ عن مشكلة</string>
+    <string name="menu_uninstall">إلغاء التثبيت</string>
+    <string name="menu_share">مشاركة الرابط</string>
+    <string name="menu_copy_sha">نسخ SHA-256</string>
+
+    <!-- Details -->
+    <string name="details_title">التفاصيل</string>
+    <string name="details_missing">هذا التطبيق غير موجود في الفهرس.</string>
+    <string name="details_what_it_does">ماذا يفعل</string>
+    <string name="details_features">المزايا</string>
+    <string name="details_specs">المواصفات</string>
+    <string name="details_permissions">الأذونات</string>
+    <string name="details_whats_new">الجديد في %1$s</string>
+    <string name="details_history">سجل الإصدارات</string>
+    <plurals name="details_history_more">
+        <item quantity="zero">لا إصدارات أقدم</item>
+        <item quantity="one">عرض إصدار واحد أقدم</item>
+        <item quantity="two">عرض إصدارين أقدم</item>
+        <item quantity="few">عرض %d إصدارات أقدم</item>
+        <item quantity="many">عرض %d إصدارًا أقدم</item>
+        <item quantity="other">عرض %d إصدار أقدم</item>
+    </plurals>
+    <string name="spec_package">الحزمة</string>
+    <string name="spec_version">أحدث إصدار</string>
+    <string name="spec_version_value">%1$s (%2$d)</string>
+    <string name="spec_installed">الإصدار المثبّت</string>
+    <string name="spec_size">حجم التنزيل</string>
+    <string name="spec_min_android">أقل إصدار أندرويد</string>
+    <string name="spec_released">تاريخ الإصدار</string>
+    <string name="spec_downloads">التنزيلات</string>
+    <string name="spec_developer">المطوّر</string>
+    <string name="spec_signer">شهادة التوقيع</string>
+    <string name="spec_verified">موثّق: التطبيق المثبّت يحمل هذه الشهادة</string>
+    <string name="android_version">أندرويد %1$s</string>
+    <string name="android_api">أندرويد API %1$d</string>
+
+    <!-- Setup guide -->
+    <string name="setup_title">دليل الإعداد</string>
+    <string name="setup_intro">Orbit يقدّم للتطبيقات المعدّلة خدمات Google التي تحتاجها: تسجيل الدخول، والإشعارات الفورية، والموقع، والخرائط. بدون روت ولا ROM معدّل، ويُثبَّت بجانب خدمات Google Play.</string>
+    <string name="setup_step1_title">ثبّت التطبيقات الأساسية بالترتيب</string>
+    <string name="setup_step1_body">ثبّت **Orbit Services** أولًا، ثم **Orbit Companion**، ثم **Orbit Manager**. المركز يقوم بذلك عنك واحدًا تلو الآخر.</string>
+    <string name="setup_step2_title">افحص صحة Orbit</string>
+    <string name="setup_step2_body">افتح Orbit Services وادخل **صحة Orbit**، واضغط على أي بند غير أخضر لإصلاحه: الحساب والإشعارات والبطارية والأذونات.</string>
+    <string name="setup_step3_title">أضف حساب Google</string>
+    <string name="setup_step3_body">في Orbit Services افتح **الحسابات** وأضف حساب Google. التطبيقات المعدّلة ستستخدمه لتسجيل الدخول.</string>
+    <string name="setup_step4_title">عدّل تطبيقًا بـ Orbit Manager</string>
+    <string name="setup_step4_body">افتح Orbit Manager، واختر تطبيقًا مثل يوتيوب أو تيك توك وعدّله. كل تطبيق معدّل يرتبط بـ Orbit فقط.</string>
+    <string name="setup_step5_title">حتى لا تتوقف الإشعارات</string>
+    <string name="setup_step5_body">اسمح لـ Orbit بتجاهل **تحسين البطارية** عندما يطلبه الإشعار الثابت، ثم اتبع ملاحظة جهازك بالأسفل.</string>
+    <string name="setup_core_ready">كل التطبيقات الأساسية مثبّتة ومحدّثة.</string>
+    <string name="setup_install_app">تثبيت %1$s</string>
+    <string name="setup_open_app">فتح %1$s</string>
+    <string name="setup_notifications_title">ملاحظات حسب الجهاز</string>
+    <string name="setup_vendor_huawei">هواوي / HarmonyOS</string>
+    <string name="setup_vendor_huawei_body">الإعدادات ← التطبيقات ← Orbit (أو 卓易通) ← **تشغيل التطبيقات**. أوقف الإدارة التلقائية، ثم فعّل التشغيل التلقائي والتشغيل الثانوي والتشغيل في الخلفية.</string>
+    <string name="setup_vendor_xiaomi">شاومي</string>
+    <string name="setup_vendor_xiaomi_body">فعّل **التشغيل التلقائي** واختر **بلا قيود** في توفير البطارية.</string>
+    <string name="setup_vendor_samsung">سامسونج</string>
+    <string name="setup_vendor_samsung_body">أضف Orbit إلى **التطبيقات التي لا تنام أبدًا**.</string>
+    <string name="setup_vendor_recents">التطبيقات الأخيرة</string>
+    <string name="setup_vendor_recents_body">اقفل Orbit في قائمة التطبيقات الأخيرة (اسحب البطاقة للأسفل واضغط القفل).</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">السمة</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="settings_palette">الألوان</string>
+    <string name="palette_orbit">Orbit</string>
+    <string name="palette_nebula">سديم</string>
+    <string name="palette_emerald">زمرّدي</string>
+    <string name="palette_sunset">غروب</string>
+    <string name="palette_ocean">محيط</string>
+    <string name="palette_mono">أحادي</string>
+    <string name="settings_downloads">التنزيل والتحديثات</string>
+    <string name="settings_wifi_only">التنزيل عبر Wi-Fi فقط</string>
+    <string name="settings_wifi_only_sub">تنتظر عمليات التثبيت حتى تتصل بشبكة Wi-Fi.</string>
+    <string name="settings_auto_check">التحقق من التحديثات تلقائيًا</string>
+    <string name="settings_auto_check_sub">يبحث عن إصدارات جديدة كل 12 ساعة تقريبًا.</string>
+    <string name="settings_notify">إشعارات التحديثات</string>
+    <string name="settings_notify_sub">إشعار واحد لكل تطبيق عند توفر إصدار أحدث.</string>
+    <string name="settings_huawei">تفضيل نسخ هواوي</string>
+    <string name="settings_huawei_on_sub">هذا الجهاز يحصل على نسخ هواوي.</string>
+    <string name="settings_huawei_off_sub">هذا الجهاز يحصل على النسخ العادية.</string>
+    <string name="huawei_auto">تلقائي</string>
+    <string name="huawei_on">مفعّل</string>
+    <string name="huawei_off">متوقف</string>
+    <string name="settings_more">المزيد</string>
+
+    <!-- About -->
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_version">الإصدار %1$s (%2$d)</string>
+    <string name="about_check_update">التحقق من تحديث المركز</string>
+    <string name="about_developer">المطوّر</string>
+    <string name="about_developer_body">Orbit Services وOrbit Companion وOrbit Manager وOrbit Files وهذا المركز من تطوير TweaksDev22.</string>
+    <string name="about_github">حساب GitHub</string>
+    <string name="about_repo">مستودع Orbit Hub</string>
+    <string name="about_fingerprint">شهادة التوقيع</string>
+    <string name="about_fingerprint_body">بصمة SHA-256 للشهادة التي وُقّعت بها نسخة المركز هذه.</string>
+    <string name="about_fingerprint_unknown">غير معروفة</string>
+    <string name="about_feedback">ملاحظاتك</string>
+    <string name="about_report_hub">بلاغ عن مشكلة في Orbit Hub</string>
+    <string name="about_suggest">اقتراح ميزة</string>
+    <string name="about_licenses">Orbit Hub مفتوح المصدر برخصة Apache 2.0. Orbit Services وCompanion مبنيان على microG GmsCore (Apache 2.0)، وOrbit Manager مبني على ReVanced Manager مع محرك Morphe (GPLv3). Orbit مشروع مستقل غير تابع لشركة Google ولا مدعوم منها.</string>
+
+    <!-- Install permission -->
+    <string name="install_permission_title">السماح بتثبيت التطبيقات</string>
+    <string name="install_permission_body">يحتاج أندرويد إذنك قبل أن يتمكن %1$s من تثبيت التطبيقات. فعّل "السماح من هذا المصدر" في الشاشة التالية ثم عُد.</string>
+    <string name="install_permission_allow">فتح الإعدادات</string>
+</resources>

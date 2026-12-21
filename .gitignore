@@ -1,0 +1,15 @@
+# Build output
+.gradle/
+build/
+.kotlin/
+local.properties
+.idea/
+*.iml
+
+# APKs are ignored everywhere except the published releases/ folder
+*.apk
+*.aab
+
+# Local signing material (never commit)
+signing/
+*.jks

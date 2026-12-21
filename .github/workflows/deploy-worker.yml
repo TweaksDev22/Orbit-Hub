@@ -1,0 +1,61 @@
+name: "Deploy channel worker"
+permissions:
+  contents: read
+
+# Deploys channel-worker/ to Cloudflare Workers and pushes its secrets from this repository's
+# secrets, so no token is ever stored in the code. Required secrets: CLOUDFLARE_API_TOKEN,
+# CLOUDFLARE_ACCOUNT_ID, CHANNEL_TOKEN (GitHub fine-grained token, Contents: read-only on
+# orbit-channel) and HUB_APP_KEY (shared with the Hub build).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["channel-worker/**", ".github/workflows/deploy-worker.yml"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: channel-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: "Check secrets"
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHANNEL_TOKEN: ${{ secrets.CHANNEL_TOKEN }}
+        run: |
+          [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ] || { echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (Settings → Secrets and variables → Actions)."; exit 1; }
+          [ -n "$CHANNEL_TOKEN" ] || { echo "::error::Add CHANNEL_TOKEN (fine-grained token, Contents: read-only on orbit-channel)."; exit 1; }
+      - name: "Deploy"
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 deploy | tee deploy.log
+          URL="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)"
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "### Channel worker" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed to: $URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: "Push secrets"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHANNEL_TOKEN: ${{ secrets.CHANNEL_TOKEN }}
+          HUB_APP_KEY: ${{ secrets.HUB_APP_KEY }}
+        run: |
+          printf '%s' "$CHANNEL_TOKEN" | npx --yes wrangler@3 secret put GITHUB_TOKEN
+          if [ -n "$HUB_APP_KEY" ]; then printf '%s' "$HUB_APP_KEY" | npx --yes wrangler@3 secret put APP_KEY
+          else echo "::warning::HUB_APP_KEY is not set: the worker accepts unsigned requests until it is."; fi
+      - name: "Smoke test"
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          sleep 5
+          curl -fsS "$URL/health"
+          echo
