@@ -1,0 +1,30 @@
+name: "Feature request / اقتراح ميزة"
+description: "An idea for one of the Orbit apps. / فكرة لأحد تطبيقات Orbit."
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: "App / التطبيق"
+      options:
+        - "services — Orbit Services / خدمات Orbit"
+        - "companion — Orbit Companion / مرافق Orbit"
+        - "manager — Orbit Manager"
+        - "files — Orbit Files / ملفات Orbit"
+        - "hub — Orbit Hub"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "The idea / الفكرة"
+      description: "What should the app do, and why would it help? / ماذا يجب أن يفعل التطبيق، ولماذا سيفيد؟"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "How do you do it today? (optional) / كيف تفعل ذلك اليوم؟ (اختياري)"
+    validations:
+      required: false

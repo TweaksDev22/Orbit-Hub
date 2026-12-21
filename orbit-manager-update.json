@@ -1,0 +1,35 @@
+{
+  "versionCode": 200700399,
+  "versionName": "2.7.3",
+  "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/manager-2.7.3/Orbit-Manager-2.7.3.apk",
+  "sha256": "2e315255109ce4299eb33f7fcf91066f810ba3315d197f25e81c0b34913e853a",
+  "createdAt": "2026-12-06T16:50:00",
+  "notes": "## Orbit Manager 2.7.3\n\n- The GmsCore \"Action needed\" dialog no longer appears in patched apps: it is now disabled automatically while patching. This removes a false alarm on HarmonyOS and Huawei/Honor phones, where it could not be dismissed.\n- Your patch source keeps updating normally; the fix is applied to every app you patch.\n- Importing a patches bundle from storage now shows every file type.",
+  "history": [
+    {
+      "versionName": "2.7.3",
+      "createdAt": "2026-12-06T16:50:00",
+      "notes": "## Orbit Manager 2.7.3\n\n- The GmsCore \"Action needed\" dialog no longer appears in patched apps: it is now disabled automatically while patching. This removes a false alarm on HarmonyOS and Huawei/Honor phones, where it could not be dismissed.\n- Your patch source keeps updating normally; the fix is applied to every app you patch.\n- Importing a patches bundle from storage now shows every file type."
+    },
+    {
+      "versionName": "2.7.2",
+      "createdAt": "2026-12-05T18:20:00",
+      "notes": "## Orbit Manager 2.7.2\n\n- Quick account switching: a new card lists the Google accounts shared by your patched apps and opens Orbit to add or switch them.\n- Refreshed Orbit screen: a clear status header and smooth list animations.\n- Fixes a crash when scrolling the Orbit screen."
+    },
+    {
+      "versionName": "2.7.1",
+      "createdAt": "2026-12-05T18:00:00",
+      "notes": "## Orbit Manager 2.7.1\n\n- Fixes scrolling that froze or slowed on the Orbit screen, especially in Arabic.\n- The apps and privacy lists no longer re-scan every installed app on each visit."
+    },
+    {
+      "versionName": "2.7.0",
+      "createdAt": "2026-12-05T00:00:00",
+      "notes": "## Orbit Manager 2.7.0\n\n- Reseam patch engine support (.reseam sources).\n- Install under another package name for Huawei and Honor phones.\n- In-app updater and Orbit-only changelog.\n- Known-app names in the apps list; TikTok and others searchable.\n- Fixes: a broken source no longer takes down the others."
+    },
+    {
+      "versionName": "2.6.1",
+      "createdAt": "2026-01-01T00:00:00",
+      "notes": "## Orbit Manager 2.6.1\n\n- First Orbit Manager release.\n- Patch engines: Orbit (ReVanced), Morphe and Reseam.\n- Every patched app linked to Orbit."
+    }
+  ]
+}

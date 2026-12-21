@@ -1,0 +1,178 @@
+<resources>
+    <string name="app_name">Orbit Hub</string>
+    <string name="by_developer">by %1$s</string>
+    <string name="made_by">Made with 🪐 by %1$s</string>
+    <string name="hero_caption">Orbit Hub · by %1$s</string>
+
+    <!-- Intro -->
+    <string name="intro_pitch">Every Orbit app in one place: install, update and keep them verified.</string>
+    <string name="intro_start">Get started</string>
+    <string name="language_system">System</string>
+
+    <!-- Common actions -->
+    <string name="action_install">Install</string>
+    <string name="action_update">Update</string>
+    <string name="action_open">Open</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="cd_more">More options</string>
+    <string name="cd_back">Back</string>
+
+    <!-- Status -->
+    <string name="status_not_installed">Not installed</string>
+    <string name="status_update">Update available</string>
+    <string name="status_up_to_date">Up to date</string>
+    <string name="offline_cached">Offline, showing cached</string>
+    <string name="version_latest">Latest %1$s</string>
+    <string name="version_update">%1$s installed · %2$s available</string>
+    <string name="version_installed">%1$s installed</string>
+    <string name="downloads_count">%1$s downloads</string>
+    <string name="count_thousands">%1$sK</string>
+    <string name="count_millions">%1$sM</string>
+
+    <!-- Tasks -->
+    <string name="task_downloading">Downloading %1$d%% · %2$s of %3$s</string>
+    <string name="task_verifying">Verifying checksum and signature…</string>
+    <string name="task_installing">Installing…</string>
+    <string name="task_failed">Something went wrong</string>
+    <string name="task_done">Installed</string>
+
+    <!-- Home -->
+    <string name="section_core">Core</string>
+    <string name="section_tools">Tools</string>
+    <string name="section_hub">Hub</string>
+    <plurals name="hero_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <plurals name="hero_installed">
+        <item quantity="one">%d installed</item>
+        <item quantity="other">%d installed</item>
+    </plurals>
+    <plurals name="hero_updates">
+        <item quantity="one">%d update</item>
+        <item quantity="other">%d updates</item>
+    </plurals>
+    <string name="hero_checked">checked %1$s</string>
+    <string name="hero_catalog_date">catalog %1$s</string>
+    <string name="error_title">Could not load the catalog</string>
+    <string name="install_all_title">Install everything</string>
+    <plurals name="install_all_body">
+        <item quantity="one">%d core app is missing. Services, Companion and Manager install one after another.</item>
+        <item quantity="other">%d core apps are missing. Services, Companion and Manager install one after another.</item>
+    </plurals>
+    <string name="install_all_action">Install all</string>
+    <string name="share_body">%1$s %2$s — %3$s</string>
+
+    <!-- Card menu -->
+    <string name="menu_details">Details</string>
+    <string name="menu_report">Report a problem</string>
+    <string name="menu_uninstall">Uninstall</string>
+    <string name="menu_share">Share link</string>
+    <string name="menu_copy_sha">Copy SHA-256</string>
+
+    <!-- Details -->
+    <string name="details_title">Details</string>
+    <string name="details_missing">This app is not in the catalog.</string>
+    <string name="details_what_it_does">What it does</string>
+    <string name="details_features">Features</string>
+    <string name="details_specs">Specifications</string>
+    <string name="details_permissions">Permissions</string>
+    <string name="details_whats_new">What\'s new in %1$s</string>
+    <string name="details_history">Version history</string>
+    <plurals name="details_history_more">
+        <item quantity="one">Show %d older version</item>
+        <item quantity="other">Show %d older versions</item>
+    </plurals>
+    <string name="spec_package">Package</string>
+    <string name="spec_version">Latest version</string>
+    <string name="spec_version_value">%1$s (%2$d)</string>
+    <string name="spec_installed">Installed version</string>
+    <string name="spec_size">Download size</string>
+    <string name="spec_min_android">Minimum Android</string>
+    <string name="spec_released">Released</string>
+    <string name="spec_downloads">Downloads</string>
+    <string name="spec_developer">Developer</string>
+    <string name="spec_signer">Signing certificate</string>
+    <string name="spec_verified">Verified: the installed app carries this certificate</string>
+    <string name="android_version">Android %1$s</string>
+    <string name="android_api">Android API %1$d</string>
+
+    <!-- Setup guide -->
+    <string name="setup_title">Setup guide</string>
+    <string name="setup_intro">Orbit gives patched apps the Google services they need: sign-in, push notifications, location and maps. No root, no custom ROM, and it installs next to Google Play services.</string>
+    <string name="setup_step1_title">Install the core apps in order</string>
+    <string name="setup_step1_body">Install **Orbit Services** first, then **Orbit Companion**, then **Orbit Manager**. The Hub does this for you, one after another.</string>
+    <string name="setup_step2_title">Check Orbit health</string>
+    <string name="setup_step2_body">Open Orbit Services, go to **Orbit health** and tap any item that isn\'t green to fix it: account, notifications, battery and permissions.</string>
+    <string name="setup_step3_title">Add your Google account</string>
+    <string name="setup_step3_body">In Orbit Services, open **Accounts** and add your Google account. Patched apps will use it for sign-in.</string>
+    <string name="setup_step4_title">Patch an app with Orbit Manager</string>
+    <string name="setup_step4_body">Open Orbit Manager, pick an app such as YouTube or TikTok and patch it. Every patched app is linked to Orbit only.</string>
+    <string name="setup_step5_title">Keep notifications working</string>
+    <string name="setup_step5_body">Let Orbit ignore **battery optimization** when the persistent notification asks you to, then follow the note for your phone below.</string>
+    <string name="setup_core_ready">All core apps are installed and up to date.</string>
+    <string name="setup_install_app">Install %1$s</string>
+    <string name="setup_open_app">Open %1$s</string>
+    <string name="setup_notifications_title">Per-device notes</string>
+    <string name="setup_vendor_huawei">Huawei / HarmonyOS</string>
+    <string name="setup_vendor_huawei_body">Settings → Apps → Orbit (or 卓易通) → **App launch**. Turn off automatic management, then turn on auto-launch, secondary launch and run in background.</string>
+    <string name="setup_vendor_xiaomi">Xiaomi</string>
+    <string name="setup_vendor_xiaomi_body">Turn on **Autostart** and set battery saver to **No restrictions**.</string>
+    <string name="setup_vendor_samsung">Samsung</string>
+    <string name="setup_vendor_samsung_body">Add Orbit to **Never sleeping apps**.</string>
+    <string name="setup_vendor_recents">Recent apps</string>
+    <string name="setup_vendor_recents_body">Lock Orbit in the recent apps screen (pull the card down and tap the lock).</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="settings_palette">Palette</string>
+    <string name="palette_orbit">Orbit</string>
+    <string name="palette_nebula">Nebula</string>
+    <string name="palette_emerald">Emerald</string>
+    <string name="palette_sunset">Sunset</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_mono">Mono</string>
+    <string name="settings_downloads">Downloads and updates</string>
+    <string name="settings_wifi_only">Download over Wi-Fi only</string>
+    <string name="settings_wifi_only_sub">Installs wait until you are on Wi-Fi.</string>
+    <string name="settings_auto_check">Check for updates automatically</string>
+    <string name="settings_auto_check_sub">Looks for new versions about every 12 hours.</string>
+    <string name="settings_notify">Update notifications</string>
+    <string name="settings_notify_sub">One notification per app when a newer version is found.</string>
+    <string name="settings_huawei">Prefer Huawei builds</string>
+    <string name="settings_huawei_on_sub">This device gets the Huawei variants.</string>
+    <string name="settings_huawei_off_sub">This device gets the standard builds.</string>
+    <string name="huawei_auto">Auto</string>
+    <string name="huawei_on">On</string>
+    <string name="huawei_off">Off</string>
+    <string name="settings_more">More</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_check_update">Check for Hub update</string>
+    <string name="about_developer">Developer</string>
+    <string name="about_developer_body">Orbit Services, Orbit Companion, Orbit Manager, Orbit Files and this Hub are made by TweaksDev22.</string>
+    <string name="about_github">GitHub profile</string>
+    <string name="about_repo">Orbit Hub repository</string>
+    <string name="about_fingerprint">Signing certificate</string>
+    <string name="about_fingerprint_body">SHA-256 fingerprint of the certificate this Hub build is signed with.</string>
+    <string name="about_fingerprint_unknown">Unknown</string>
+    <string name="about_feedback">Feedback</string>
+    <string name="about_report_hub">Report a problem with Orbit Hub</string>
+    <string name="about_suggest">Suggest a feature</string>
+    <string name="about_licenses">Orbit Hub is open source under the Apache License 2.0. Orbit Services and Companion are built on microG GmsCore (Apache 2.0); Orbit Manager is built on ReVanced Manager with the Morphe patcher (GPLv3). Orbit is an independent project, not affiliated with or endorsed by Google.</string>
+
+    <!-- Install permission -->
+    <string name="install_permission_title">Allow installing apps</string>
+    <string name="install_permission_body">Android needs your permission before %1$s can install apps. Turn on "Allow from this source" on the next screen, then come back.</string>
+    <string name="install_permission_allow">Open settings</string>
+</resources>

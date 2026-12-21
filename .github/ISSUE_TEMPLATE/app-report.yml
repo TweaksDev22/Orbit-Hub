@@ -1,0 +1,72 @@
+name: "App report / بلاغ عن تطبيق"
+description: "Something is wrong with an Orbit app. / مشكلة في أحد تطبيقات Orbit."
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please fill in what you can; the log is optional but helps a lot.
+        شكراً على البلاغ. عبّئ ما تقدر عليه؛ السجل اختياري لكنه يساعد كثيراً.
+  - type: dropdown
+    id: app
+    attributes:
+      label: "App / التطبيق"
+      description: "Which app is the report about? / عن أي تطبيق البلاغ؟"
+      options:
+        - "services — Orbit Services / خدمات Orbit"
+        - "companion — Orbit Companion / مرافق Orbit"
+        - "manager — Orbit Manager"
+        - "files — Orbit Files / ملفات Orbit"
+        - "hub — Orbit Hub"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "App version / إصدار التطبيق"
+      description: "As shown in Orbit Hub or in the app's About screen. / كما يظهر في Orbit Hub أو في شاشة «حول» داخل التطبيق."
+      placeholder: "0.3.18.252432-63 / 2.7.3 / 1.8.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "Android version and device / إصدار أندرويد والجهاز"
+      placeholder: "Android 14, Samsung Galaxy S23"
+    validations:
+      required: true
+  - type: dropdown
+    id: huawei
+    attributes:
+      label: "Huawei / Honor or 卓易通 container? / جهاز هواوي أو هونر أو حاوية 卓易通؟"
+      options:
+        - "No / لا"
+        - "Yes / نعم"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / ماذا حدث؟"
+      description: "What you expected and what you saw instead. / ما كنت تتوقعه وما ظهر لك بدلاً منه."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce / خطوات إعادة المشكلة"
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs (optional) / السجلات (اختياري)"
+      description: "Orbit Services: Export logs. Orbit Files: Settings → About. Private data is hidden automatically. / خدمات Orbit: تصدير السجلات. ملفات Orbit: الإعدادات ← حول. البيانات الخاصة تُخفى تلقائياً."
+      render: text
+    validations:
+      required: false

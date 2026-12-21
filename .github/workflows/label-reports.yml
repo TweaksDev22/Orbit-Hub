@@ -1,0 +1,34 @@
+name: "Label reports"
+permissions:
+  issues: write
+
+# Reads the "App" dropdown of a new issue (app-report / feature-request forms) and adds the
+# label app:<id>, so reports can be filtered per app.
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const ids = ["services", "companion", "manager", "files", "hub"];
+            const body = context.payload.issue.body || "";
+            // Issue forms render each field as "### <label>\n\n<value>".
+            const m = body.match(/###\s*App[^\n]*\n+\s*([a-z]+)/i);
+            const id = m && ids.includes(m[1].toLowerCase()) ? m[1].toLowerCase() : null;
+            if (!id) { core.info("No app dropdown value found; nothing to label."); return; }
+            const name = `app:${id}`;
+            const { owner, repo } = context.repo;
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name });
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              const colors = { services: "5B5BFF", companion: "22D3EE", manager: "7C3AED", files: "34D399", hub: "A855F7" };
+              await github.rest.issues.createLabel({ owner, repo, name, color: colors[id], description: `Reports about Orbit ${id}` });
+            }
+            await github.rest.issues.addLabels({ owner, repo, issue_number: context.payload.issue.number, labels: [name] });
+            core.info(`Added ${name}`);

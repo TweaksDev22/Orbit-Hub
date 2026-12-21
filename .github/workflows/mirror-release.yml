@@ -1,0 +1,70 @@
+name: "Publish app release"
+permissions:
+  contents: write
+
+# Creates or updates the GitHub Release of one app, or of all of them, from what is committed in
+# hub.json and releases/: tag <id>-<versionName>, title "<Name> <versionName>", bilingual notes,
+# the APK(s) and SHA256SUMS.txt as assets. Re-running on an existing tag updates the release and
+# re-uploads the assets, so it is safe to dispatch again. Only the hub release is marked "latest".
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "App to release"
+        type: choice
+        required: true
+        default: all
+        options: [all, services, companion, manager, files, hub]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        app: ${{ inputs.app == 'all' && fromJSON('["services","companion","manager","files","hub"]') || fromJSON(format('["{0}"]', inputs.app)) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Read hub.json"
+        id: meta
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          Q='.apps[] | select(.id == env.APP)'
+          jq -e "$Q" hub.json > /dev/null || { echo "::error::app '$APP' not in hub.json"; exit 1; }
+          NAME="$(jq -r "$Q | .name.en" hub.json)"
+          VERSION="$(jq -r "$Q | .latest.versionName" hub.json)"
+          TAG="$(jq -r "$Q | .latest.tag // (\"$APP-\" + .latest.versionName)" hub.json)"
+          SHA="$(jq -r "$Q | .latest.build.sha256" hub.json)"
+          if [ -z "$SHA" ]; then
+            echo "::warning::$NAME $VERSION has no build yet (empty sha256); skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p out
+          jq -r "$Q | .latest.build.fileName, ((.latest.variants // {}) | .[].fileName)" hub.json | while read -r f; do
+            [ -f "releases/$f" ] || { echo "::error::releases/$f is missing"; exit 1; }
+            cp "releases/$f" out/
+          done
+          cp releases/SHA256SUMS.txt out/
+          jq -r "$Q | .latest.notes.en + \"\n\n---\n\n\" + .latest.notes.ar" hub.json > body.md
+          {
+            echo "skip=false"
+            echo "name=$NAME"
+            echo "version=$VERSION"
+            echo "tag=$TAG"
+          } >> "$GITHUB_OUTPUT"
+          echo "Releasing $NAME $VERSION as $TAG:"; ls -l out/
+
+      - uses: softprops/action-gh-release@v2
+        if: steps.meta.outputs.skip == 'false'
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}
+          body_path: body.md
+          make_latest: ${{ matrix.app == 'hub' }}
+          overwrite_files: true
+          files: out/*

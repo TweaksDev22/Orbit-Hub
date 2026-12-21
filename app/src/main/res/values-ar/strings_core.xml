@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notifications -->
+    <string name="channel_updates">تحديثات التطبيقات</string>
+    <string name="channel_updates_description">يخبرك عند توفر إصدار أحدث من أحد تطبيقات Orbit.</string>
+    <string name="notification_update_title">يتوفر تحديث لـ %1$s</string>
+    <string name="notification_update_text">الإصدار %1$s جاهز للتثبيت من Orbit Hub.</string>
+
+    <!-- Catalog -->
+    <string name="error_catalog_offline">تعذر الوصول إلى الكتالوج. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="error_catalog_invalid">تعذرت قراءة الكتالوج. يرجى المحاولة لاحقًا.</string>
+    <string name="error_app_unknown">هذا التطبيق غير موجود في الكتالوج.</string>
+
+    <!-- Install task failures (shown in the snackbar with Retry) -->
+    <string name="error_network">فشل التنزيل: خطأ في الشبكة.</string>
+    <string name="error_wifi_required">بانتظار شبكة Wi-Fi. أوقف خيار «التنزيل عبر Wi-Fi فقط» لاستخدام بيانات الجوال.</string>
+    <string name="error_checksum">الملف الذي تم تنزيله تالف (عدم تطابق SHA-256). يرجى المحاولة مرة أخرى.</string>
+    <string name="error_apk_signer">ملف APK الذي تم تنزيله غير موقّع من Orbit. تم إيقاف التثبيت حفاظًا على سلامتك.</string>
+    <string name="error_installed_signer">التطبيق المثبّت موقّع بمفتاح مختلف. أزل تثبيته أولًا ثم ثبّته من جديد.</string>
+    <string name="error_install_permission">اسمح لـ Orbit Hub بتثبيت التطبيقات ثم حاول مرة أخرى.</string>
+    <string name="error_install_blocked">منع الجهاز عملية التثبيت.</string>
+    <string name="error_install_conflict">يتعارض التثبيت مع تطبيق موجود. أزل تثبيت الإصدار القديم أولًا.</string>
+    <string name="error_install_incompatible">هذا الإصدار غير متوافق مع جهازك.</string>
+    <string name="error_install_invalid">ملف APK غير صالح أو تالف.</string>
+    <string name="error_install_storage">لا توجد مساحة تخزين كافية للتثبيت.</string>
+    <string name="error_install_timeout">انتهت مهلة التثبيت.</string>
+    <string name="error_install_failed">فشل التثبيت.</string>
+    <string name="error_install_min_sdk">يتطلب هذا الإصدار Android %1$d أو أحدث.</string>
+    <string name="error_open_failed">تعذر فتح التطبيق.</string>
+
+    <!-- Placeholder shown by the data layer until the UI is wired -->
+</resources>

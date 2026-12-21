@@ -1,0 +1,141 @@
+name: "Build Orbit Hub"
+permissions:
+  contents: write
+
+# Builds the Orbit Hub app, signs it when the signing secrets exist (else it keeps the debug
+# signature), publishes it to releases/ + hub.json through tools/publish.py and creates the
+# GitHub Release hub-<versionName>.
+# Secrets (optional): SIGNING_KEYSTORE_BASE64, SIGNING_KEYSTORE_PASSWORD (key alias "orbit").
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to releases/ + hub.json and create the GitHub Release"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+
+concurrency:
+  group: build-hub
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Only a manual run publishes: a push to main just builds, so an unsigned CI build never
+      # replaces the published Hub APK (add the SIGNING_* secrets before publishing from here).
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: "Build"
+        run: ./gradlew :app:assembleRelease -PsignAsDebug
+
+      - name: "Sign"
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/release -name '*.apk' | head -1)"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
+          BADGING="$("$BT/aapt2" dump badging "$APK")"
+          VERSION="$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$BADGING" | head -1)"
+          CODE="$(sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" <<<"$BADGING" | head -1)"
+          MIN_SDK="$(sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p" <<<"$BADGING" | head -1)"
+          mkdir -p out
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            "$BT/zipalign" -f -p 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+            KEY_PASS="$KEYSTORE_PASS" "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KEYSTORE_PASS \
+              --ks-key-alias orbit --key-pass env:KEY_PASS --out "out/Orbit-Hub-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
+            rm -f "$RUNNER_TEMP/release.jks" out/*.idsig
+            echo "signer=orbit" >> "$GITHUB_OUTPUT"
+          else
+            cp "$APK" "out/Orbit-Hub-$VERSION.apk"
+            echo "signer=debug" >> "$GITHUB_OUTPUT"
+          fi
+          sha256sum out/*.apk > "out/SHA256SUMS-hub-$VERSION.txt"
+          {
+            echo "version=$VERSION"
+            echo "code=$CODE"
+            echo "min_sdk=$MIN_SDK"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        # Artifact storage is a billed quota; a full quota must not fail the build.
+        continue-on-error: true
+        with:
+          name: orbit-hub
+          path: out/
+          retention-days: 3
+
+      - name: "Publish to releases/ and hub.json"
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          V="${{ steps.sign.outputs.version }}"
+          # Release notes: the EN / AR notes already stored for this version in hub.json are kept;
+          # a first-time version falls back to a short bilingual line.
+          python3 - "$V" <<'PY'
+          import json, sys
+          v = sys.argv[1]
+          hub = json.load(open("hub.json", encoding="utf-8"))
+          app = next(a for a in hub["apps"] if a["id"] == "hub")
+          notes = app["latest"]["notes"] if app["latest"]["versionName"] == v else {
+              "en": f"## Orbit Hub {v}\n\n- New build of Orbit Hub.",
+              "ar": f"## Orbit Hub {v}\n\n- نسخة جديدة من Orbit Hub.",
+          }
+          open("notes.en.md", "w", encoding="utf-8").write(notes["en"])
+          open("notes.ar.md", "w", encoding="utf-8").write(notes["ar"])
+          PY
+          python3 tools/publish.py --app hub --apk "out/Orbit-Hub-$V.apk" --version "$V" \
+            --code "${{ steps.sign.outputs.code }}" --min-sdk "${{ steps.sign.outputs.min_sdk }}" \
+            --signer "${{ steps.sign.outputs.signer }}" --notes-en notes.en.md --notes-ar notes.ar.md
+          python3 tools/publish.py --verify
+          rm -f notes.en.md notes.ar.md
+          cp releases/SHA256SUMS.txt out/SHA256SUMS.txt
+
+      - name: "Commit and push"
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hub.json releases/
+          if git diff --cached --quiet; then
+            echo "Nothing to publish."; exit 0
+          fi
+          git commit -m "hub: publish Orbit Hub ${{ steps.sign.outputs.version }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: "GitHub Release"
+        if: env.PUBLISH == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: hub-${{ steps.sign.outputs.version }}
+          name: Orbit Hub ${{ steps.sign.outputs.version }}
+          make_latest: true
+          body: |
+            **Orbit Hub ${{ steps.sign.outputs.version }}** — download `Orbit-Hub-${{ steps.sign.outputs.version }}.apk` below (Android 7.0+).
+            Verify with `SHA256SUMS.txt`. Guide: [English](https://github.com/${{ github.repository }}#readme) · [العربية](https://github.com/${{ github.repository }}/blob/main/README.ar.md)
+          files: |
+            out/Orbit-Hub-${{ steps.sign.outputs.version }}.apk
+            out/SHA256SUMS.txt

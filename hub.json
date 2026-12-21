@@ -1,0 +1,1606 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-21T11:08:55Z",
+  "signers": {
+    "orbit": "851299d33407233d502144c49ebf976114b81bb603fa2be70a4aef450be5d377",
+    "debug": "b090d527248f80e04c1fa846ec74533d0d9acf5a791bcbe470a8d990a3412e20"
+  },
+  "apps": [
+    {
+      "id": "services",
+      "package": "app.orbit.android.gms",
+      "order": 1,
+      "group": "core",
+      "required": true,
+      "name": {
+        "en": "Orbit Services",
+        "ar": "خدمات Orbit"
+      },
+      "tagline": {
+        "en": "Google services for patched apps, no root needed",
+        "ar": "خدمات Google للتطبيقات المعدّلة، بدون روت"
+      },
+      "description": {
+        "en": "Orbit Services gives apps patched for Orbit the Google services they need: Google sign-in, push notifications, location and maps. It installs next to Google Play services with no root, no signature spoofing and no custom ROM, and runs on the latest Android versions and on Huawei devices (HarmonyOS / 卓易通). Only apps patched for Orbit use it; your other apps keep using Google's own services. Built on the open-source microG GmsCore.",
+        "ar": "خدمات Orbit تقدّم للتطبيقات المعدّلة لـ Orbit خدمات Google التي تحتاجها: تسجيل الدخول بحساب Google، والإشعارات الفورية، والموقع، والخرائط. تُثبَّت بجانب خدمات Google Play بدون روت ولا signature spoofing ولا ROM معدّل، وتعمل على أحدث إصدارات أندرويد وعلى أجهزة هواوي (HarmonyOS / 卓易通). يستخدمها فقط التطبيقات المعدّلة لـ Orbit؛ وباقي تطبيقاتك تستمر في استخدام خدمات Google الأصلية. مبنية على مشروع microG GmsCore مفتوح المصدر."
+      },
+      "features": [
+        {
+          "icon": "🩺",
+          "title": {
+            "en": "Orbit health",
+            "ar": "صحة Orbit"
+          },
+          "text": {
+            "en": "Checks your account, device registration, notifications, battery and permissions, and fixes problems with one tap.",
+            "ar": "تفحص الحساب وتسجيل الجهاز والإشعارات والبطارية والأذونات، وتصلح أي مشكلة بضغطة."
+          }
+        },
+        {
+          "icon": "🔔",
+          "title": {
+            "en": "Reliable notifications",
+            "ar": "إشعارات بدون انقطاع"
+          },
+          "text": {
+            "en": "Stays connected in sleep mode and reconnects as soon as the network changes. A persistent notification shows the connection state.",
+            "ar": "يبقى متصلاً حتى في وضع السكون، ويعيد الاتصال فوراً عند تغيّر الشبكة. إشعار ثابت يعرض حالة الاتصال."
+          }
+        },
+        {
+          "icon": "📡",
+          "title": {
+            "en": "Notification apps, kept awake",
+            "ar": "تطبيقات الإشعارات، تبقى شغّالة"
+          },
+          "text": {
+            "en": "A Notifications screen lists every app registered for push with a \"keep awake\" switch, a test-and-diagnose tool for the whole push pipe, and one-tap cleanup of removed apps.",
+            "ar": "شاشة الإشعارات تعرض كل تطبيق مسجّل للدفع مع مفتاح «إبقاء نشِط»، وأداة اختبار وتشخيص لمسار الدفع كاملاً، وتنظيف التطبيقات المحذوفة بضغطة."
+          }
+        },
+        {
+          "icon": "👤",
+          "title": {
+            "en": "Apps and accounts",
+            "ar": "التطبيقات والحسابات"
+          },
+          "text": {
+            "en": "Choose which Google account each app uses, switch it, sign it out or make the app ask every time.",
+            "ar": "اختر حساب Google الذي يستخدمه كل تطبيق، أو بدّله أو سجّل خروجه، أو اجعله يسأل كل مرة."
+          }
+        },
+        {
+          "icon": "📱",
+          "title": {
+            "en": "My apps",
+            "ar": "تطبيقاتي"
+          },
+          "text": {
+            "en": "Every app patched for Orbit with its account, notifications and licence state, and quick actions for each one.",
+            "ar": "كل التطبيقات المعدّلة لـ Orbit مع حسابها وإشعاراتها وترخيصها، وإجراءات سريعة لكل تطبيق."
+          }
+        },
+        {
+          "icon": "🛡️",
+          "title": {
+            "en": "Privacy dashboard",
+            "ar": "لوحة الخصوصية"
+          },
+          "text": {
+            "en": "See which app used your account, location or notifications, and when. The log never leaves your device.",
+            "ar": "شاهد أي تطبيق استخدم حسابك أو موقعك أو الإشعارات ومتى. السجل لا يغادر جهازك أبداً."
+          }
+        },
+        {
+          "icon": "🎨",
+          "title": {
+            "en": "Appearance and widget",
+            "ar": "المظهر والويدجت"
+          },
+          "text": {
+            "en": "Light, dark or system theme, pure black for AMOLED, accent colours, and a home-screen widget with push and account status plus a reconnect button.",
+            "ar": "سمة فاتحة أو داكنة أو حسب النظام، أسود كامل لشاشات AMOLED، ألوان مميزة، وويدجت للشاشة الرئيسية بحالة الإشعارات والحساب مع زر إعادة الاتصال."
+          }
+        },
+        {
+          "icon": "💾",
+          "title": {
+            "en": "Backup and restore",
+            "ar": "النسخ الاحتياطي والاستعادة"
+          },
+          "text": {
+            "en": "Save your settings and push identity to a file so notifications keep working after a reinstall, and restore at any time.",
+            "ar": "احفظ إعداداتك وهوية الإشعارات في ملف حتى تستمر الإشعارات بعد إعادة التثبيت، واستعدها في أي وقت."
+          }
+        },
+        {
+          "icon": "📋",
+          "title": {
+            "en": "Export logs",
+            "ar": "تصدير السجلات"
+          },
+          "text": {
+            "en": "A report ready to share when something goes wrong, with e-mails and tokens hidden.",
+            "ar": "تقرير جاهز للمشاركة عند وجود مشكلة، مع إخفاء الإيميلات والرموز."
+          }
+        },
+        {
+          "icon": "⬆️",
+          "title": {
+            "en": "Signature-verified updates",
+            "ar": "تحديثات موثّقة التوقيع"
+          },
+          "text": {
+            "en": "Tells you about a new version and installs it after checking its signature and SHA-256.",
+            "ar": "يخبرك بالنسخة الجديدة ويثبّتها بعد التحقق من توقيعها وبصمة SHA-256."
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "name": {
+            "en": "Accounts",
+            "ar": "الحسابات"
+          },
+          "why": {
+            "en": "Adds and manages your Google account and hands it to the apps you choose.",
+            "ar": "إضافة حساب Google وإدارته وتمريره إلى التطبيقات التي تختارها."
+          }
+        },
+        {
+          "name": {
+            "en": "Contacts",
+            "ar": "جهات الاتصال"
+          },
+          "why": {
+            "en": "Contact sync for the Google account, like Play services does.",
+            "ar": "مزامنة جهات الاتصال لحساب Google، كما تفعل خدمات Play."
+          }
+        },
+        {
+          "name": {
+            "en": "Location (precise, approximate, background)",
+            "ar": "الموقع (دقيق، تقريبي، في الخلفية)"
+          },
+          "why": {
+            "en": "Provides location and maps to patched apps that ask for them, including while they run in the background.",
+            "ar": "توفير الموقع والخرائط للتطبيقات المعدّلة التي تطلبها، حتى أثناء عملها في الخلفية."
+          }
+        },
+        {
+          "name": {
+            "en": "Notifications",
+            "ar": "الإشعارات"
+          },
+          "why": {
+            "en": "Delivers push notifications to patched apps and shows the persistent connection status.",
+            "ar": "إيصال الإشعارات الفورية للتطبيقات المعدّلة وعرض حالة الاتصال الثابتة."
+          }
+        },
+        {
+          "name": {
+            "en": "Run in background, battery, boot",
+            "ar": "العمل في الخلفية والبطارية والإقلاع"
+          },
+          "why": {
+            "en": "Keeps the push connection alive in sleep mode, asks to ignore battery optimisation and restarts after a reboot.",
+            "ar": "إبقاء اتصال الإشعارات حيّاً في وضع السكون، وطلب تجاهل تحسين البطارية، وإعادة التشغيل بعد الإقلاع."
+          }
+        },
+        {
+          "name": {
+            "en": "Network",
+            "ar": "الشبكة"
+          },
+          "why": {
+            "en": "Talks to Google's servers for sign-in, notifications and maps, and reconnects when the network changes.",
+            "ar": "الاتصال بخوادم Google لتسجيل الدخول والإشعارات والخرائط، وإعادة الاتصال عند تغيّر الشبكة."
+          }
+        },
+        {
+          "name": {
+            "en": "Phone state",
+            "ar": "حالة الهاتف"
+          },
+          "why": {
+            "en": "Device check-in and registration with the push service.",
+            "ar": "تسجيل الجهاز لدى خدمة الإشعارات."
+          }
+        },
+        {
+          "name": {
+            "en": "See installed apps",
+            "ar": "رؤية التطبيقات المثبّتة"
+          },
+          "why": {
+            "en": "Finds the apps bound to Orbit for My apps, per-app accounts and cleanup of removed apps.",
+            "ar": "العثور على التطبيقات المرتبطة بـ Orbit لشاشة تطبيقاتي وحسابات التطبيقات وتنظيف المحذوف منها."
+          }
+        },
+        {
+          "name": {
+            "en": "Install apps",
+            "ar": "تثبيت التطبيقات"
+          },
+          "why": {
+            "en": "Installs signature-verified Orbit updates from inside the app.",
+            "ar": "تثبيت تحديثات Orbit المتحقَّق من توقيعها من داخل التطبيق."
+          }
+        },
+        {
+          "name": {
+            "en": "Bluetooth, NFC and nearby devices",
+            "ar": "البلوتوث وNFC والأجهزة القريبة"
+          },
+          "why": {
+            "en": "Nearby and device-connection APIs offered to patched apps; unused unless an app asks.",
+            "ar": "واجهات الأجهزة القريبة والاتصال بالأجهزة التي تُقدَّم للتطبيقات المعدّلة؛ لا تُستخدم إلا إذا طلبها تطبيق."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "en": "Package",
+            "ar": "الحزمة"
+          },
+          "value": {
+            "en": "app.orbit.android.gms",
+            "ar": "app.orbit.android.gms"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "ar": "الإصدار"
+          },
+          "value": {
+            "en": "0.3.18.252432-63 (build 252432100)",
+            "ar": "0.3.18.252432-63 (بناء 252432100)"
+          }
+        },
+        {
+          "label": {
+            "en": "Min Android",
+            "ar": "أقل إصدار أندرويد"
+          },
+          "value": {
+            "en": "Android 10 (API 29)",
+            "ar": "أندرويد 10 (API 29)"
+          }
+        },
+        {
+          "label": {
+            "en": "Size",
+            "ar": "الحجم"
+          },
+          "value": {
+            "en": "71.3 MB · Huawei 71.1 MB",
+            "ar": "71.3 MB · هواوي 71.1 MB"
+          }
+        },
+        {
+          "label": {
+            "en": "Based on",
+            "ar": "مبني على"
+          },
+          "value": {
+            "en": "microG GmsCore with ReVanced GmsCore parallel-install changes",
+            "ar": "microG GmsCore مع تغييرات التثبيت المتوازي من ReVanced GmsCore"
+          }
+        },
+        {
+          "label": {
+            "en": "License",
+            "ar": "الرخصة"
+          },
+          "value": {
+            "en": "Apache-2.0",
+            "ar": "Apache-2.0"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "ar": "اللغات"
+          },
+          "value": {
+            "en": "English, Arabic and 80+ more (microG translations)",
+            "ar": "الإنجليزية والعربية وأكثر من 80 لغة أخرى (ترجمات microG)"
+          }
+        },
+        {
+          "label": {
+            "en": "Signer",
+            "ar": "الموقّع"
+          },
+          "value": {
+            "en": "Orbit certificate (CN=Orbit, O=TweaksDev22)",
+            "ar": "شهادة Orbit ‏(CN=Orbit, O=TweaksDev22)"
+          }
+        }
+      ],
+      "color": "#5B5BFF",
+      "signer": "orbit",
+      "installAfter": [],
+      "website": "https://github.com/TweaksDev22/Orbit-Hub",
+      "latest": {
+        "versionCode": 252432100,
+        "versionName": "0.3.18.252432-63",
+        "tag": "services-0.3.18.252432-63",
+        "createdAt": "2026-12-18T22:00:00Z",
+        "minSdk": 29,
+        "notes": {
+          "en": "## What's new in Orbit\n\n### 🔔 Notification apps — keep them awake\n• New **Notifications** screen: every app registered for push in one place, each with a **\"keep awake\"** switch so background‑restricted apps still receive their notifications.\n• **Test & diagnose**: checks the whole push pipe — Cloud Messaging, device check‑in, the live connection to the push server, battery optimization — and fixes what it can in one tap.\n• The connection check now reports the **real** state (it reads the push process directly), instead of sometimes showing \"not connected\" while it actually was.\n• **Clean up removed apps**: apps that are still registered for push but no longer installed are marked, and a one‑tap button removes them all — their tokens are revoked at the server, so they don't come back. Each app's detail page also gets a \"Remove from Orbit\" action.\n\n### ✨ New look\n• A redesigned space + glass interface and a luminous new Orbit icon.\n\n### 🩺 Still included\n• Orbit health, My apps, per‑app accounts, Companion status, privacy dashboard, appearance themes, home‑screen widget, backup/restore, log export and signature‑verified in‑app updates.",
+          "ar": "## الجديد في Orbit\n\n### 🔔 تطبيقات الإشعارات — أبقِها شغّالة\n• شاشة **Notifications** جديدة: كل تطبيق مسجّل للدفع في مكان واحد، ولكلٍّ مفتاح **«إبقاء نشِط»** حتى التطبيقات المقيّدة في الخلفية تستمر تستقبل إشعاراتها.\n• **اختبار وتشخيص**: يفحص مسار الدفع كاملًا — خدمة الرسائل السحابية، تسجيل الجهاز، الاتصال الحيّ بخادم الدفع، تحسين البطارية — ويصلح ما يقدر عليه بضغطة.\n• فحص الاتصال صار يعرض الحالة **الحقيقية** (يقرأ عملية الدفع مباشرة) بدل ما يظهر أحيانًا «غير متصل» وهو متصل فعلًا.\n• **تنظيف التطبيقات المحذوفة**: التطبيقات التي ما زالت مسجّلة للدفع لكنها لم تعد مثبّتة تُعلَّم، وزر واحد يزيلها كلها — تُلغى توكناتها عند الخادم فلا ترجع. وصفحة تفاصيل كل تطبيق فيها إجراء «إزالة من Orbit».\n\n### ✨ مظهر جديد\n• واجهة فضائية زجاجية مُعاد تصميمها وأيقونة Orbit جديدة متوهّجة.\n\n### 🩺 وتبقى متضمّنة\n• صحة Orbit، تطبيقاتي، حساب لكل تطبيق، حالة Companion، لوحة الخصوصية، سمات المظهر، ويدجت الشاشة الرئيسية، النسخ الاحتياطي والاستعادة، تصدير السجلات، والتحديثات داخل التطبيق المُتحقَّق من توقيعها."
+        },
+        "build": {
+          "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/services-0.3.18.252432-63/Orbit-Services-252432100.apk",
+          "sha256": "c9befb6fcf92e87a7a9b0f29614c9ab1915272c1f87658a3e14345d33c2af20f",
+          "size": 71339695,
+          "fileName": "Orbit-Services-252432100.apk"
+        },
+        "variants": {
+          "huawei": {
+            "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/services-0.3.18.252432-63/Orbit-Services-252432100-hw.apk",
+            "sha256": "e92b9b1efda1ec2894eeed95aa6c8a4f3c85e7f6921ce9f36fbeab41fdad01d1",
+            "size": 71055092,
+            "fileName": "Orbit-Services-252432100-hw.apk"
+          }
+        }
+      },
+      "history": [
+        {
+          "versionName": "0.3.18.252432-58",
+          "createdAt": "2026-12-08T20:00:00Z",
+          "notes": {
+            "en": "## Orbit 0.3.18.252432-58\n\n- New glass home dashboard with live push state and quick actions.\n- Themed coloured-glass action chips and a \"What's new\" changelog.\n- My apps lists only apps bound to Orbit; home account count fixed.\n- Android 14 support; fixes for install -127 on Huawei, the Find-My-Device ring, and Store companion detection.",
+            "ar": "## Orbit 0.3.18.252432-58\n\n- شاشة رئيسية زجاجية جديدة مع حالة الإشعارات الحيّة وإجراءات سريعة.\n- شرائح إجراءات بزجاج ملوّن حسب السمة، وشاشة «ما الجديد».\n- تطبيقاتي تعرض فقط التطبيقات المرتبطة بـ Orbit؛ وتم إصلاح عدّاد الحسابات في الرئيسية.\n- دعم أندرويد 14؛ وإصلاح خطأ التثبيت -127 على هواوي، وحلقة «العثور على جهازي»، واكتشاف التطبيق المرافق."
+          }
+        },
+        {
+          "versionName": "0.3.18.252432-48",
+          "createdAt": "2026-12-05T23:32:00Z",
+          "notes": {
+            "en": "## Orbit\n\n- Sync notifications: one tap in Cloud Messaging links every app so push notifications arrive.\n- Backup keeps notifications working after a reinstall by saving the push identity.\n- Re-link app: a per-app button that makes an app register again when notifications stop.",
+            "ar": "## Orbit\n\n- مزامنة الإشعارات: ضغطة واحدة في «مراسلة السحابة» تربط كل التطبيقات حتى تصل الإشعارات.\n- النسخ الاحتياطي يحفظ هوية الإشعارات حتى تستمر بعد إعادة التثبيت.\n- إعادة ربط التطبيق: زر لكل تطبيق يجعله يسجّل من جديد عندما تتوقف إشعاراته."
+          }
+        }
+      ]
+    },
+    {
+      "id": "companion",
+      "package": "app.orbit.android.vending",
+      "order": 2,
+      "group": "core",
+      "required": true,
+      "name": {
+        "en": "Orbit Companion",
+        "ar": "مرافق Orbit"
+      },
+      "tagline": {
+        "en": "Licensing and in-app purchases for Orbit apps",
+        "ar": "التراخيص والمشتريات داخل تطبيقات Orbit"
+      },
+      "description": {
+        "en": "Orbit Companion is the store side of Orbit: it answers licence checks and handles in-app purchases for apps patched for Orbit, so they behave as if they came from the Play Store. It works together with Orbit Services, which shows its status and the latest licence checks, and installs next to the real Play Store without conflict. Install it right after Orbit Services. Built on the microG companion app.",
+        "ar": "مرافق Orbit هو جانب المتجر في Orbit: يردّ على فحوصات الترخيص ويتولى المشتريات داخل التطبيقات المعدّلة لـ Orbit، فتعمل كأنها من متجر Play. يعمل مع خدمات Orbit التي تعرض حالته وآخر عمليات التحقق من التراخيص، ويُثبَّت بجانب متجر Play الأصلي بدون تعارض. ثبّته مباشرة بعد خدمات Orbit. مبني على التطبيق المرافق في microG."
+      },
+      "features": [
+        {
+          "icon": "🔑",
+          "title": {
+            "en": "Licence checks",
+            "ar": "فحص التراخيص"
+          },
+          "text": {
+            "en": "Answers the licence verification that patched apps perform, so paid apps and features unlock.",
+            "ar": "يردّ على التحقق من الترخيص الذي تجريه التطبيقات المعدّلة، فتُفتح التطبيقات والمزايا المدفوعة."
+          }
+        },
+        {
+          "icon": "🛒",
+          "title": {
+            "en": "In-app purchases",
+            "ar": "المشتريات داخل التطبيقات"
+          },
+          "text": {
+            "en": "Handles in-app billing requests for apps patched for Orbit.",
+            "ar": "يتولى طلبات الفوترة داخل التطبيقات المعدّلة لـ Orbit."
+          }
+        },
+        {
+          "icon": "🪐",
+          "title": {
+            "en": "Paired with Orbit Services",
+            "ar": "مقترن بخدمات Orbit"
+          },
+          "text": {
+            "en": "Uses the Google account you added in Orbit Services; no separate sign-in.",
+            "ar": "يستخدم حساب Google الذي أضفته في خدمات Orbit؛ بلا تسجيل دخول منفصل."
+          }
+        },
+        {
+          "icon": "📊",
+          "title": {
+            "en": "Status in Orbit Services",
+            "ar": "الحالة داخل خدمات Orbit"
+          },
+          "text": {
+            "en": "Orbit Services shows the Companion's state and the result of the latest licence and purchase checks.",
+            "ar": "تعرض خدمات Orbit حالة المرافق ونتيجة آخر فحوصات الترخيص والمشتريات."
+          }
+        },
+        {
+          "icon": "🧩",
+          "title": {
+            "en": "Side by side with the Play Store",
+            "ar": "بجانب متجر Play"
+          },
+          "text": {
+            "en": "Has its own package name, so the real Play Store keeps working for your other apps.",
+            "ar": "له اسم حزمة مستقل، فيستمر متجر Play الأصلي بالعمل لباقي تطبيقاتك."
+          }
+        },
+        {
+          "icon": "🔏",
+          "title": {
+            "en": "Same Orbit signature",
+            "ar": "نفس توقيع Orbit"
+          },
+          "text": {
+            "en": "Signed with the Orbit certificate like every Orbit app; Orbit Hub verifies it before installing.",
+            "ar": "موقّع بشهادة Orbit مثل كل تطبيقات Orbit؛ ويتحقق Orbit Hub منه قبل التثبيت."
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "name": {
+            "en": "Network",
+            "ar": "الشبكة"
+          },
+          "why": {
+            "en": "Performs licence and purchase checks with Google's servers.",
+            "ar": "إجراء فحوصات الترخيص والمشتريات مع خوادم Google."
+          }
+        },
+        {
+          "name": {
+            "en": "Notifications",
+            "ar": "الإشعارات"
+          },
+          "why": {
+            "en": "Shows the result of a purchase or a licence problem.",
+            "ar": "عرض نتيجة الشراء أو مشكلة في الترخيص."
+          }
+        },
+        {
+          "name": {
+            "en": "See installed apps",
+            "ar": "رؤية التطبيقات المثبّتة"
+          },
+          "why": {
+            "en": "Knows which installed apps are patched for Orbit and need licensing.",
+            "ar": "معرفة التطبيقات المثبّتة المعدّلة لـ Orbit والتي تحتاج ترخيصاً."
+          }
+        },
+        {
+          "name": {
+            "en": "Install and remove apps",
+            "ar": "تثبيت التطبيقات وإزالتها"
+          },
+          "why": {
+            "en": "Store-style install and uninstall requests from patched apps.",
+            "ar": "طلبات التثبيت والإزالة بأسلوب المتجر من التطبيقات المعدّلة."
+          }
+        },
+        {
+          "name": {
+            "en": "Approximate location",
+            "ar": "الموقع التقريبي"
+          },
+          "why": {
+            "en": "Country and region for store availability.",
+            "ar": "الدولة والمنطقة لتوفّر المتجر."
+          }
+        },
+        {
+          "name": {
+            "en": "Orbit account events",
+            "ar": "أحداث حساب Orbit"
+          },
+          "why": {
+            "en": "Reacts when the Google account in Orbit Services changes.",
+            "ar": "الاستجابة عند تغيّر حساب Google في خدمات Orbit."
+          }
+        },
+        {
+          "name": {
+            "en": "Run in background",
+            "ar": "العمل في الخلفية"
+          },
+          "why": {
+            "en": "Finishes purchase and licence operations that take a moment.",
+            "ar": "إتمام عمليات الشراء والترخيص التي تستغرق لحظات."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "en": "Package",
+            "ar": "الحزمة"
+          },
+          "value": {
+            "en": "app.orbit.android.vending",
+            "ar": "app.orbit.android.vending"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "ar": "الإصدار"
+          },
+          "value": {
+            "en": "0.3.18.40226-63 (build 84022637)",
+            "ar": "0.3.18.40226-63 (بناء 84022637)"
+          }
+        },
+        {
+          "label": {
+            "en": "Min Android",
+            "ar": "أقل إصدار أندرويد"
+          },
+          "value": {
+            "en": "Android 4.4 (API 19)",
+            "ar": "أندرويد 4.4 (API 19)"
+          }
+        },
+        {
+          "label": {
+            "en": "Size",
+            "ar": "الحجم"
+          },
+          "value": {
+            "en": "4.2 MB · Huawei 4.2 MB",
+            "ar": "4.2 MB · هواوي 4.2 MB"
+          }
+        },
+        {
+          "label": {
+            "en": "Based on",
+            "ar": "مبني على"
+          },
+          "value": {
+            "en": "microG Companion (vending)",
+            "ar": "microG Companion ‏(vending)"
+          }
+        },
+        {
+          "label": {
+            "en": "License",
+            "ar": "الرخصة"
+          },
+          "value": {
+            "en": "Apache-2.0",
+            "ar": "Apache-2.0"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "ar": "اللغات"
+          },
+          "value": {
+            "en": "English, Arabic and 80+ more (microG translations)",
+            "ar": "الإنجليزية والعربية وأكثر من 80 لغة أخرى (ترجمات microG)"
+          }
+        },
+        {
+          "label": {
+            "en": "Signer",
+            "ar": "الموقّع"
+          },
+          "value": {
+            "en": "Orbit certificate (CN=Orbit, O=TweaksDev22)",
+            "ar": "شهادة Orbit ‏(CN=Orbit, O=TweaksDev22)"
+          }
+        }
+      ],
+      "color": "#22D3EE",
+      "signer": "orbit",
+      "installAfter": [
+        "services"
+      ],
+      "website": "https://github.com/TweaksDev22/Orbit-Hub",
+      "latest": {
+        "versionCode": 84022637,
+        "versionName": "0.3.18.40226-63",
+        "tag": "companion-0.3.18.40226-63",
+        "createdAt": "2026-12-18T22:00:00Z",
+        "minSdk": 19,
+        "notes": {
+          "en": "## Orbit Companion 0.3.18.40226-63\n\n- Ships with Orbit Services build 252432100. Install it over the previous version, without uninstalling.",
+          "ar": "## Orbit Companion 0.3.18.40226-63\n\n- يصدر مع خدمات Orbit بناء 252432100. ثبّته فوق النسخة السابقة بدون حذف."
+        },
+        "build": {
+          "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/companion-0.3.18.40226-63/Orbit-Companion-84022637.apk",
+          "sha256": "b35ee44840d64da017abda890c0f6fc88c6e385a433fa55f531d434e250253ae",
+          "size": 4207715,
+          "fileName": "Orbit-Companion-84022637.apk"
+        },
+        "variants": {
+          "huawei": {
+            "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/companion-0.3.18.40226-63/Orbit-Companion-84022637-hw.apk",
+            "sha256": "07928944a620b5c79b992c4558c24b856ab7edcf43391721767fbecde9d2082d",
+            "size": 4211811,
+            "fileName": "Orbit-Companion-84022637-hw.apk"
+          }
+        }
+      },
+      "history": []
+    },
+    {
+      "id": "manager",
+      "package": "app.orbit.manager",
+      "order": 3,
+      "group": "tools",
+      "required": false,
+      "name": {
+        "en": "Orbit Manager",
+        "ar": "Orbit Manager"
+      },
+      "tagline": {
+        "en": "Patch YouTube, TikTok and more to run on Orbit",
+        "ar": "عدّل يوتيوب وتيك توك وغيرها لتعمل مع Orbit"
+      },
+      "description": {
+        "en": "Orbit Manager patches apps such as YouTube and TikTok so they run on Orbit instead of Google Play services. Every patched app is linked to Orbit only, and links to any other MicroG are removed for you. It reads patches from many developers through the Orbit, Morphe and Reseam engines, keeps track of your patched apps and can check and update Orbit itself. Built on ReVanced Manager.",
+        "ar": "Orbit Manager يعدّل تطبيقات مثل يوتيوب وتيك توك لتعمل مع Orbit بدل خدمات Google Play. كل تطبيق تعدّله يرتبط بـ Orbit فقط، ويزيل المدير الارتباط بأي MicroG آخر تلقائياً. يقرأ باتشات من مطورين مختلفين عبر محركات Orbit وMorphe وReseam، ويتابع تطبيقاتك المعدّلة، ويفحص Orbit ويحدّثه من الداخل. مبني على ReVanced Manager."
+      },
+      "features": [
+        {
+          "icon": "🔗",
+          "title": {
+            "en": "Linked to Orbit only",
+            "ar": "مرتبط بـ Orbit فقط"
+          },
+          "text": {
+            "en": "Every patched app uses Orbit. Links to any other MicroG are removed for you.",
+            "ar": "كل تطبيق تعدّله يستخدم Orbit، والمدير يزيل الارتباط بأي MicroG آخر تلقائياً."
+          }
+        },
+        {
+          "icon": "🧩",
+          "title": {
+            "en": "Patches from many developers",
+            "ar": "باتشات من مطورين مختلفين"
+          },
+          "text": {
+            "en": "Add any GitHub repository (developer/repository) or a direct link to a patch file.",
+            "ar": "أضف أي مستودع GitHub بصيغة (مطور/مستودع)، أو رابط ملف باتشات مباشر."
+          }
+        },
+        {
+          "icon": "⚙️",
+          "title": {
+            "en": "Three patch engines",
+            "ar": "ثلاثة محركات باتش"
+          },
+          "text": {
+            "en": "Reads Orbit (ReVanced), Morphe and Reseam patches and picks the right engine for each source.",
+            "ar": "يقرأ باتشات Orbit (ReVanced) وMorphe وReseam، ويختار المحرك المناسب لكل مصدر."
+          }
+        },
+        {
+          "icon": "🗂️",
+          "title": {
+            "en": "Repository icons",
+            "ar": "أيقونات المستودعات"
+          },
+          "text": {
+            "en": "In the Apps tab, tap a developer's icon to see the apps their patches support.",
+            "ar": "في تبويب التطبيقات اضغط أيقونة المطور لترى التطبيقات التي تدعمها باتشاته."
+          }
+        },
+        {
+          "icon": "📱",
+          "title": {
+            "en": "My apps",
+            "ar": "تطبيقاتي"
+          },
+          "text": {
+            "en": "Find your patched apps and get an alert when a new version is ready.",
+            "ar": "تجد تطبيقاتك المعدّلة، ويصلك تنبيه عند صدور نسخة جديدة منها."
+          }
+        },
+        {
+          "icon": "📦",
+          "title": {
+            "en": "APK, APKM and XAPK files",
+            "ar": "ملفات APK وAPKM وXAPK"
+          },
+          "text": {
+            "en": "Patch from a file on your phone as well as from an installed app.",
+            "ar": "عدّل من ملف على هاتفك كما من تطبيق مثبّت."
+          }
+        },
+        {
+          "icon": "👤",
+          "title": {
+            "en": "Quick account switching",
+            "ar": "تبديل سريع للحساب"
+          },
+          "text": {
+            "en": "A card lists the Google accounts shared by your patched apps and opens Orbit to add or switch them.",
+            "ar": "بطاقة تعرض حسابات Google المشتركة بين تطبيقاتك المعدّلة وتفتح Orbit لإضافتها أو تبديلها."
+          }
+        },
+        {
+          "icon": "🏷️",
+          "title": {
+            "en": "Another package name for Huawei",
+            "ar": "اسم حزمة مختلف لهواوي"
+          },
+          "text": {
+            "en": "Install a patched app under a different package name on Huawei and Honor phones.",
+            "ar": "ثبّت التطبيق المعدّل باسم حزمة مختلف على هواتف هواوي وهونر."
+          }
+        },
+        {
+          "icon": "🪐",
+          "title": {
+            "en": "Orbit status",
+            "ar": "حالة Orbit"
+          },
+          "text": {
+            "en": "Check Orbit and update it from inside the manager.",
+            "ar": "افحص Orbit وحدّثه من داخل المدير."
+          }
+        },
+        {
+          "icon": "🔄",
+          "title": {
+            "en": "In-app updater",
+            "ar": "محدّث داخل التطبيق"
+          },
+          "text": {
+            "en": "Updates itself and shows an Orbit-only changelog.",
+            "ar": "يحدّث نفسه ويعرض سجل تغييرات خاصاً بـ Orbit."
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "name": {
+            "en": "See installed apps",
+            "ar": "رؤية التطبيقات المثبّتة"
+          },
+          "why": {
+            "en": "Lists the apps you can patch and the ones already patched.",
+            "ar": "عرض التطبيقات التي يمكنك تعديلها والمعدّلة مسبقاً."
+          }
+        },
+        {
+          "name": {
+            "en": "Install and uninstall apps",
+            "ar": "تثبيت التطبيقات وإزالتها"
+          },
+          "why": {
+            "en": "Installs the patched app and removes the old one when you ask.",
+            "ar": "تثبيت التطبيق المعدّل وإزالة القديم عندما تطلب."
+          }
+        },
+        {
+          "name": {
+            "en": "All files access",
+            "ar": "الوصول لكل الملفات"
+          },
+          "why": {
+            "en": "Reads APK, APKM and XAPK files you pick and saves the patched APKs.",
+            "ar": "قراءة ملفات APK وAPKM وXAPK التي تختارها وحفظ النسخ المعدّلة."
+          }
+        },
+        {
+          "name": {
+            "en": "Network",
+            "ar": "الشبكة"
+          },
+          "why": {
+            "en": "Downloads patch bundles, repository information and updates.",
+            "ar": "تنزيل حزم الباتشات ومعلومات المستودعات والتحديثات."
+          }
+        },
+        {
+          "name": {
+            "en": "Notifications",
+            "ar": "الإشعارات"
+          },
+          "why": {
+            "en": "Patching progress and alerts when a patched app or Orbit has a new version.",
+            "ar": "تقدّم التعديل والتنبيه عند صدور نسخة جديدة من تطبيق معدّل أو من Orbit."
+          }
+        },
+        {
+          "name": {
+            "en": "Run in background and battery",
+            "ar": "العمل في الخلفية والبطارية"
+          },
+          "why": {
+            "en": "Keeps a long patching job running with the screen off.",
+            "ar": "إبقاء عملية التعديل الطويلة تعمل والشاشة مطفأة."
+          }
+        },
+        {
+          "name": {
+            "en": "Accounts",
+            "ar": "الحسابات"
+          },
+          "why": {
+            "en": "Shows the Google accounts shared by your patched apps for quick switching.",
+            "ar": "عرض حسابات Google المشتركة بين تطبيقاتك المعدّلة للتبديل السريع."
+          }
+        },
+        {
+          "name": {
+            "en": "Boot completed",
+            "ar": "اكتمال الإقلاع"
+          },
+          "why": {
+            "en": "Re-arms update checks after a restart.",
+            "ar": "إعادة تفعيل فحص التحديثات بعد إعادة التشغيل."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "en": "Package",
+            "ar": "الحزمة"
+          },
+          "value": {
+            "en": "app.orbit.manager",
+            "ar": "app.orbit.manager"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "ar": "الإصدار"
+          },
+          "value": {
+            "en": "2.7.3 (200700399)",
+            "ar": "2.7.3 (200700399)"
+          }
+        },
+        {
+          "label": {
+            "en": "Min Android",
+            "ar": "أقل إصدار أندرويد"
+          },
+          "value": {
+            "en": "Android 8.0 (API 26)",
+            "ar": "أندرويد 8.0 (API 26)"
+          }
+        },
+        {
+          "label": {
+            "en": "Size",
+            "ar": "الحجم"
+          },
+          "value": {
+            "en": "68.5 MB",
+            "ar": "68.5 MB"
+          }
+        },
+        {
+          "label": {
+            "en": "Based on",
+            "ar": "مبني على"
+          },
+          "value": {
+            "en": "ReVanced Manager with the Morphe and Reseam patchers",
+            "ar": "ReVanced Manager مع محركي Morphe وReseam"
+          }
+        },
+        {
+          "label": {
+            "en": "License",
+            "ar": "الرخصة"
+          },
+          "value": {
+            "en": "GPL-3.0",
+            "ar": "GPL-3.0"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "ar": "اللغات"
+          },
+          "value": {
+            "en": "English, Arabic and 80+ more (ReVanced translations)",
+            "ar": "الإنجليزية والعربية وأكثر من 80 لغة أخرى (ترجمات ReVanced)"
+          }
+        },
+        {
+          "label": {
+            "en": "Signer",
+            "ar": "الموقّع"
+          },
+          "value": {
+            "en": "Orbit certificate (CN=Orbit, O=TweaksDev22)",
+            "ar": "شهادة Orbit ‏(CN=Orbit, O=TweaksDev22)"
+          }
+        }
+      ],
+      "color": "#7C3AED",
+      "signer": "orbit",
+      "installAfter": [
+        "services",
+        "companion"
+      ],
+      "website": "https://github.com/TweaksDev22/Orbit-Hub",
+      "latest": {
+        "versionCode": 200700399,
+        "versionName": "2.7.3",
+        "tag": "manager-2.7.3",
+        "createdAt": "2026-12-06T16:50:00Z",
+        "minSdk": 26,
+        "notes": {
+          "en": "## Orbit Manager 2.7.3\n\n- The GmsCore \"Action needed\" dialog no longer appears in patched apps: it is now disabled automatically while patching. This removes a false alarm on HarmonyOS and Huawei/Honor phones, where it could not be dismissed.\n- Your patch source keeps updating normally; the fix is applied to every app you patch.\n- Importing a patches bundle from storage now shows every file type.",
+          "ar": "## Orbit Manager 2.7.3\n\n- لم تعد نافذة GmsCore «مطلوب إجراء» تظهر في التطبيقات المعدّلة: صارت تُعطَّل تلقائيًا أثناء التعديل. هذا يزيل إنذارًا كاذبًا على HarmonyOS وهواتف هواوي/هونر كان يستحيل إغلاقه.\n- مصدر الباتشات يستمر بالتحديث كالمعتاد؛ والإصلاح يُطبَّق على كل تطبيق تعدّله.\n- استيراد حزمة باتشات من التخزين يعرض الآن كل أنواع الملفات."
+        },
+        "build": {
+          "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/manager-2.7.3/Orbit-Manager-2.7.3.apk",
+          "sha256": "2e315255109ce4299eb33f7fcf91066f810ba3315d197f25e81c0b34913e853a",
+          "size": 68468706,
+          "fileName": "Orbit-Manager-2.7.3.apk"
+        },
+        "variants": {}
+      },
+      "history": [
+        {
+          "versionName": "2.7.2",
+          "createdAt": "2026-12-05T18:20:00Z",
+          "notes": {
+            "en": "## Orbit Manager 2.7.2\n\n- Quick account switching: a new card lists the Google accounts shared by your patched apps and opens Orbit to add or switch them.\n- Refreshed Orbit screen: a clear status header and smooth list animations.\n- Fixes a crash when scrolling the Orbit screen.",
+            "ar": "## Orbit Manager 2.7.2\n\n- تبديل سريع للحساب: بطاقة جديدة تعرض حسابات Google المشتركة بين تطبيقاتك المعدّلة وتفتح Orbit لإضافتها أو تبديلها.\n- شاشة Orbit بمظهر جديد: ترويسة حالة واضحة وحركات قائمة سلسة.\n- إصلاح انهيار عند التمرير في شاشة Orbit."
+          }
+        },
+        {
+          "versionName": "2.7.1",
+          "createdAt": "2026-12-05T18:00:00Z",
+          "notes": {
+            "en": "## Orbit Manager 2.7.1\n\n- Fixes scrolling that froze or slowed on the Orbit screen, especially in Arabic.\n- The apps and privacy lists no longer re-scan every installed app on each visit.",
+            "ar": "## Orbit Manager 2.7.1\n\n- إصلاح التمرير الذي كان يتجمّد أو يبطئ في شاشة Orbit، خاصة بالعربية.\n- قوائم التطبيقات والخصوصية لم تعد تعيد فحص كل التطبيقات المثبّتة في كل زيارة."
+          }
+        },
+        {
+          "versionName": "2.7.0",
+          "createdAt": "2026-12-05T00:00:00Z",
+          "notes": {
+            "en": "## Orbit Manager 2.7.0\n\n- Reseam patch engine support (.reseam sources).\n- Install under another package name for Huawei and Honor phones.\n- In-app updater and Orbit-only changelog.\n- Known-app names in the apps list; TikTok and others searchable.\n- Fixes: a broken source no longer takes down the others.",
+            "ar": "## Orbit Manager 2.7.0\n\n- دعم محرك باتشات Reseam (مصادر ‎.reseam).\n- التثبيت باسم حزمة مختلف لهواتف هواوي وهونر.\n- محدّث داخل التطبيق وسجل تغييرات خاص بـ Orbit.\n- أسماء التطبيقات المعروفة في قائمة التطبيقات؛ وتيك توك وغيره قابلة للبحث.\n- إصلاحات: المصدر المعطّل لم يعد يُسقط المصادر الأخرى."
+          }
+        },
+        {
+          "versionName": "2.6.1",
+          "createdAt": "2026-01-01T00:00:00Z",
+          "notes": {
+            "en": "## Orbit Manager 2.6.1\n\n- First Orbit Manager release.\n- Patch engines: Orbit (ReVanced), Morphe and Reseam.\n- Every patched app linked to Orbit.",
+            "ar": "## Orbit Manager 2.6.1\n\n- أول إصدار من Orbit Manager.\n- محركات الباتش: Orbit (ReVanced) وMorphe وReseam.\n- كل تطبيق معدّل مرتبط بـ Orbit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "files",
+      "package": "app.orbit.files",
+      "order": 4,
+      "group": "tools",
+      "required": false,
+      "name": {
+        "en": "Orbit Files",
+        "ar": "ملفات Orbit"
+      },
+      "tagline": {
+        "en": "Your files, in orbit: a 3D, feature-complete file manager",
+        "ar": "ملفاتك في مدارها: مدير ملفات ثلاثي الأبعاد ومتكامل"
+      },
+      "description": {
+        "en": "Orbit Files is built to be the one file app you need on Android: the classic, fast layout power users expect, wrapped in a 3D space interface that leans with your phone. It brings an unusually deep toolset: a real code editor, a PDF toolbox with finger signatures, an offline security scanner, duplicate finder, network streaming, cloud browsing and full phone backup. Everything runs on the device; nothing about your files leaves your phone unless you send it somewhere. Available in 14 languages with full RTL.",
+        "ar": "صُمّم ملفات Orbit ليكون تطبيق الملفات الوحيد الذي تحتاجه على أندرويد: التخطيط الكلاسيكي السريع الذي يتوقعه المحترفون، داخل واجهة فضائية ثلاثية الأبعاد تميل مع حركة جهازك. يأتي بمجموعة أدوات عميقة بشكل غير معتاد: محرر أكواد حقيقي، وصندوق أدوات PDF مع توقيع بالإصبع، وفاحص أمني يعمل دون إنترنت، وباحث مكررات، وبث من الشبكة، وتصفّح سحابي، ونسخ احتياطي كامل للهاتف. كل شيء يعمل على الجهاز؛ لا يغادر أي ملف هاتفك إلا إذا أرسلته أنت. متوفر بـ 14 لغة مع دعم كامل لـ RTL."
+      },
+      "features": [
+        {
+          "icon": "📁",
+          "title": {
+            "en": "Explorer with dual pane",
+            "ar": "مستكشف بلوحتين"
+          },
+          "text": {
+            "en": "Navigation drawer, folder tabs, tappable path bar, two independent panes with drag-and-drop, list or grid, per-folder sort memory, tags and bookmarks.",
+            "ar": "درج تنقّل، تبويبات مجلدات، شريط مسار قابل للضغط، لوحتان مستقلتان مع السحب والإفلات، قائمة أو شبكة، حفظ الترتيب لكل مجلد، وسوم وإشارات مرجعية."
+          }
+        },
+        {
+          "icon": "🔓",
+          "title": {
+            "en": "Every folder reachable",
+            "ar": "كل مجلد قابل للوصول"
+          },
+          "text": {
+            "en": "Direct access, root, shell, Storage Access Framework and per-app grants, so Android/data, Android/obb and the system root show their contents.",
+            "ar": "وصول مباشر، روت، shell، إطار الوصول للتخزين، ومنح لكل تطبيق، حتى تظهر محتويات Android/data وAndroid/obb وجذر النظام."
+          }
+        },
+        {
+          "icon": "🗜️",
+          "title": {
+            "en": "Archives and app installer",
+            "ar": "الأرشيفات ومثبّت التطبيقات"
+          },
+          "text": {
+            "en": "Create ZIP, 7z and TAR variants with passwords and split volumes; browse any archive like a folder; install APK, XAPK, APKS and APKM with a security check first.",
+            "ar": "أنشئ ZIP و7z وTAR بكلمات مرور وأجزاء مقسّمة؛ تصفّح أي أرشيف كمجلد؛ ثبّت APK وXAPK وAPKS وAPKM مع فحص أمني أولاً."
+          }
+        },
+        {
+          "icon": "📝",
+          "title": {
+            "en": "Code editor",
+            "ar": "محرر أكواد"
+          },
+          "text": {
+            "en": "Syntax highlighting for 40+ languages, regex find and replace, encodings, Markdown preview, draft recovery and hardware keyboard shortcuts.",
+            "ar": "تلوين لأكثر من 40 لغة، بحث واستبدال بـ regex، ترميزات، معاينة Markdown، استعادة المسودات، واختصارات لوحة المفاتيح."
+          }
+        },
+        {
+          "icon": "👁️",
+          "title": {
+            "en": "Viewers for everything",
+            "ar": "عارضات لكل شيء"
+          },
+          "text": {
+            "en": "Images with an editor, Media3 video and audio, PDF reader, and Word, Excel, PowerPoint, OpenDocument and RTF opened in-app.",
+            "ar": "صور مع محرر، فيديو وصوت عبر Media3، قارئ PDF، وملفات Word وExcel وPowerPoint وOpenDocument وRTF تُفتح داخل التطبيق."
+          }
+        },
+        {
+          "icon": "📄",
+          "title": {
+            "en": "PDF toolbox",
+            "ar": "أدوات PDF"
+          },
+          "text": {
+            "en": "Merge, split, reorder, images to PDF and back, watermark, page numbers, finger-drawn signatures, protect, unlock and compress.",
+            "ar": "دمج، تقسيم، إعادة ترتيب، صور إلى PDF وبالعكس، علامة مائية، أرقام صفحات، توقيع بالإصبع، حماية، فك حماية وضغط."
+          }
+        },
+        {
+          "icon": "🧹",
+          "title": {
+            "en": "Cleaner and duplicate finder",
+            "ar": "المنظّف وباحث المكررات"
+          },
+          "text": {
+            "en": "App caches, empty folders, leftovers and large files; content-hash duplicate search with smart selection; recycle bin with undo history.",
+            "ar": "ذاكرة التطبيقات المؤقتة والمجلدات الفارغة والبقايا والملفات الكبيرة؛ بحث عن المكررات بالبصمة مع اختيار ذكي؛ سلة محذوفات وسجل تراجع."
+          }
+        },
+        {
+          "icon": "🛡️",
+          "title": {
+            "en": "Security and vault",
+            "ar": "الأمان والخزنة"
+          },
+          "text": {
+            "en": "Offline scanner for suspicious APKs and archives, encrypted vault with PIN or biometrics, app lock and AES-256-GCM file encryption.",
+            "ar": "فاحص دون إنترنت للملفات والأرشيفات المشبوهة، خزنة مشفّرة بـ PIN أو البصمة، قفل التطبيق، وتشفير الملفات بـ AES-256-GCM."
+          }
+        },
+        {
+          "icon": "🌐",
+          "title": {
+            "en": "Network and cloud",
+            "ar": "الشبكة والسحابة"
+          },
+          "text": {
+            "en": "FTP, FTPS, SFTP, SMB and WebDAV, Google Drive and OneDrive browsing, streaming without downloading, wireless transfer with QR connect and folder sync.",
+            "ar": "FTP وFTPS وSFTP وSMB وWebDAV، تصفّح Google Drive وOneDrive، بث بدون تنزيل، نقل لاسلكي بربط QR، ومزامنة المجلدات."
+          }
+        },
+        {
+          "icon": "💾",
+          "title": {
+            "en": "Full phone backup",
+            "ar": "نسخ احتياطي كامل للهاتف"
+          },
+          "text": {
+            "en": "Contacts, call log, SMS, calendar, apps, settings and files into one optionally encrypted ZIP, local or cloud, restorable section by section, on a schedule.",
+            "ar": "جهات الاتصال وسجل المكالمات والرسائل والتقويم والتطبيقات والإعدادات والملفات في ملف ZIP واحد قابل للتشفير، محلي أو سحابي، يُستعاد قسماً قسماً، وبجدول زمني."
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "name": {
+            "en": "All files access / storage / media",
+            "ar": "الوصول لكل الملفات / التخزين / الوسائط"
+          },
+          "why": {
+            "en": "Browsing and managing every file and folder.",
+            "ar": "تصفّح وإدارة كل ملف ومجلد."
+          }
+        },
+        {
+          "name": {
+            "en": "Install / delete packages, query all packages",
+            "ar": "تثبيت / حذف الحزم، الاستعلام عن كل الحزم"
+          },
+          "why": {
+            "en": "App installer and apps manager.",
+            "ar": "مثبّت التطبيقات ومدير التطبيقات."
+          }
+        },
+        {
+          "name": {
+            "en": "Internet, network and Wi-Fi state",
+            "ar": "الإنترنت، حالة الشبكة وWi-Fi"
+          },
+          "why": {
+            "en": "Sign-in, cloud, network locations and wireless transfer.",
+            "ar": "تسجيل الدخول، السحابة، مواقع الشبكة، النقل اللاسلكي."
+          }
+        },
+        {
+          "name": {
+            "en": "Camera",
+            "ar": "الكاميرا"
+          },
+          "why": {
+            "en": "Scanning QR codes to connect two phones.",
+            "ar": "مسح رموز QR لربط هاتفين."
+          }
+        },
+        {
+          "name": {
+            "en": "Notifications, foreground service, wake lock",
+            "ar": "الإشعارات، الخدمة الأمامية، منع السكون"
+          },
+          "why": {
+            "en": "Progress of long operations, transfer and sync services.",
+            "ar": "تقدّم العمليات الطويلة وخدمات النقل والمزامنة."
+          }
+        },
+        {
+          "name": {
+            "en": "Biometrics",
+            "ar": "البصمة"
+          },
+          "why": {
+            "en": "App lock and vault.",
+            "ar": "قفل التطبيق والخزنة."
+          }
+        },
+        {
+          "name": {
+            "en": "Contacts, call log, SMS, calendar",
+            "ar": "جهات الاتصال، سجل المكالمات، الرسائل، التقويم"
+          },
+          "why": {
+            "en": "Full phone backup and restore only: read when you back up, written when you restore.",
+            "ar": "النسخ الاحتياطي الكامل والاستعادة فقط: تُقرأ عند النسخ وتُكتب عند الاستعادة."
+          }
+        },
+        {
+          "name": {
+            "en": "Boot completed",
+            "ar": "اكتمال الإقلاع"
+          },
+          "why": {
+            "en": "Re-arming scheduled backups and sync jobs.",
+            "ar": "إعادة تفعيل النسخ الاحتياطي المجدول ومهام المزامنة."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "en": "Package",
+            "ar": "الحزمة"
+          },
+          "value": {
+            "en": "app.orbit.files",
+            "ar": "app.orbit.files"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "ar": "الإصدار"
+          },
+          "value": {
+            "en": "1.8.0 (11)",
+            "ar": "1.8.0 (11)"
+          }
+        },
+        {
+          "label": {
+            "en": "Min Android",
+            "ar": "أقل إصدار أندرويد"
+          },
+          "value": {
+            "en": "Android 8.0 (API 26)",
+            "ar": "أندرويد 8.0 (API 26)"
+          }
+        },
+        {
+          "label": {
+            "en": "Size",
+            "ar": "الحجم"
+          },
+          "value": {
+            "en": "13.8 MB",
+            "ar": "13.8 MB"
+          }
+        },
+        {
+          "label": {
+            "en": "Engine",
+            "ar": "المحرك"
+          },
+          "value": {
+            "en": "Kotlin 2.3 · Jetpack Compose · Material 3",
+            "ar": "Kotlin 2.3 · Jetpack Compose · Material 3"
+          }
+        },
+        {
+          "label": {
+            "en": "License",
+            "ar": "الرخصة"
+          },
+          "value": {
+            "en": "Apache-2.0",
+            "ar": "Apache-2.0"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "ar": "اللغات"
+          },
+          "value": {
+            "en": "14: English, Arabic, Spanish, French, German, Turkish, Russian, Chinese (Simplified), Hindi, Urdu, Indonesian, Portuguese (Brazil), Persian, Japanese; full RTL",
+            "ar": "14: الإنجليزية، العربية، الإسبانية، الفرنسية، الألمانية، التركية، الروسية، الصينية (المبسطة)، الهندية، الأردية، الإندونيسية، البرتغالية (البرازيل)، الفارسية، اليابانية؛ دعم كامل لـ RTL"
+          }
+        },
+        {
+          "label": {
+            "en": "Signer",
+            "ar": "الموقّع"
+          },
+          "value": {
+            "en": "Debug certificate (until CI signing is set up)",
+            "ar": "شهادة Debug (حتى يُفعَّل التوقيع في CI)"
+          }
+        }
+      ],
+      "color": "#34D399",
+      "signer": "debug",
+      "installAfter": [],
+      "website": "https://github.com/TweaksDev22/Orbit-Hub",
+      "latest": {
+        "versionCode": 11,
+        "versionName": "1.8.0",
+        "tag": "files-1.8.0",
+        "createdAt": "2026-12-21T09:45:00Z",
+        "minSdk": 26,
+        "notes": {
+          "en": "## Orbit Files 1.8.0\n\n- Dual pane\n- PDF toolbox with signatures\n- Duplicate finder\n- Google Drive & OneDrive browsing\n- Serious code editor (Markdown preview, encodings, drafts)",
+          "ar": "## Orbit Files 1.8.0\n\n- لوحتان\n- أدوات PDF مع التوقيع\n- باحث المكررات\n- تصفّح Google Drive وOneDrive\n- محرر أكواد متقدّم (معاينة Markdown، ترميزات، مسودات)"
+        },
+        "build": {
+          "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/files-1.8.0/Orbit-Files-1.8.0.apk",
+          "sha256": "6828594740ce0d386f6bd4adac422151da689da356739035e219576aed7c7dde",
+          "size": 13803433,
+          "fileName": "Orbit-Files-1.8.0.apk"
+        },
+        "variants": {}
+      },
+      "history": [
+        {
+          "versionName": "1.7.0",
+          "createdAt": "2026-12-21T08:51:51Z",
+          "notes": {
+            "en": "## Orbit Files 1.7.0\n\n- Image editor & converters\n- Video compression\n- Office document reader\n- Gallery by date\n- Tags, per-folder sort, templates\n- Network streaming\n- QR connect\n- Folder sync\n- Security scanner\n- In-app logo matches the launcher icon",
+            "ar": "## Orbit Files 1.7.0\n\n- محرر ومحوّل صور\n- ضغط الفيديو\n- قارئ مستندات المكتب\n- معرض بالتاريخ\n- وسوم وترتيب لكل مجلد وقوالب\n- بث من الشبكة\n- ربط بـQR\n- مزامنة المجلدات\n- فاحص أمني\n- الشعار الداخلي يطابق الأيقونة"
+          }
+        },
+        {
+          "versionName": "1.6.0",
+          "createdAt": "2026-12-21T08:16:21Z",
+          "notes": {
+            "en": "## Orbit Files 1.6.0\n\n- New Orbit icon\n- Mandatory sign-in\n- Real root\n- Share / open-with / documents provider\n- Recycle bin, history, vault, bulk rename, encryption, compare, checksums\n- FTP/SFTP/SMB/WebDAV\n- Wireless transfer\n- App lock\n- Widget\n- Scheduled backup\n- Statistics",
+            "ar": "## Orbit Files 1.6.0\n\n- أيقونة Orbit الجديدة\n- تسجيل دخول إلزامي\n- روت حقيقي\n- مشاركة / فتح باستخدام / مزوّد مستندات\n- سلة محذوفات وسجل وخزنة وإعادة تسمية جماعية وتشفير ومقارنة وبصمات تحقق\n- FTP/SFTP/SMB/WebDAV\n- نقل لاسلكي\n- قفل التطبيق\n- ويدجت\n- نسخ احتياطي مجدول\n- إحصائيات"
+          }
+        },
+        {
+          "versionName": "1.5.0",
+          "createdAt": "2026-12-21T07:31:37Z",
+          "notes": {
+            "en": "## Orbit Files 1.5.0\n\n- Apps manager\n- Cleaner that really deletes\n- Launcher icon fix",
+            "ar": "## Orbit Files 1.5.0\n\n- مدير التطبيقات\n- منظّف يحذف فعلاً\n- إصلاح أيقونة التطبيق"
+          }
+        },
+        {
+          "versionName": "1.4.0",
+          "createdAt": "2026-12-21T07:02:12Z",
+          "notes": {
+            "en": "## Orbit Files 1.4.0\n\n- APK / XAPK / APKS / APKM installer\n- Full archive control\n- Cleaner\n- Full phone backup\n- Themed icon\n- Every folder reachable",
+            "ar": "## Orbit Files 1.4.0\n\n- مثبّت APK / XAPK / APKS / APKM\n- تحكم كامل بالأرشيفات\n- منظّف\n- نسخ احتياطي كامل للهاتف\n- أيقونة بلون الثيم\n- كل مجلد قابل للوصول"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "package": "app.orbit.hub",
+      "order": 5,
+      "group": "hub",
+      "required": false,
+      "name": {
+        "en": "Orbit Hub",
+        "ar": "Orbit Hub"
+      },
+      "tagline": {
+        "en": "Every Orbit app, one place to install and update",
+        "ar": "كل تطبيقات Orbit في مكان واحد للتثبيت والتحديث"
+      },
+      "description": {
+        "en": "Orbit Hub is the installer for the Orbit family. It downloads Orbit Services, Orbit Companion, Orbit Manager and Orbit Files straight from this repository, verifies each APK's SHA-256 and signing certificate, installs them in the right order and tells you when an update is ready. It also carries the setup guide: install order, Orbit health, adding your account, patching an app and keeping notifications alive on Huawei, Xiaomi and Samsung. English and Arabic with full RTL.",
+        "ar": "Orbit Hub هو مثبّت عائلة Orbit. يحمّل خدمات Orbit ومرافق Orbit وOrbit Manager وملفات Orbit مباشرة من هذا المستودع، ويتحقق من بصمة SHA-256 وشهادة التوقيع لكل APK، ويثبّتها بالترتيب الصحيح، ويخبرك عند توفر تحديث. ويحمل أيضاً دليل الإعداد: ترتيب التثبيت، صحة Orbit، إضافة حسابك، تعديل تطبيق، وإبقاء الإشعارات شغّالة على هواوي وشاومي وسامسونج. بالإنجليزية والعربية مع دعم كامل لـ RTL."
+      },
+      "features": [
+        {
+          "icon": "📦",
+          "title": {
+            "en": "Install everything in order",
+            "ar": "ثبّت كل شيء بالترتيب"
+          },
+          "text": {
+            "en": "One tap installs Orbit Services, then Orbit Companion, then Orbit Manager, one after another.",
+            "ar": "ضغطة واحدة تثبّت خدمات Orbit ثم مرافق Orbit ثم Orbit Manager، واحداً تلو الآخر."
+          }
+        },
+        {
+          "icon": "✅",
+          "title": {
+            "en": "Verified downloads",
+            "ar": "تنزيلات موثّقة"
+          },
+          "text": {
+            "en": "Every APK is checked against its SHA-256 and the Orbit signing certificate before it is installed; a different signer is refused.",
+            "ar": "يُفحص كل APK مقابل بصمة SHA-256 وشهادة توقيع Orbit قبل التثبيت؛ ويُرفض أي توقيع مختلف."
+          }
+        },
+        {
+          "icon": "🔔",
+          "title": {
+            "en": "Update alerts",
+            "ar": "تنبيهات التحديث"
+          },
+          "text": {
+            "en": "Checks the catalog every 12 hours and notifies you once per new version.",
+            "ar": "يفحص الكتالوج كل 12 ساعة ويخبرك مرة واحدة لكل نسخة جديدة."
+          }
+        },
+        {
+          "icon": "📖",
+          "title": {
+            "en": "Setup guide",
+            "ar": "دليل الإعداد"
+          },
+          "text": {
+            "en": "Numbered steps for the install order, Orbit health, adding an account, patching an app and vendor notification settings.",
+            "ar": "خطوات مرقّمة لترتيب التثبيت وصحة Orbit وإضافة الحساب وتعديل تطبيق وإعدادات الإشعارات لكل شركة."
+          }
+        },
+        {
+          "icon": "📲",
+          "title": {
+            "en": "Huawei builds",
+            "ar": "نسخ هواوي"
+          },
+          "text": {
+            "en": "Detects Huawei and Honor phones and the DroiTong container and offers the matching builds automatically.",
+            "ar": "يكتشف هواتف هواوي وهونر وحاوية DroiTong ويقدّم النسخ المناسبة تلقائياً."
+          }
+        },
+        {
+          "icon": "🌐",
+          "title": {
+            "en": "English and Arabic",
+            "ar": "الإنجليزية والعربية"
+          },
+          "text": {
+            "en": "Choose System, English or Arabic at any time; the whole app is RTL-ready.",
+            "ar": "اختر النظام أو الإنجليزية أو العربية في أي وقت؛ التطبيق كله جاهز لـ RTL."
+          }
+        },
+        {
+          "icon": "🎨",
+          "title": {
+            "en": "Orbit look",
+            "ar": "مظهر Orbit"
+          },
+          "text": {
+            "en": "Starfield, animated Orbit logo, dark or light theme and six palettes.",
+            "ar": "حقل نجوم، شعار Orbit متحرك، سمة داكنة أو فاتحة، وست لوحات ألوان."
+          }
+        },
+        {
+          "icon": "📶",
+          "title": {
+            "en": "Wi-Fi only downloads",
+            "ar": "تنزيل عبر Wi-Fi فقط"
+          },
+          "text": {
+            "en": "Keep large APKs off mobile data, and keep working offline with the cached catalog.",
+            "ar": "أبقِ ملفات APK الكبيرة بعيداً عن بيانات الجوال، واستمر دون اتصال بالكتالوج المحفوظ."
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "name": {
+            "en": "Network",
+            "ar": "الشبكة"
+          },
+          "why": {
+            "en": "Downloads the catalog and the APKs from GitHub.",
+            "ar": "تنزيل الكتالوج وملفات APK من GitHub."
+          }
+        },
+        {
+          "name": {
+            "en": "Install unknown apps",
+            "ar": "تثبيت تطبيقات غير معروفة"
+          },
+          "why": {
+            "en": "Installs the Orbit apps you choose through the system installer.",
+            "ar": "تثبيت تطبيقات Orbit التي تختارها عبر مثبّت النظام."
+          }
+        },
+        {
+          "name": {
+            "en": "Notifications",
+            "ar": "الإشعارات"
+          },
+          "why": {
+            "en": "Tells you when an Orbit app has a new version.",
+            "ar": "إخبارك عند صدور نسخة جديدة من أي تطبيق Orbit."
+          }
+        },
+        {
+          "name": {
+            "en": "See Orbit apps",
+            "ar": "رؤية تطبيقات Orbit"
+          },
+          "why": {
+            "en": "Reads the installed version and signer of the four Orbit packages only.",
+            "ar": "قراءة الإصدار المثبّت والموقّع لحزم Orbit الأربع فقط."
+          }
+        }
+      ],
+      "specs": [
+        {
+          "label": {
+            "en": "Package",
+            "ar": "الحزمة"
+          },
+          "value": {
+            "en": "app.orbit.hub",
+            "ar": "app.orbit.hub"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "ar": "الإصدار"
+          },
+          "value": {
+            "en": "1.0.0 (1)",
+            "ar": "1.0.0 (1)"
+          }
+        },
+        {
+          "label": {
+            "en": "Min Android",
+            "ar": "أقل إصدار أندرويد"
+          },
+          "value": {
+            "en": "Android 7.0 (API 24)",
+            "ar": "أندرويد 7.0 (API 24)"
+          }
+        },
+        {
+          "label": {
+            "en": "Size",
+            "ar": "الحجم"
+          },
+          "value": {
+            "en": "2.5 MB",
+            "ar": "2.5 MB"
+          }
+        },
+        {
+          "label": {
+            "en": "Engine",
+            "ar": "المحرك"
+          },
+          "value": {
+            "en": "Kotlin 2.3 · Jetpack Compose · Material 3",
+            "ar": "Kotlin 2.3 · Jetpack Compose · Material 3"
+          }
+        },
+        {
+          "label": {
+            "en": "License",
+            "ar": "الرخصة"
+          },
+          "value": {
+            "en": "Apache-2.0",
+            "ar": "Apache-2.0"
+          }
+        },
+        {
+          "label": {
+            "en": "Languages",
+            "ar": "اللغات"
+          },
+          "value": {
+            "en": "English, Arabic (full RTL)",
+            "ar": "الإنجليزية، العربية (دعم كامل لـ RTL)"
+          }
+        },
+        {
+          "label": {
+            "en": "Signer",
+            "ar": "الموقّع"
+          },
+          "value": {
+            "en": "Debug certificate (until CI signing is set up)",
+            "ar": "شهادة Debug (حتى يُفعَّل التوقيع في CI)"
+          }
+        }
+      ],
+      "color": "#A855F7",
+      "signer": "debug",
+      "installAfter": [],
+      "website": "https://github.com/TweaksDev22/Orbit-Hub",
+      "latest": {
+        "versionCode": 1,
+        "versionName": "1.0.0",
+        "tag": "hub-1.0.0",
+        "createdAt": "2026-12-21T11:10:00Z",
+        "minSdk": 24,
+        "notes": {
+          "en": "## Orbit Hub 1.0.0\n\n- First release: every Orbit app in one place — Orbit Services, Orbit Companion, Orbit Manager and Orbit Files.\n- Shows what is installed on your device, which version, and whether an update is waiting.\n- One-tap install and update: download with resume, SHA-256 and signing-certificate verification, then the system installer.\n- \"Install everything\" sets up the core apps in the right order (Services → Companion → Manager).\n- Huawei / HarmonyOS builds are picked automatically where they exist.\n- Full specifications for each app: features, permissions and why, what's new, version history, download counts.\n- Report a problem or suggest a feature for any app from inside the Hub.\n- Update notifications, English and Arabic, six colour palettes, Liquid Glass design.",
+          "ar": "## Orbit Hub 1.0.0\n\n- الإصدار الأول: كل تطبيقات Orbit في مكان واحد — Orbit Services وOrbit Companion وOrbit Manager وOrbit Files.\n- يعرض المثبّت على جهازك وإصداره، وهل يوجد تحديث بانتظارك.\n- تثبيت وتحديث بضغطة واحدة: تنزيل مع استئناف، تحقق من SHA‑256 وشهادة التوقيع، ثم مثبّت النظام.\n- «ثبّت الكل» يجهّز التطبيقات الأساسية بالترتيب الصحيح (Services ← Companion ← Manager).\n- يختار نسخ هواوي / HarmonyOS تلقائياً حيث وُجدت.\n- مواصفات كاملة لكل تطبيق: المميزات، الصلاحيات وأسبابها، الجديد، سجل الإصدارات، عدد التنزيلات.\n- بلّغ عن مشكلة أو اقترح ميزة لأي تطبيق من داخل Hub.\n- إشعارات التحديث، عربي وإنجليزي، ستة ألوان، تصميم Liquid Glass."
+        },
+        "build": {
+          "url": "https://github.com/TweaksDev22/Orbit-Hub/releases/download/hub-1.0.0/Orbit-Hub-1.0.0.apk",
+          "sha256": "911237d9f4e965bc4f1df12e11991958eb207ef73f117972e4a3118b6f64308d",
+          "size": 2532339,
+          "fileName": "Orbit-Hub-1.0.0.apk"
+        },
+        "variants": {}
+      },
+      "history": []
+    }
+  ]
+}

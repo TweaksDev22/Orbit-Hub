@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notifications -->
+    <string name="channel_updates">App updates</string>
+    <string name="channel_updates_description">Tells you when a newer version of an Orbit app is available.</string>
+    <string name="notification_update_title">%1$s update available</string>
+    <string name="notification_update_text">Version %1$s is ready to install from Orbit Hub.</string>
+
+    <!-- Catalog -->
+    <string name="error_catalog_offline">Could not reach the catalog. Check your connection and try again.</string>
+    <string name="error_catalog_invalid">The catalog could not be read. Please try again later.</string>
+    <string name="error_app_unknown">This app is not in the catalog.</string>
+
+    <!-- Install task failures (shown in the snackbar with Retry) -->
+    <string name="error_network">Download failed: network error.</string>
+    <string name="error_wifi_required">Waiting for Wi-Fi. Turn off “Download over Wi-Fi only” to use mobile data.</string>
+    <string name="error_checksum">The downloaded file is corrupted (SHA-256 mismatch). Please try again.</string>
+    <string name="error_apk_signer">The downloaded APK is not signed by Orbit. Installation was blocked for your safety.</string>
+    <string name="error_installed_signer">The installed app is signed by a different key. Uninstall it first, then install again.</string>
+    <string name="error_install_permission">Allow Orbit Hub to install apps, then try again.</string>
+    <string name="error_install_blocked">Installation was blocked by the device.</string>
+    <string name="error_install_conflict">Installation conflicts with an existing app. Uninstall the old version first.</string>
+    <string name="error_install_incompatible">This build is not compatible with your device.</string>
+    <string name="error_install_invalid">The APK is invalid or damaged.</string>
+    <string name="error_install_storage">Not enough storage to install.</string>
+    <string name="error_install_timeout">The installation timed out.</string>
+    <string name="error_install_failed">Installation failed.</string>
+    <string name="error_install_min_sdk">This build needs Android %1$d or newer.</string>
+    <string name="error_open_failed">The app could not be opened.</string>
+
+    <!-- Placeholder shown by the data layer until the UI is wired -->
+</resources>
