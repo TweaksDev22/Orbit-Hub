@@ -8,7 +8,10 @@ permissions:
 # channel, never here.
 #
 # Secrets: SIGNING_KEYSTORE_BASE64, SIGNING_KEYSTORE_PASSWORD (alias "orbit"), HUB_APP_KEY (shared
-# with the channel worker). Optional repository variable CHANNEL_URL overrides the worker URL.
+# with the channel worker), CHANNEL_WRITE_TOKEN (Contents: read/write on orbit-channel; lets a
+# published, Orbit-signed Hub also appear in the channel so installed Hubs update themselves).
+# Optional repository variable CHANNEL_URL overrides the worker URL.
+# What's new comes from RELEASE_NOTES.md (English, then "<!-- ar -->", then Arabic).
 on:
   workflow_dispatch:
     inputs:
@@ -97,3 +100,33 @@ jobs:
 
             **Orbit Hub ${{ steps.sign.outputs.version }}** — حمّل الملف أدناه (أندرويد 7.0 فأحدث)، ثم ثبّت باقي تطبيقات Orbit من داخل Hub.
           files: out/*
+
+      - name: "Check Orbit channel token"
+        id: chan
+        if: env.PUBLISH == 'true'
+        env:
+          TOKEN: ${{ secrets.CHANNEL_WRITE_TOKEN }}
+          SIGNER: ${{ steps.sign.outputs.signer }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::CHANNEL_WRITE_TOKEN is not set: this build is not published to the Orbit channel."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [ "$SIGNER" != "orbit" ]; then
+            echo "::warning::Not signed with the Orbit key: this build is not published to the Orbit channel."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Checkout Orbit channel"
+        if: steps.chan.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: TweaksDev22/orbit-channel
+          token: ${{ secrets.CHANNEL_WRITE_TOKEN }}
+          path: channel
+
+      - name: "Publish to Orbit channel"
+        if: steps.chan.outputs.enabled == 'true'
+        run: |
+          channel/tools/ci-publish.sh --app hub --apk "out/Orbit-Hub-${{ steps.sign.outputs.version }}.apk" --notes RELEASE_NOTES.md
