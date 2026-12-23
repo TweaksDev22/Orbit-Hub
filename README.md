@@ -6,7 +6,7 @@
 
 ### Every Orbit app. One place.
 
-**Orbit Hub is the single public home of the Orbit family.** Download, install and update **Orbit Services**, **Orbit Companion**, **Orbit Manager**, **Orbit Files** and **Orbit Stream** from one app, with signature‑verified downloads. The apps are available **only through Orbit Hub**; the Hub itself is the one public download.
+**Orbit Hub is the single public home of the Orbit family.** Download, install and update **Orbit Services**, **Orbit Companion**, **Orbit Manager**, **Orbit Files**, **Orbit Stream** and **APKOrbit** from one app, with signature‑verified downloads. The apps are available **only through Orbit Hub**; the Hub itself is the one public download.
 
 [**🇸🇦 العربية — اقرأ هذا الدليل بالعربية**](README.ar.md)
 
@@ -25,9 +25,9 @@
 
 [![Download Orbit Hub](https://img.shields.io/badge/Download-Orbit_Hub_1.0.2-5B5BFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
 
-Orbit Services, Orbit Companion, Orbit Manager, Orbit Files and Orbit Stream are installed **from inside Orbit Hub** — read their specifications below, then let the Hub download, verify and install them.
+Orbit Services, Orbit Companion, Orbit Manager, Orbit Files, Orbit Stream and APKOrbit are installed **from inside Orbit Hub** — read their specifications below, then let the Hub download, verify and install them.
 
-[The apps](#-the-apps) · [Orbit Services](#-orbit-services) · [Orbit Companion](#-orbit-companion) · [Orbit Manager](#-orbit-manager) · [Orbit Files](#-orbit-files) · [Orbit Stream](#-orbit-stream) · [Orbit Hub](#-orbit-hub-the-app) · [Install](#-install-guide) · [Verify](#-verify-your-download) · [Report](#-report-a-problem) · [Developers](#-for-developers) · [Privacy](#-privacy) · [FAQ](#-faq)
+[The apps](#-the-apps) · [Orbit Services](#-orbit-services) · [Orbit Companion](#-orbit-companion) · [Orbit Manager](#-orbit-manager) · [Orbit Files](#-orbit-files) · [Orbit Stream](#-orbit-stream) · [APKOrbit](#-apkorbit) · [Orbit Hub](#-orbit-hub-the-app) · [Install](#-install-guide) · [Verify](#-verify-your-download) · [Report](#-report-a-problem) · [Developers](#-for-developers) · [Privacy](#-privacy) · [FAQ](#-faq)
 
 </div>
 
@@ -48,6 +48,7 @@ Orbit gives patched apps the Google services they need — Google sign‑in, pus
 | **Orbit Manager** | `app.orbit.manager` | 2.7.3 | ≈ 65 MB | 8.0 (API 26) | Orbit Hub | Patches your apps so they work with Orbit |
 | **Orbit Files** | `app.orbit.files` | 1.8.1 | ≈ 13 MB | 8.0 (API 26) | Orbit Hub | A 3D, feature‑complete file manager |
 | **Orbit Stream** | `app.orbit.stream` | 0.6.1 | ≈ 83 MB | 7.0 (API 24), arm64 only | Orbit Hub | Media hub for the open addon protocol, with a libVLC player (experimental) |
+| **APKOrbit** | `com.apkorbit.store` | 0.22.1 | ≈ 6 MB | 8.0 (API 26) | Orbit Hub | A glassy store for Google Play apps, signed in through Orbit Services |
 | **Orbit Hub** | `app.orbit.hub` | 1.0.2 | see [latest release](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | 7.0 (API 24) | [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | Downloads, verifies, installs and updates all of the above |
 
 Services and Companion also ship a **Huawei build** for Huawei / Honor phones and the HarmonyOS 卓易通 Android container. The Hub picks it for you automatically. The Hub download counter comes from GitHub Releases; the owner also sees full traffic analytics in the repository's **Insights → Traffic**.
@@ -197,6 +198,32 @@ A phone‑first media hub that speaks the **open addon protocol**: add the addon
 
 ---
 
+## 🛒 APKOrbit
+
+A glassy, independent Android store for **Google Play apps**: browse, install, update and manage them without the official Play Store. The Google account comes from **Orbit Services** (microG); in‑app purchases go through **Orbit Companion** with Google's own payment sheet. Built first for EasyAbroad (卓易通) on HarmonyOS.
+
+| | |
+|---|---|
+| **Developer** | [TweaksDev22](https://github.com/TweaksDev22) |
+| **Package** | `com.apkorbit.store` |
+| **Latest** | 0.22.1 (versionCode 46) |
+| **Android** | 8.0 (API 26) and newer |
+| **Download** | Orbit Hub · ≈ 6 MB |
+| **Install after** | Orbit Services, Orbit Companion |
+| **Languages** | Arabic, English, French, Turkish, Spanish — full RTL |
+| **License** | GPLv3 |
+| **Signer** | APKOrbit key (the developer's own key, see [Verify](#-verify-your-download)) |
+
+- 👤 **Sign‑in through Orbit only:** pick a Google account that lives in Orbit Services, approve APKOrbit once; it never sees a password. Several accounts, switch and sign out.
+- 🧭 **Discover:** home and charts, "Because you installed…", New this week, follow developers, search with suggestions and voice, full app pages with screenshots, reviews, Data safety and betas; wishlist and shareable collections.
+- ⬇️ **Downloads that survive:** a queue with pause, resume and reorder, parallel segmented downloads, delta updates, and downloads that wait through lost connections and restarts.
+- 🛡️ **Checks before every update:** SHA‑256 integrity, same‑signature rule, a pause for new sensitive permissions, an optional tracker check and one‑tap rollback.
+- 📦 **Install and manage:** split APKs, XAPK / APKS / APKM from the device, backup and sharing, uninstall several apps at once, "My apps" with your Play library.
+- 🔄 **Background auto‑updates**, Wi‑Fi‑only mode, update count on the icon, a home‑screen widget and a Quick Settings tile.
+- 🎨 **Frosted glass, six themes, five languages**, layouts for tablets and foldables. APKOrbit is free and open source and charges nothing.
+
+---
+
 ## 🪐 Orbit Hub (the app)
 
 The app this repository builds. It fetches the Orbit catalogue from the private Orbit channel, compares it with what is installed on your phone and does the rest.
@@ -213,7 +240,7 @@ The app this repository builds. It fetches the Orbit catalogue from the private 
 | **Permissions** | Internet, network state, install packages, notifications |
 | **Signer** | Separate key today; moving to the Orbit key |
 
-- 🗂️ **Catalogue of every Orbit app** in three groups — Core (Services, Companion), Tools (Manager, Files, Stream) and the Hub itself — with description, features, permissions and specifications for each.
+- 🗂️ **Catalogue of every Orbit app** in three groups — Core (Services, Companion), Tools (Manager, Files, Stream, APKOrbit) and the Hub itself — with description, features, permissions and specifications for each.
 - 🔍 **Detects installed versions** and shows *Not installed*, *Update available* or *Up to date* per app.
 - ⬇️ **Downloads with progress and resume**, with Cancel and Retry.
 - 🔏 **SHA‑256 and signing‑certificate verification** of every APK before it is installed; if an installed app was signed by a different key, the Hub tells you to uninstall it first.
@@ -235,11 +262,11 @@ The app this repository builds. It fetches the Orbit catalogue from the private 
 2. Open the Hub, choose your language, then tap **Install everything** — it installs **Orbit Services → Orbit Companion → Orbit Manager** in order; confirm each system dialog.
 3. Open Orbit Services → **Orbit health** and tap any item that isn't green to fix it. Add your Google account from **Accounts**.
 4. Open Orbit Manager, pick an app and patch it.
-5. **Orbit Files** and **Orbit Stream** are independent — install them whenever you like from the Tools section.
+5. **Orbit Files** and **Orbit Stream** are independent — install them whenever you like from the Tools section. **APKOrbit** needs Orbit Services and Orbit Companion, so install it after them.
 
 ### Updates
 
-The order is always **Orbit Services → Orbit Companion → Orbit Manager**; Orbit Files, Orbit Stream and Orbit Hub do not depend on anything. New versions appear in the Hub as *Update available* (and as a notification if you keep automatic checks on); tap **Update** and the new version is installed over the old one without uninstalling.
+The order is always **Orbit Services → Orbit Companion → Orbit Manager**; Orbit Files, Orbit Stream and Orbit Hub do not depend on anything; APKOrbit depends on Services and Companion. New versions appear in the Hub as *Update available* (and as a notification if you keep automatic checks on); tap **Update** and the new version is installed over the old one without uninstalling.
 
 ### Huawei / HarmonyOS
 
@@ -268,6 +295,8 @@ The Hub verifies every download before it installs anything. Here is what it che
 
 If the fingerprint is different, the app is **not** from Orbit. Don't install it. You can read an installed app's certificate in Orbit Files → Apps, or in the Hub's Specifications for that app.
 
+> **APKOrbit** is signed with its developer's own key, whose fingerprint the Hub carries in its catalogue (`B9:70:EE:08:EF:2D:84:B3:91:55:DB:83:50:3A:D2:46:6A:C8:51:1D:F0:0A:B6:F7:43:32:49:F1:B2:F4:D7:F5`); the Hub verifies it the same way.
+>
 > **Orbit Files and Orbit Hub 1.x** are currently signed with a separate key and will move to the Orbit key. Android does not update an app across keys, so when that happens the Hub will ask you to uninstall and reinstall once.
 
 **2. File hash and signer, in the Hub.** Every app's **Specifications** screen in Orbit Hub lists the SHA‑256 of its build and the fingerprint of its signer; once an app is installed and its signer matches, the Hub marks it **Verified ✓**. The Hub refuses to install a download whose hash or certificate does not match the catalogue.
@@ -318,7 +347,7 @@ Nothing is collected. Orbit Hub has no accounts, no analytics and no trackers. I
 
 **The Hub says "signed by a different key: uninstall first". Why?** The app on your phone was signed with a different certificate than the one in the catalogue, and Android refuses to update across keys. Uninstall it, then install from the Hub.
 
-**Can I get the APKs without the Hub?** No. Orbit Services, Companion, Manager, Files and Stream are available only through Orbit Hub, which verifies every download before installing it. The Hub itself is the only public download, from [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest). An "Orbit" APK found anywhere else is not from Orbit.
+**Can I get the APKs without the Hub?** No. Orbit Services, Companion, Manager, Files, Stream and APKOrbit are available only through Orbit Hub, which verifies every download before installing it. The Hub itself is the only public download, from [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest). An "Orbit" APK found anywhere else is not from Orbit.
 
 **Does the Hub update itself?** Yes — it is listed in its own catalogue, so a new Hub shows up like any other update. **Settings → About → Check for Hub update** checks on demand.
 

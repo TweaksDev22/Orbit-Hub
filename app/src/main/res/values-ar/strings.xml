@@ -180,7 +180,7 @@
     <string name="about_version">الإصدار %1$s (%2$d)</string>
     <string name="about_check_update">التحقق من تحديث المركز</string>
     <string name="about_developer">المطوّر</string>
-    <string name="about_developer_body">Orbit Services وOrbit Companion وOrbit Manager وOrbit Files وOrbit Stream وهذا المركز من تطوير TweaksDev22.</string>
+    <string name="about_developer_body">Orbit Services وOrbit Companion وOrbit Manager وOrbit Files وOrbit Stream وAPKOrbit وهذا المركز من تطوير TweaksDev22.</string>
     <string name="about_github">حساب GitHub</string>
     <string name="about_repo">مستودع Orbit Hub</string>
     <string name="about_fingerprint">شهادة التوقيع</string>

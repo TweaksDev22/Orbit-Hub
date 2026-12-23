@@ -55,8 +55,8 @@ fun rememberSignaturePlayer(): SignaturePlayer {
  * The per-app flourish drawn over an icon: [progress] 0..1 plays the tap signature; when
  * [idle] is true a faint looping version plays instead (for the details header).
  * Each app has its own: signal rings (services), key and lock (companion), gears and a stitch
- * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a lap of
- * the four moons (hub), a ring pulse otherwise.
+ * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a parcel
+ * dropping into a store tray (apkorbit), a lap of the four moons (hub), a ring pulse otherwise.
  */
 @Composable
 fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifier = Modifier, idle: Boolean = false) {
@@ -74,6 +74,7 @@ fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifie
             "manager" -> gearsAndStitch(t, color, alpha)
             "files" -> orbitingDocs(t, color, alpha)
             "stream" -> playAndFrames(t, color, alpha)
+            "apkorbit" -> storeDrop(t, color, alpha)
             "hub" -> moonLap(t, color, alpha)
             else -> ringPulse(t, color, alpha)
         }
@@ -233,6 +234,41 @@ private fun DrawScope.playAndFrames(t: Float, color: Color, a: Float) {
         drawPath(tri, Color.White.copy(alpha = 0.95f * a * fade))
     }
     if (tuck > 0.6f) drawCircle(color.copy(alpha = (1f - tuck) * 0.6f * a), size.minDimension * 0.5f * tuck, center, style = Stroke(2f * density))
+}
+
+private fun DrawScope.storeDrop(t: Float, color: Color, a: Float) {
+    val fade = 1f - window(t, 0.85f, 1f)
+    val m = size.minDimension
+    // A store tray at the bottom-end corner, drawn in from the start.
+    val tc = Offset(center.x + m * 0.30f, center.y + m * 0.36f)
+    val tw = m * 0.14f
+    val th = m * 0.07f
+    val draw = ease(window(t, 0f, 0.3f))
+    val tray = Path().apply {
+        moveTo(tc.x - tw, tc.y - th)
+        lineTo(tc.x - tw + (tw * 0.25f) * draw, tc.y - th + th * 2 * draw)
+        if (draw >= 1f) { lineTo(tc.x + tw * 0.75f, tc.y + th); lineTo(tc.x + tw, tc.y - th) }
+    }
+    drawPath(tray, Color.White.copy(alpha = 0.95f * a * fade), style = Stroke(2.2f * density, cap = StrokeCap.Round))
+    if (draw >= 1f) drawLine(color.copy(alpha = 0.9f * a * fade), Offset(tc.x - tw * 1.15f, tc.y - th), Offset(tc.x + tw * 1.15f, tc.y - th), 2.2f * density, StrokeCap.Round)
+    // A parcel (download arrow in a box) falls from the top into the tray and bounces once.
+    val drop = window(t, 0.2f, 0.65f)
+    val y0 = center.y - m * 0.42f
+    val y1 = tc.y - th * 1.6f
+    val bounce = if (drop >= 1f) sin(window(t, 0.65f, 0.85f) * PI).toFloat() * m * 0.05f else 0f
+    val pc = Offset(tc.x, y0 + (y1 - y0) * ease(drop) - bounce)
+    val ps = m * 0.06f
+    val pa = (if (drop < 1f) 1f else 1f - window(t, 0.75f, 0.95f)) * a
+    if (drop > 0f && pa > 0f) {
+        drawRect(color.copy(alpha = pa), Offset(pc.x - ps, pc.y - ps), Size(ps * 2, ps * 2))
+        drawRect(Color.White.copy(alpha = 0.9f * pa), Offset(pc.x - ps, pc.y - ps), Size(ps * 2, ps * 2), style = Stroke(1.2f * density))
+        drawLine(Color.White.copy(alpha = pa), Offset(pc.x, pc.y - ps * 0.55f), Offset(pc.x, pc.y + ps * 0.5f), 1.8f * density, StrokeCap.Round)
+        drawLine(Color.White.copy(alpha = pa), Offset(pc.x - ps * 0.45f, pc.y + ps * 0.05f), Offset(pc.x, pc.y + ps * 0.5f), 1.8f * density, StrokeCap.Round)
+        drawLine(Color.White.copy(alpha = pa), Offset(pc.x + ps * 0.45f, pc.y + ps * 0.05f), Offset(pc.x, pc.y + ps * 0.5f), 1.8f * density, StrokeCap.Round)
+    }
+    // Sparkle on landing at the top-start corner, as the other signatures do.
+    val spark = window(t, 0.62f, 0.9f)
+    if (spark > 0f) drawSparkle(Offset(center.x - m * 0.34f, center.y - m * 0.34f), m * 0.06f * spark, Color.White.copy(alpha = (1f - spark) * a))
 }
 
 private fun DrawScope.moonLap(t: Float, color: Color, a: Float) {

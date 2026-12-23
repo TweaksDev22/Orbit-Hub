@@ -31,6 +31,7 @@ fun appIconRes(appId: String): Int? = when (appId) {
     "manager" -> R.drawable.ic_app_manager
     "files" -> R.drawable.ic_app_files
     "stream" -> R.drawable.ic_app_stream
+    "apkorbit" -> R.drawable.ic_app_apkorbit
     "hub" -> R.drawable.ic_app_hub
     else -> null
 }
@@ -42,6 +43,7 @@ private fun defaultTint(appId: String): Color = when (appId) {
     "manager" -> Color(0xFF2A2A9E)
     "files" -> Color(0xFF2E3A8F)
     "stream" -> Color(0xFF1E3A8A)
+    "apkorbit" -> Color(0xFF151D57)
     "hub" -> Color(0xFF312E81)
     else -> Color(0xFF2E3A8F)
 }
