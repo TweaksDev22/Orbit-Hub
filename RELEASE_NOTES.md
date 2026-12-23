@@ -1,15 +1,13 @@
-## Orbit Hub 1.0.1
+## Orbit Hub 1.0.2
 
-- Downloads now come through Orbit's private channel: the Hub talks to a signed gateway, so the app sources stay hidden and only the Hub is public.
-- Signed with the official Orbit key (same key as Orbit Services, Companion and Manager), so future updates install over this version.
-- Download counters are read from the channel.
-- Minor fixes and cleanup.
+- Orbit Stream joins the catalogue: a phone-first media hub for the open addon protocol with a libVLC player, listed under Tools with its own icon and signature animation.
+- The Hub now recognises an installed Orbit Stream and shows its version and update state.
+- The Orbit System animation spaces the Tools moons evenly, however many there are.
 
 <!-- ar -->
 
-## Orbit Hub 1.0.1
+## Orbit Hub 1.0.2
 
-- التنزيل صار عبر قناة Orbit الخاصة: يتواصل Hub مع بوابة موقّعة، فتبقى مصادر التطبيقات مخفية ولا يظهر للعامة إلا Hub.
-- موقّع بمفتاح Orbit الرسمي (نفس مفتاح Orbit Services وCompanion وManager)، فالتحديثات القادمة تُثبَّت فوق هذه النسخة مباشرة.
-- عدّادات التنزيل تُقرأ من القناة.
-- إصلاحات وتحسينات بسيطة.
+- انضمام Orbit Stream إلى الكتالوج: مركز وسائط مصمَّم للهاتف أولاً يعمل ببروتوكول الإضافات المفتوح مع مشغّل libVLC، ضمن قسم الأدوات بأيقونته وحركته الخاصة.
+- يتعرّف Hub الآن على Orbit Stream المثبّت ويعرض إصداره وحالة تحديثه.
+- حركة نظام Orbit توزّع أقمار قسم الأدوات بالتساوي مهما كان عددها.

@@ -13,6 +13,7 @@
         <package android:name="app.orbit.android.vending" />
         <package android:name="app.orbit.manager" />
         <package android:name="app.orbit.files" />
+        <package android:name="app.orbit.stream" />
         <!-- DroiTong (卓易通) Android container on Huawei: used by the Huawei-variant heuristic. -->
         <package android:name="com.huawei.droitong" />
         <package android:name="com.droi.tong" />

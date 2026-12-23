@@ -38,7 +38,7 @@ data class HubApp(
     val id: String,
     val packageName: String,
     val order: Int,
-    /** "core" (Services, Companion), "tools" (Manager, Files), "hub". */
+    /** "core" (Services, Companion), "tools" (Manager, Files, Stream), "hub". */
     val group: String,
     val required: Boolean,
     val name: Localized,

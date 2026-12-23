@@ -120,7 +120,8 @@ fun OrbitSystem(
         }
         val moons = buildList {
             innerApps.forEachIndexed { i, a -> add(Triple(a, place(rings[0], inner + i * 180f), 0)) }
-            outerApps.forEachIndexed { i, a -> add(Triple(a, place(rings[1], outer + 90f + i * 180f), 1)) }
+            val outerStep = 360f / maxOf(1, outerApps.size)
+            outerApps.forEachIndexed { i, a -> add(Triple(a, place(rings[1], outer + 90f + i * outerStep), 1)) }
         }
 
         Box(Modifier.size(orb), contentAlignment = Alignment.Center) {

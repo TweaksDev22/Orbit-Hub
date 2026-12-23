@@ -14,8 +14,8 @@ android {
         applicationId = "app.orbit.hub"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         vectorDrawables.useSupportLibrary = true
 
         // The channel worker that serves the catalogue and download links (see channel-worker/).

@@ -55,7 +55,8 @@ fun rememberSignaturePlayer(): SignaturePlayer {
  * The per-app flourish drawn over an icon: [progress] 0..1 plays the tap signature; when
  * [idle] is true a faint looping version plays instead (for the details header).
  * Each app has its own: signal rings (services), key and lock (companion), gears and a stitch
- * (manager), orbiting documents (files), a lap of the four moons (hub), a ring pulse otherwise.
+ * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a lap of
+ * the four moons (hub), a ring pulse otherwise.
  */
 @Composable
 fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifier = Modifier, idle: Boolean = false) {
@@ -72,6 +73,7 @@ fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifie
             "companion" -> keyAndLock(t, color, alpha)
             "manager" -> gearsAndStitch(t, color, alpha)
             "files" -> orbitingDocs(t, color, alpha)
+            "stream" -> playAndFrames(t, color, alpha)
             "hub" -> moonLap(t, color, alpha)
             else -> ringPulse(t, color, alpha)
         }
@@ -190,6 +192,45 @@ private fun DrawScope.orbitingDocs(t: Float, color: Color, a: Float) {
         drawPath(p, color.copy(alpha = alpha), style = Stroke(1.2f * density))
         drawLine(color.copy(alpha = 0.7f * alpha), Offset(c.x - s * 0.4f, c.y), Offset(c.x + s * 0.4f, c.y), 1.2f * density)
         drawLine(color.copy(alpha = 0.7f * alpha), Offset(c.x - s * 0.4f, c.y + s * 0.4f), Offset(c.x + s * 0.2f, c.y + s * 0.4f), 1.2f * density)
+    }
+    if (tuck > 0.6f) drawCircle(color.copy(alpha = (1f - tuck) * 0.6f * a), size.minDimension * 0.5f * tuck, center, style = Stroke(2f * density))
+}
+
+private fun DrawScope.playAndFrames(t: Float, color: Color, a: Float) {
+    val fade = 1f - window(t, 0.85f, 1f)
+    // Three small film frames take one lap around the icon and tuck in at the end.
+    val lap = ease(window(t, 0f, 0.85f))
+    val tuck = window(t, 0.65f, 1f)
+    val rx = size.minDimension * 0.47f * (1f - tuck)
+    val ry = size.minDimension * 0.30f * (1f - tuck)
+    val s = size.minDimension * 0.055f * (1f - tuck * 0.5f)
+    for (i in 0 until 3) {
+        val ang = (lap * 2 * PI + i * 2 * PI / 3 + PI / 6).toFloat()
+        val c = Offset(center.x + rx * cos(ang), center.y + ry * sin(ang))
+        val alpha = (1f - tuck) * a
+        drawRect(Color.White.copy(alpha = 0.95f * alpha), Offset(c.x - s, c.y - s * 0.75f), Size(s * 2, s * 1.5f))
+        drawRect(color.copy(alpha = alpha), Offset(c.x - s, c.y - s * 0.75f), Size(s * 2, s * 1.5f), style = Stroke(1.2f * density))
+        // Sprocket holes along the top and bottom edges.
+        for (k in 0 until 3) {
+            val x = c.x - s * 0.6f + k * s * 0.6f
+            drawCircle(color.copy(alpha = 0.8f * alpha), s * 0.12f, Offset(x, c.y - s * 0.5f))
+            drawCircle(color.copy(alpha = 0.8f * alpha), s * 0.12f, Offset(x, c.y + s * 0.5f))
+        }
+    }
+    // Play triangle at the bottom-end corner: grows in, pulses once, fades.
+    val grow = ease(window(t, 0.1f, 0.4f))
+    val pulse = 1f + 0.15f * sin(window(t, 0.4f, 0.8f) * PI).toFloat()
+    val pc = Offset(center.x + size.minDimension * 0.33f, center.y + size.minDimension * 0.33f)
+    val ps = size.minDimension * 0.085f * grow * pulse
+    if (ps > 0f) {
+        drawCircle(color.copy(alpha = 0.35f * a * fade), ps * 1.5f, pc)
+        val tri = Path().apply {
+            moveTo(pc.x - ps * 0.6f, pc.y - ps)
+            lineTo(pc.x + ps * 0.9f, pc.y)
+            lineTo(pc.x - ps * 0.6f, pc.y + ps)
+            close()
+        }
+        drawPath(tri, Color.White.copy(alpha = 0.95f * a * fade))
     }
     if (tuck > 0.6f) drawCircle(color.copy(alpha = (1f - tuck) * 0.6f * a), size.minDimension * 0.5f * tuck, center, style = Stroke(2f * density))
 }
