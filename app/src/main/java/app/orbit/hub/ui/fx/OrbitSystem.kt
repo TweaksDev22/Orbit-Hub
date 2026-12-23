@@ -62,7 +62,9 @@ private class RingSpec(val rx: Float, val ry: Float, val tiltDeg: Float, val par
  * inner tilted ring and the tools on an outer one, both turning slowly and leaning with the
  * device. A moon glows and pulses when an update is waiting, and is dimmed with a dashed halo
  * when the app is not installed. Tapping a moon plays the app's signature and reports its centre
- * (root coordinates) through [onApp]; tapping the planet spins it and calls [onPlanet].
+ * (root coordinates) through [onApp]; tapping the planet spins it and calls [onPlanet]. Moons and
+ * planet are D-pad focus stops (the glass focus ring), so the hero works from a remote too; the
+ * root switches the backdrop blur off on televisions, which keeps the orbits cheap to draw there.
  */
 @Composable
 fun OrbitSystem(
@@ -157,6 +159,7 @@ fun OrbitSystem(
             OrbitLogo(
                 Modifier.size(orb * 0.40f)
                     .offset { IntOffset((-tilt.x * parallaxPx * 0.4f).roundToInt(), (-tilt.y * parallaxPx * 0.4f).roundToInt()) }
+                    .focusGlowCircle(scale = 1.05f)
                     .clickable(remember { MutableInteractionSource() }, indication = null) {
                         scope.launch { spin.animateTo(spin.value + 360f, tween(900, easing = FastOutSlowInEasing)); spin.snapTo(0f) }
                         onPlanet()
@@ -214,6 +217,7 @@ private fun Moon(
                     }
                 }
                 .glassPress(interaction, 0.92f)
+                .focusGlowCircle(scale = 1.12f)
                 .liquidGlass(CircleShape, strength = 0.9f, shadow = !behind)
                 .clickable(interaction, indication = null, onClick = onTap),
             contentAlignment = Alignment.Center,

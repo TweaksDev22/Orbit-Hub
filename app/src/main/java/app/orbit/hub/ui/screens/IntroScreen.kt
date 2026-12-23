@@ -39,6 +39,7 @@ import app.orbit.hub.ui.fx.LocalAmbientMotion
 import app.orbit.hub.ui.fx.LocalTilt
 import app.orbit.hub.ui.fx.OrbitLogo
 import app.orbit.hub.ui.fx.drawSparkle
+import app.orbit.hub.ui.fx.focusGlow
 import app.orbit.hub.ui.fx.glassPress
 import app.orbit.hub.ui.fx.liquidGlass
 import app.orbit.hub.ui.theme.LocalPalette
@@ -123,6 +124,7 @@ fun LanguageCapsules(current: String?, onLanguage: (String?) -> Unit, modifier: 
             Box(
                 Modifier
                     .glassPress(interaction, 0.94f)
+                    .focusGlow(GlassCapsule, scale = 1.06f)
                     .liquidGlass(GlassCapsule, tint = if (selected) pal.accent.copy(alpha = 0.28f) else null, strength = 1.2f, shadow = selected)
                     .clickable(interaction, indication = null) { onLanguage(tag) }
                     .padding(horizontal = 18.dp, vertical = 10.dp),

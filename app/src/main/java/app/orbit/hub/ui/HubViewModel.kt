@@ -64,8 +64,10 @@ sealed class HubEvent {
 class HubViewModel(application: Application) : AndroidViewModel(application) {
     private val repo: HubRepository = HubApp.repository(application)
     private val downloader = Downloader(application, repo.client, repo.prefs)
+    /** Phone, tablet or TV: decides which catalogue apps [HubState.apps] offers. Read before [_state]. */
+    private val formFactor = HubRepository.formFactor(application)
 
-    private val _state = MutableStateFlow(HubState())
+    private val _state = MutableStateFlow(HubState(formFactor = formFactor))
     val state: StateFlow<HubState> = _state.asStateFlow()
 
     private val _events = MutableSharedFlow<HubEvent>(extraBufferCapacity = 16)
@@ -307,6 +309,8 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     fun setWifiOnly(value: Boolean) { viewModelScope.launch { repo.prefs.setWifiOnly(value) } }
     fun setNotifyUpdates(value: Boolean) { viewModelScope.launch { repo.prefs.setNotifyUpdates(value) } }
     fun setHuaweiVariant(value: Boolean?) { viewModelScope.launch { repo.prefs.setHuaweiVariant(value) } }
+    /** Testers: also list the apps made for other device types (a TV app on a phone, phone apps on a TV). */
+    fun setShowAllPlatforms(value: Boolean) { viewModelScope.launch { repo.prefs.setShowAllPlatforms(value) } }
 
     fun setAutoCheck(value: Boolean) {
         viewModelScope.launch {
@@ -322,5 +326,5 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     }
 }
 
-/** Convenience for screens: the catalog's apps of one group in display order. */
+/** Convenience for screens: the catalog's apps of one group in display order (unfiltered; prefer [HubState.apps]). */
 fun Catalog.group(group: String): List<CatalogApp> = apps.filter { it.group == group }.sortedBy { it.order }

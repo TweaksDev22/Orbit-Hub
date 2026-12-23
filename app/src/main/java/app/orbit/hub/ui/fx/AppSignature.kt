@@ -55,8 +55,9 @@ fun rememberSignaturePlayer(): SignaturePlayer {
  * The per-app flourish drawn over an icon: [progress] 0..1 plays the tap signature; when
  * [idle] is true a faint looping version plays instead (for the details header).
  * Each app has its own: signal rings (services), key and lock (companion), gears and a stitch
- * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a parcel
- * dropping into a store tray (apkorbit), a lap of the four moons (hub), a ring pulse otherwise.
+ * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a TV
+ * screen switching on with a play triangle (stream-tv), a parcel dropping into a store tray
+ * (apkorbit), a lap of the four moons (hub), a ring pulse otherwise.
  */
 @Composable
 fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifier = Modifier, idle: Boolean = false) {
@@ -74,6 +75,7 @@ fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifie
             "manager" -> gearsAndStitch(t, color, alpha)
             "files" -> orbitingDocs(t, color, alpha)
             "stream" -> playAndFrames(t, color, alpha)
+            "stream-tv" -> screenOn(t, color, alpha)
             "apkorbit" -> storeDrop(t, color, alpha)
             "hub" -> moonLap(t, color, alpha)
             else -> ringPulse(t, color, alpha)
@@ -234,6 +236,52 @@ private fun DrawScope.playAndFrames(t: Float, color: Color, a: Float) {
         drawPath(tri, Color.White.copy(alpha = 0.95f * a * fade))
     }
     if (tuck > 0.6f) drawCircle(color.copy(alpha = (1f - tuck) * 0.6f * a), size.minDimension * 0.5f * tuck, center, style = Stroke(2f * density))
+}
+
+private fun DrawScope.screenOn(t: Float, color: Color, a: Float) {
+    val fade = 1f - window(t, 0.85f, 1f)
+    val m = size.minDimension
+    // A television frame at the bottom-end corner draws its outline, then the screen lights up.
+    val fc = Offset(center.x + m * 0.30f, center.y + m * 0.32f)
+    val fw = m * 0.15f
+    val fh = m * 0.10f
+    val draw = ease(window(t, 0f, 0.35f))
+    val corner = androidx.compose.ui.geometry.CornerRadius(m * 0.02f)
+    if (draw > 0f) {
+        val w = fw * 2 * draw
+        drawRoundRect(Color.White.copy(alpha = 0.95f * a * fade), Offset(fc.x - fw, fc.y - fh), Size(w, fh * 2), corner, style = Stroke(2f * density))
+    }
+    if (draw >= 1f) {
+        // Stand and base.
+        drawLine(Color.White.copy(alpha = 0.9f * a * fade), Offset(fc.x, fc.y + fh), Offset(fc.x, fc.y + fh * 1.5f), 2f * density, StrokeCap.Round)
+        drawLine(Color.White.copy(alpha = 0.9f * a * fade), Offset(fc.x - fw * 0.5f, fc.y + fh * 1.55f), Offset(fc.x + fw * 0.5f, fc.y + fh * 1.55f), 2f * density, StrokeCap.Round)
+    }
+    // The screen switches on: a horizontal line of light that opens into the full picture.
+    val on = ease(window(t, 0.3f, 0.6f))
+    if (on > 0f) {
+        val h = fh * 1.8f * on
+        drawRect(color.copy(alpha = (0.35f + 0.4f * (1f - on)) * a * fade), Offset(fc.x - fw * 0.9f, fc.y - h / 2), Size(fw * 1.8f, h))
+    }
+    // Play triangle grows in the middle of the screen and pulses once.
+    val grow = ease(window(t, 0.55f, 0.75f))
+    val pulse = 1f + 0.15f * sin(window(t, 0.75f, 0.95f) * PI).toFloat()
+    val ps = fh * 0.55f * grow * pulse
+    if (ps > 0f) {
+        val tri = Path().apply {
+            moveTo(fc.x - ps * 0.6f, fc.y - ps)
+            lineTo(fc.x + ps * 0.9f, fc.y)
+            lineTo(fc.x - ps * 0.6f, fc.y + ps)
+            close()
+        }
+        drawPath(tri, Color.White.copy(alpha = 0.95f * a * fade))
+    }
+    // Signal rings from the top-start corner, as a remote would send.
+    for (i in 0 until 2) {
+        val w = window(t, 0.1f + i * 0.15f, 0.7f + i * 0.1f)
+        if (w <= 0f) continue
+        val c = Offset(center.x - m * 0.34f, center.y - m * 0.34f)
+        drawArc(color.copy(alpha = (1f - w) * 0.8f * a), 20f, 50f, false, Offset(c.x - m * 0.08f * (1 + w), c.y - m * 0.08f * (1 + w)), Size(m * 0.16f * (1 + w), m * 0.16f * (1 + w)), style = Stroke(1.6f * density, cap = StrokeCap.Round))
+    }
 }
 
 private fun DrawScope.storeDrop(t: Float, color: Color, a: Float) {

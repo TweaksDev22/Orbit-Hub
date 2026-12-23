@@ -2,7 +2,9 @@
  * Orbit channel worker.
  *
  * Routes (all GET):
- *   /hub.json            the catalogue, read from the private repository (cached 2 minutes)
+ *   /hub.json            the catalogue, read from the private repository (cached 2 minutes); apps
+ *                        flagged "pending" (no build yet) are dropped, and for Orbit Hub 1.0.0-1.0.2
+ *                        (which cannot filter by "platforms") apps not made for phones are dropped too
  *   /dl/<tag>/<file>     302 to a short-lived GitHub download URL for that release asset
  *   /stats               { "<app id>": downloads } summed over every .apk asset (cached 10 minutes)
  *   /health              "ok"
@@ -28,7 +30,7 @@ export default {
     if (!auth.ok) return text(auth.reason, 401);
 
     try {
-      if (path === "/hub.json") return await catalogue(env, ctx);
+      if (path === "/hub.json") return await catalogue(request, env, ctx);
       if (path === "/stats") return await stats(env, ctx);
       const dl = path.match(/^\/dl\/([^/]+)\/([^/]+)$/);
       if (dl) return await download(decodeURIComponent(dl[1]), decodeURIComponent(dl[2]), env, ctx);
@@ -94,9 +96,42 @@ async function cachedJson(env, ctx, key, pathname, seconds, accept) {
   return JSON.parse(body);
 }
 
-async function catalogue(env, ctx) {
+/** The Hub version from its user agent ("OrbitHub/1.0.3"), as [major, minor, patch]; null for other clients. */
+function hubVersion(request) {
+  const m = /OrbitHub\/(\d+)\.(\d+)\.(\d+)/.exec(request.headers.get("user-agent") || "");
+  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+}
+
+/** First Hub that reads "platforms" and "pending" itself; older ones get a pre-filtered catalogue. */
+const PLATFORM_AWARE_HUB = [1, 0, 3];
+
+function olderThan(version, than) {
+  for (let i = 0; i < 3; i++) {
+    if (version[i] !== than[i]) return version[i] < than[i];
+  }
+  return false;
+}
+
+/**
+ * The catalogue as this client should see it. Entries flagged "pending" have no build and are
+ * dropped for everyone. Hubs before 1.0.3 do not know "platforms" and run on phones and tablets
+ * only, so apps not offered on phones (Orbit Stream TV) are dropped for them; 1.0.3+ filters by
+ * its own form factor (and testers can switch the filter off), so it gets every entry.
+ */
+function catalogueFor(json, request) {
+  const version = hubVersion(request);
+  const legacy = version !== null && olderThan(version, PLATFORM_AWARE_HUB);
+  const apps = (json.apps || []).filter((app) => {
+    if (app.pending === true) return false;
+    if (legacy && Array.isArray(app.platforms) && !app.platforms.includes("phone")) return false;
+    return true;
+  });
+  return { ...json, apps };
+}
+
+async function catalogue(request, env, ctx) {
   const json = await cachedJson(env, ctx, "hub.json", `/repos/${env.CHANNEL_REPO}/contents/hub.json?ref=main`, 120, "application/vnd.github.raw+json");
-  return new Response(JSON.stringify(json), { headers: JSON_HEADERS });
+  return new Response(JSON.stringify(catalogueFor(json, request)), { headers: JSON_HEADERS });
 }
 
 async function releaseByTag(env, ctx, tag) {
@@ -128,7 +163,9 @@ async function stats(env, ctx) {
   for (let page = 1; page <= 5; page++) {
     const releases = await cachedJson(env, ctx, `releases/${page}`, `/repos/${env.CHANNEL_REPO}/releases?per_page=100&page=${page}`, 600);
     for (const r of releases) {
-      const id = String(r.tag_name || "").split("-")[0];
+      // Tags are "<app id>-<versionName>"; ids may themselves carry a hyphen ("stream-tv-0.1.0"),
+      // versions start with a digit ("services-0.3.18.252432-63").
+      const id = (/^([a-z]+(?:-[a-z]+)*)-\d/.exec(String(r.tag_name || "")) || [])[1];
       if (!id) continue;
       for (const a of r.assets || []) {
         if (!/\.apk$/i.test(a.name)) continue;

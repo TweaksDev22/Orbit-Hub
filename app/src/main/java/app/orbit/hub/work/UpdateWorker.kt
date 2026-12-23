@@ -20,6 +20,7 @@ import androidx.work.WorkerParameters
 import app.orbit.hub.HubApp
 import app.orbit.hub.MainActivity
 import app.orbit.hub.R
+import app.orbit.hub.data.HubRepository
 import app.orbit.hub.data.Prefs
 import app.orbit.hub.model.AppStatus
 import app.orbit.hub.model.HubState
@@ -46,10 +47,11 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (!prefs.notifyUpdates || !canNotify(applicationContext)) return Result.success()
 
         val installed = repo.installedApps(catalog)
-        val state = HubState(catalog = catalog, installed = installed)
+        // Only the apps offered on this device (its form factor, or everything for testers) are announced.
+        val state = HubState(catalog = catalog, installed = installed, prefs = prefs, formFactor = HubRepository.formFactor(applicationContext))
         val notified = repo.prefs.notified()
         val lang = prefs.language ?: Locale.getDefault().language
-        for (app in catalog.apps) {
+        for (app in state.apps) {
             if (state.status(app) != AppStatus.UPDATE) continue
             val key = Prefs.notifiedKey(app.id, app.latest.versionCode)
             if (key in notified) continue

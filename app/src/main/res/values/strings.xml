@@ -18,6 +18,7 @@
     <string name="action_dismiss">Dismiss</string>
     <string name="cd_more">More options</string>
     <string name="cd_back">Back</string>
+    <string name="cd_refresh">Refresh</string>
 
     <!-- Status -->
     <string name="status_not_installed">Not installed</string>
@@ -94,6 +95,10 @@
     <string name="spec_released">Released</string>
     <string name="spec_downloads">Downloads</string>
     <string name="spec_developer">Developer</string>
+    <string name="spec_devices">Devices</string>
+    <string name="platform_phone">Phones</string>
+    <string name="platform_tablet">Tablets</string>
+    <string name="platform_tv">Android TV</string>
     <string name="spec_signer">Signing certificate</string>
     <string name="spec_verified">Verified: the installed app carries this certificate</string>
     <string name="android_version">Android %1$s</string>
@@ -160,7 +165,7 @@
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_check_update">Check for Hub update</string>
     <string name="about_developer">Developer</string>
-    <string name="about_developer_body">Orbit Services, Orbit Companion, Orbit Manager, Orbit Files, Orbit Stream, APKOrbit and this Hub are made by TweaksDev22.</string>
+    <string name="about_developer_body">Orbit Services, Orbit Companion, Orbit Manager, Orbit Files, Orbit Stream, Orbit Stream TV, APKOrbit and this Hub are made by TweaksDev22.</string>
     <string name="about_github">GitHub profile</string>
     <string name="about_repo">Orbit Hub repository</string>
     <string name="about_fingerprint">Signing certificate</string>
@@ -169,6 +174,10 @@
     <string name="about_feedback">Feedback</string>
     <string name="about_report_hub">Report a problem with Orbit Hub</string>
     <string name="about_suggest">Suggest a feature</string>
+    <string name="about_tester">Tester options</string>
+    <string name="about_device_type">This device is treated as: %1$s. Each app is offered only on the devices it is made for.</string>
+    <string name="about_show_all_platforms">Show apps for other devices</string>
+    <string name="about_show_all_platforms_sub">Also lists apps made for phones, tablets or Android TV that this device is not. For testers; installs may fail.</string>
     <string name="about_licenses">Orbit Hub is open source under the Apache License 2.0. Orbit Services and Companion are built on microG GmsCore (Apache 2.0); Orbit Manager is built on ReVanced Manager with the Morphe patcher (GPLv3). Orbit is an independent project, not affiliated with or endorsed by Google.</string>
 
     <!-- Install permission -->

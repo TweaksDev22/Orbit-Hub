@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import app.orbit.hub.Hub
 import app.orbit.hub.R
 import app.orbit.hub.model.AppStatus
+import app.orbit.hub.model.FormFactor
 import app.orbit.hub.model.HubApp
 import app.orbit.hub.model.HubState
 import app.orbit.hub.model.TaskState
@@ -56,8 +58,11 @@ import app.orbit.hub.ui.copyText
 import app.orbit.hub.ui.formatDate
 import app.orbit.hub.ui.fx.FlyIn
 import app.orbit.hub.ui.fx.GlassSurface
+import app.orbit.hub.ui.fx.LocalFormFactor
 import app.orbit.hub.ui.fx.OrbitSystem
 import app.orbit.hub.ui.fx.SkeletonCard
+import app.orbit.hub.ui.fx.focusGlowCircle
+import app.orbit.hub.ui.fx.pageWidth
 import app.orbit.hub.ui.fx.rememberHubHaptics
 import app.orbit.hub.ui.fx.rememberLiquidPhase
 import app.orbit.hub.ui.shareText
@@ -67,10 +72,13 @@ import app.orbit.hub.ui.theme.LocalPalette
 /** Core apps in install order, used by the "Install everything" banner and the setup guide. */
 val CORE_ORDER = listOf("services", "companion", "manager")
 
-/** Ids the "Install everything" banner would install: core apps that are missing or outdated, in order. */
+/**
+ * Ids the "Install everything" banner would install: core apps that are missing or outdated, in
+ * order, and offered on this device (see [HubState.isOffered]).
+ */
 fun HubState.installEverythingIds(): List<String> {
     val catalog = catalog ?: return emptyList()
-    return CORE_ORDER.mapNotNull { id -> catalog.app(id) }.filter { status(it) != AppStatus.UP_TO_DATE }.map { it.id }
+    return CORE_ORDER.mapNotNull { id -> catalog.app(id) }.filter { isOffered(it) && status(it) != AppStatus.UP_TO_DATE }.map { it.id }
 }
 
 /** Builds the card callbacks for one app, wiring share/copy to the platform. */
@@ -95,7 +103,12 @@ fun rememberAppActions(app: HubApp, vm: HubViewModel, onDetails: (String, Offset
     )
 }
 
-/** The main screen: glass top bar, the Orbit System hero, the install banner and the app sections. */
+/**
+ * The main screen: glass top bar, the Orbit System hero, the install banner and the app sections.
+ * Only the apps offered on this device ([HubState.apps]) are listed: a TV-only app never shows on a
+ * phone and phone apps never show on a television. On a TV there is no pull-to-refresh, so the top
+ * bar gains a Refresh button, and the list is centred at a readable width.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -108,10 +121,15 @@ fun HomeScreen(
     val pull = rememberPullToRefreshState()
     val phase by rememberLiquidPhase()
     val catalog = state.catalog
+    val apps = state.apps
+    val tv = LocalFormFactor.current == FormFactor.TV
     Column(Modifier.fillMaxSize()) {
         HubTopBar(stringResource(R.string.app_name), onBack = null) {
-            IconButton(onClick = onSetup) { Icon(Icons.AutoMirrored.Outlined.MenuBook, contentDescription = stringResource(R.string.setup_title)) }
-            IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings_title)) }
+            if (tv) IconButton(onClick = { vm.refresh(force = true) }, enabled = !state.refreshing, modifier = Modifier.focusGlowCircle(deep = true)) {
+                Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.cd_refresh))
+            }
+            IconButton(onClick = onSetup, modifier = Modifier.focusGlowCircle(deep = true)) { Icon(Icons.AutoMirrored.Outlined.MenuBook, contentDescription = stringResource(R.string.setup_title)) }
+            IconButton(onClick = onSettings, modifier = Modifier.focusGlowCircle(deep = true)) { Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings_title)) }
         }
         PullToRefreshBox(
             isRefreshing = state.refreshing,
@@ -120,7 +138,7 @@ fun HomeScreen(
             indicator = {},
             modifier = Modifier.fillMaxSize(),
         ) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LazyColumn(Modifier.fillMaxSize().pageWidth(), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item("hero") {
                     Hero(state, pull.distanceFraction, onDetails) { vm.refresh(force = true) }
                 }
@@ -135,7 +153,7 @@ fun HomeScreen(
                     if (missing.isNotEmpty()) item("install-all") {
                         val busy = state.tasks.values.any { it !is TaskState.Failed && it !is TaskState.Done }
                         InstallAllBanner(
-                            apps = CORE_ORDER.mapNotNull { catalog.app(it) },
+                            apps = CORE_ORDER.mapNotNull { catalog.app(it) }.filter { state.isOffered(it) },
                             progressOf = { id ->
                                 when (val t = state.tasks[id]) {
                                     is TaskState.Downloading -> t.progress * 0.9f
@@ -149,9 +167,9 @@ fun HomeScreen(
                             modifier = Modifier.padding(horizontal = 16.dp),
                         )
                     }
-                    section(R.string.section_core, catalog.apps.filter { it.group == "core" }, state, vm, phase, onDetails)
-                    section(R.string.section_tools, catalog.apps.filter { it.group == "tools" }, state, vm, phase, onDetails)
-                    section(R.string.section_hub, catalog.apps.filter { it.group == "hub" }, state, vm, phase, onDetails)
+                    section(R.string.section_core, apps.filter { it.group == "core" }, state, vm, phase, onDetails)
+                    section(R.string.section_tools, apps.filter { it.group == "tools" }, state, vm, phase, onDetails)
+                    section(R.string.section_hub, apps.filter { it.group == "hub" }, state, vm, phase, onDetails)
                 }
                 item("footer") {
                     Text(
@@ -196,7 +214,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
 private fun Hero(state: HubState, pull: Float, onDetails: (String, Offset?) -> Unit, onRefresh: () -> Unit) {
     val pal = LocalPalette.current
     val catalog = state.catalog
-    val apps = catalog?.apps?.filter { it.group != "hub" }.orEmpty()
+    val apps = state.apps.filter { it.group != "hub" }
     val updates = apps.count { state.status(it) == AppStatus.UPDATE }
     val installedCount = apps.count { state.installed.containsKey(it.id) }
     val total = state.downloads.values.takeIf { it.isNotEmpty() }?.sum()

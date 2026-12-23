@@ -38,6 +38,7 @@ import app.orbit.hub.ui.components.HubTopBar
 import app.orbit.hub.ui.components.Markdownish
 import app.orbit.hub.ui.components.SectionTitle
 import app.orbit.hub.ui.fx.FlyIn
+import app.orbit.hub.ui.fx.pageWidth
 import app.orbit.hub.ui.fx.primaryGlassBrush
 import app.orbit.hub.ui.fx.onPrimaryGlass
 import app.orbit.hub.ui.text
@@ -62,7 +63,7 @@ fun SetupScreen(state: HubState, vm: HubViewModel, onBack: () -> Unit) {
     )
     Column(Modifier.fillMaxSize()) {
         HubTopBar(stringResource(R.string.setup_title), onBack)
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(Modifier.fillMaxSize().pageWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Text(stringResource(R.string.setup_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
             }
@@ -120,7 +121,7 @@ private fun StepAction(index: Int, appId: String?, state: HubState, vm: HubViewM
         }
         return
     }
-    val app = appId?.let { catalog.app(it) } ?: return
+    val app = appId?.let { catalog.app(it) }?.takeIf { state.isOffered(it) } ?: return
     Spacer(Modifier.height(10.dp))
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         AppIcon(app.id, app, size = 28.dp)

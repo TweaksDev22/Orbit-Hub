@@ -3,6 +3,7 @@ package app.orbit.hub.data
 import app.orbit.hub.model.Build
 import app.orbit.hub.model.Catalog
 import app.orbit.hub.model.Feature
+import app.orbit.hub.model.FormFactor
 import app.orbit.hub.model.HistoryEntry
 import app.orbit.hub.model.HubApp
 import app.orbit.hub.model.Localized
@@ -16,7 +17,10 @@ import org.json.JSONObject
  * Parses `hub.json` (schema 1) into a [Catalog] with `org.json`.
  *
  * Required: `apps[].id`, `package`, `latest.versionCode`, `latest.build.url` and `latest.build.sha256`;
- * a missing one throws [JSONException]. Everything else is optional and defaults to empty.
+ * a missing one throws [JSONException]. Everything else is optional and defaults to empty, and keys this
+ * version does not know are ignored, so a newer catalogue never breaks an older Hub: `platforms` (device
+ * types, default phone + tablet) and `pending` (no build yet, sha256 empty) were added for Hub 1.0.3 and
+ * are skipped by 1.0.x, which only sees the placeholder `latest`.
  * A localized value may be an object such as `{"en": "...", "ar": "..."}` or a plain string (taken as English).
  */
 object CatalogParser {
@@ -64,6 +68,9 @@ object CatalogParser {
         color = o.optString("color", "#5B5BFF"),
         signer = o.optString("signer", ""),
         installAfter = strings(o.optJSONArray("installAfter")),
+        platforms = o.optJSONArray("platforms")?.let { strings(it).map { p -> p.lowercase() }.toSet() }?.takeIf { it.isNotEmpty() }
+            ?: FormFactor.DEFAULT_PLATFORMS,
+        pending = o.optBoolean("pending", false),
         latest = parseRelease(o.getJSONObject("latest")),
         history = objects(o.optJSONArray("history")).map { h ->
             HistoryEntry(versionName = h.optString("versionName", ""), createdAt = h.optString("createdAt", ""), notes = localized(h.opt("notes")))

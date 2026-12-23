@@ -18,6 +18,7 @@
     <string name="action_dismiss">إخفاء</string>
     <string name="cd_more">خيارات إضافية</string>
     <string name="cd_back">رجوع</string>
+    <string name="cd_refresh">تحديث</string>
 
     <!-- Status -->
     <string name="status_not_installed">غير مثبّت</string>
@@ -180,7 +181,7 @@
     <string name="about_version">الإصدار %1$s (%2$d)</string>
     <string name="about_check_update">التحقق من تحديث المركز</string>
     <string name="about_developer">المطوّر</string>
-    <string name="about_developer_body">Orbit Services وOrbit Companion وOrbit Manager وOrbit Files وOrbit Stream وAPKOrbit وهذا المركز من تطوير TweaksDev22.</string>
+    <string name="about_developer_body">Orbit Services وOrbit Companion وOrbit Manager وOrbit Files وOrbit Stream وOrbit Stream TV وAPKOrbit وهذا المركز من تطوير TweaksDev22.</string>
     <string name="about_github">حساب GitHub</string>
     <string name="about_repo">مستودع Orbit Hub</string>
     <string name="about_fingerprint">شهادة التوقيع</string>
@@ -195,4 +196,14 @@
     <string name="install_permission_title">السماح بتثبيت التطبيقات</string>
     <string name="install_permission_body">يحتاج أندرويد إذنك قبل أن يتمكن %1$s من تثبيت التطبيقات. فعّل "السماح من هذا المصدر" في الشاشة التالية ثم عُد.</string>
     <string name="install_permission_allow">فتح الإعدادات</string>
+
+    <!-- Devices / Android TV -->
+    <string name="spec_devices">الأجهزة</string>
+    <string name="platform_phone">الهواتف</string>
+    <string name="platform_tablet">الأجهزة اللوحية</string>
+    <string name="platform_tv">Android TV</string>
+    <string name="about_tester">خيارات المختبِرين</string>
+    <string name="about_device_type">يُعامل هذا الجهاز على أنه: %1$s. يُعرض كل تطبيق على الأجهزة المصمَّم لها فقط.</string>
+    <string name="about_show_all_platforms">إظهار تطبيقات الأجهزة الأخرى</string>
+    <string name="about_show_all_platforms_sub">يعرض أيضاً التطبيقات المصنوعة للهواتف أو الأجهزة اللوحية أو Android TV وإن لم يكن هذا الجهاز منها. للمختبِرين؛ قد يفشل التثبيت.</string>
 </resources>

@@ -43,6 +43,7 @@ class Prefs(context: Context) {
     suspend fun setAutoCheck(value: Boolean) = store.edit { it[AUTO_CHECK] = value }
     suspend fun setNotifyUpdates(value: Boolean) = store.edit { it[NOTIFY_UPDATES] = value }
     suspend fun setIntroSeen(value: Boolean) = store.edit { it[INTRO_SEEN] = value }
+    suspend fun setShowAllPlatforms(value: Boolean) = store.edit { it[SHOW_ALL_PLATFORMS] = value }
 
     /** Null = detect automatically. */
     suspend fun setHuaweiVariant(value: Boolean?) = store.edit { p ->
@@ -72,6 +73,7 @@ class Prefs(context: Context) {
         notifyUpdates = this[NOTIFY_UPDATES] ?: true,
         huaweiVariant = this[HUAWEI_VARIANT],
         introSeen = this[INTRO_SEEN] ?: false,
+        showAllPlatforms = this[SHOW_ALL_PLATFORMS] ?: false,
     )
 
     companion object {
@@ -83,6 +85,7 @@ class Prefs(context: Context) {
         private val NOTIFY_UPDATES = booleanPreferencesKey("notify_updates")
         private val HUAWEI_VARIANT = booleanPreferencesKey("huawei_variant")
         private val INTRO_SEEN = booleanPreferencesKey("intro_seen")
+        private val SHOW_ALL_PLATFORMS = booleanPreferencesKey("show_all_platforms")
         private val LAST_CHECKED = longPreferencesKey("last_checked")
         private val NOTIFIED = stringSetPreferencesKey("notified")
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -65,7 +66,9 @@ import app.orbit.hub.model.HubApp
 import app.orbit.hub.model.InstalledInfo
 import app.orbit.hub.model.TaskState
 import app.orbit.hub.ui.fx.AppSignature
+import app.orbit.hub.ui.fx.GlassCardShape
 import app.orbit.hub.ui.fx.GlassSurface
+import app.orbit.hub.ui.fx.focusGlow
 import app.orbit.hub.ui.fx.LiquidMode
 import app.orbit.hub.ui.fx.SparkleBurst
 import app.orbit.hub.ui.fx.glassPress
@@ -102,7 +105,8 @@ fun TaskState?.liquid(): Pair<Float, LiquidMode> = when (this) {
 /**
  * One catalog app on the Home list. The glass squishes under the finger and the icon leans toward
  * the touch; an install fills the card with the app's colour as a rising liquid, success bursts
- * sparkles and morphs the button, failure drains the liquid in coral and shakes the card.
+ * sparkles and morphs the button, failure drains the liquid in coral and shakes the card. With a
+ * remote, the card and its buttons are focus stops with the glass focus ring; select opens details.
  */
 @Composable
 fun AppCard(
@@ -148,6 +152,7 @@ fun AppCard(
             }
             .graphicsLayer { translationX = shake.value * density }
             .glassPress(interaction)
+            .focusGlow(GlassCardShape)
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -231,7 +236,7 @@ fun PrimaryAction(app: HubApp, status: AppStatus, task: TaskState?, onInstall: (
 private fun OverflowMenu(installed: Boolean, actions: AppActions, center: Offset?) {
     var open by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { open = true }) {
+        IconButton(onClick = { open = true }, modifier = Modifier.focusGlow(CircleShape, scale = 1.08f, deep = true)) {
             Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.cd_more))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {

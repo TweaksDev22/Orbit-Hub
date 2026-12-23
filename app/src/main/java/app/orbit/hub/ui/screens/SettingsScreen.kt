@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
@@ -52,8 +53,11 @@ import app.orbit.hub.ui.components.GlassCard
 import app.orbit.hub.ui.components.HubTopBar
 import app.orbit.hub.ui.components.SectionTitle
 import app.orbit.hub.ui.fx.GlassCapsule
+import app.orbit.hub.ui.fx.focusGlow
+import app.orbit.hub.ui.fx.focusGlowCircle
 import app.orbit.hub.ui.fx.glassPress
 import app.orbit.hub.ui.fx.liquidGlass
+import app.orbit.hub.ui.fx.pageWidth
 import app.orbit.hub.ui.openUrl
 import app.orbit.hub.ui.theme.LocalPalette
 import app.orbit.hub.ui.theme.PaletteColors
@@ -68,7 +72,7 @@ fun SettingsScreen(state: HubState, vm: HubViewModel, onBack: () -> Unit, onAbou
     val context = LocalContext.current
     Column(Modifier.fillMaxSize()) {
         HubTopBar(stringResource(R.string.settings_title), onBack)
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().pageWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SectionTitle(stringResource(R.string.settings_appearance))
             GlassCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -131,6 +135,7 @@ fun <T> Choice(options: List<Pair<T, String>>, current: T, onSelect: (T) -> Unit
             val interaction = remember { MutableInteractionSource() }
             Box(
                 Modifier.glassPress(interaction, 0.94f)
+                    .focusGlow(GlassCapsule, scale = 1.06f)
                     .liquidGlass(GlassCapsule, tint = if (selected) pal.accent.copy(alpha = 0.28f) else null, strength = 1.2f, shadow = false)
                     .clickable(interaction, indication = null) { onSelect(value) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -150,7 +155,7 @@ private fun PaletteDots(current: Palette, onSelect: (Palette) -> Unit) {
             val c = PaletteColors.of(p)
             val selected = p == current
             Box(
-                Modifier.size(if (selected) 36.dp else 30.dp).clip(CircleShape)
+                Modifier.size(if (selected) 36.dp else 30.dp).focusGlowCircle(scale = 1.15f).clip(CircleShape)
                     .background(Brush.linearGradient(listOf(c.nebula, c.accent)))
                     .border(if (selected) 2.dp else 1.dp, if (selected) Color.White else Color.White.copy(alpha = 0.3f), CircleShape)
                     .clickable { onSelect(p) },
@@ -164,22 +169,29 @@ private fun PaletteDots(current: Palette, onSelect: (Palette) -> Unit) {
     }
 }
 
+/** A titled switch row. The whole row is the one focus stop and click target; the switch only displays the state. */
 @Composable
-private fun ToggleRow(title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+fun ToggleRow(title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().focusGlow(RoundedCornerShape(16.dp), scale = 1f).clickable { onChange(!checked) }.padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
-        Switch(checked = checked, onCheckedChange = onChange)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
 /** A tappable row with a leading icon and a trailing "open" chevron. */
 @Composable
 fun LinkRow(icon: ImageVector, title: String, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().focusGlow(RoundedCornerShape(16.dp), scale = 1f).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.width(14.dp))
         Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))

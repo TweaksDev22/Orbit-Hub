@@ -1,6 +1,8 @@
 package app.orbit.hub.data
 
+import android.app.UiModeManager
 import android.content.Context
+import android.content.res.Configuration
 import app.orbit.hub.Hub
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -8,6 +10,7 @@ import android.content.pm.Signature
 import android.os.Build
 import app.orbit.hub.BuildConfig
 import app.orbit.hub.model.Catalog
+import app.orbit.hub.model.FormFactor
 import app.orbit.hub.model.InstalledInfo
 import java.io.File
 import java.io.IOException
@@ -117,7 +120,8 @@ class HubRepository(context: Context) {
     private val downloadsFile = File(app.filesDir, "downloads.json")
 
     /**
-     * Total GitHub Release downloads per app id (the part of `tag_name` before the first "-"), summing
+     * Total GitHub Release downloads per app id (the part of `tag_name` before the version, as the worker
+     * splits it, so "stream-tv-0.1.0" counts under "stream-tv"), summing
      * `download_count` of every `.apk` asset. Cached for one hour in `downloads.json`; on any failure the
      * cached map (or an empty one) is returned, never an exception.
      */
@@ -199,6 +203,22 @@ class HubRepository(context: Context) {
 
         fun sha256Hex(bytes: ByteArray): String =
             MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+
+        /**
+         * The device type this Hub runs on, as the catalogue's `platforms` name them: television when
+         * the UI mode is [Configuration.UI_MODE_TYPE_TELEVISION] (or the device declares Leanback),
+         * tablet from a smallest width of 600 dp, phone otherwise.
+         */
+        fun formFactor(context: Context): FormFactor {
+            val uiMode = context.getSystemService(UiModeManager::class.java)?.currentModeType
+            val tv = uiMode == Configuration.UI_MODE_TYPE_TELEVISION ||
+                context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+            return when {
+                tv -> FormFactor.TV
+                context.resources.configuration.smallestScreenWidthDp >= 600 -> FormFactor.TABLET
+                else -> FormFactor.PHONE
+            }
+        }
 
         /**
          * True on Huawei/Honor hardware or inside the DroiTong (卓易通) Android container, where the

@@ -47,11 +47,15 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.orbit.hub.R
+import app.orbit.hub.model.FormFactor
 import app.orbit.hub.model.TaskState
 import app.orbit.hub.ui.fx.LocalAmbientMotion
+import app.orbit.hub.ui.fx.LocalFormFactor
 import app.orbit.hub.ui.fx.LocalHazeState
 import app.orbit.hub.ui.fx.LocalTilt
 import app.orbit.hub.ui.fx.Starfield
+import app.orbit.hub.ui.fx.TvOverscanHorizontal
+import app.orbit.hub.ui.fx.TvOverscanVertical
 import app.orbit.hub.ui.fx.liquidGlass
 import app.orbit.hub.ui.fx.rememberAmbientMotionEnabled
 import app.orbit.hub.ui.fx.rememberDeviceTilt
@@ -70,22 +74,33 @@ import dev.chrisbanes.haze.rememberHazeState
 /**
  * The whole UI: theme, starfield (the Haze blur source), navigation between the screens,
  * snackbars for failures and messages, the install-permission prompt and the haptic cues.
+ *
+ * On a television ([FormFactor.TV]) the same screens run in the 10-foot variant: larger type,
+ * the content inset by the overscan margin, no backdrop blur (TV boxes are slow at it; the glass
+ * keeps its tinted fill, borders and highlights) and no tilt, while the orbits keep turning.
  */
 @Composable
 fun HubRoot(vm: HubViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
-    OrbitTheme(state.prefs.themeMode, state.prefs.palette) {
+    val tv = state.formFactor == FormFactor.TV
+    OrbitTheme(state.prefs.themeMode, state.prefs.palette, tv = tv) {
         val dark = LocalDarkTheme.current
         val ambient = rememberAmbientMotionEnabled()
-        val tilt = rememberDeviceTilt(enabled = ambient)
+        val tilt = rememberDeviceTilt(enabled = ambient && !tv)
         val haze = rememberHazeState()
         SystemBars(dark)
-        CompositionLocalProvider(LocalTilt provides tilt, LocalAmbientMotion provides ambient, LocalHazeState provides haze) {
-            Starfield(tilt.value, dark, canvasModifier = Modifier.hazeSource(haze)) {
-                if (!state.prefs.introSeen) {
-                    IntroScreen(state.prefs, vm::setLanguage, vm::markIntroSeen)
-                } else {
-                    Screens(state, vm)
+        CompositionLocalProvider(
+            LocalTilt provides tilt, LocalAmbientMotion provides ambient,
+            LocalHazeState provides if (tv) null else haze, LocalFormFactor provides state.formFactor,
+        ) {
+            Starfield(tilt.value, dark, canvasModifier = if (tv) Modifier else Modifier.hazeSource(haze)) {
+                val inset = if (tv) Modifier.padding(horizontal = TvOverscanHorizontal, vertical = TvOverscanVertical) else Modifier
+                Box(Modifier.fillMaxSize().then(inset)) {
+                    if (!state.prefs.introSeen) {
+                        IntroScreen(state.prefs, vm::setLanguage, vm::markIntroSeen)
+                    } else {
+                        Screens(state, vm)
+                    }
                 }
             }
         }

@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import app.orbit.hub.ui.fx.GlassCapsule
 import app.orbit.hub.ui.fx.GlossOverlay
 import app.orbit.hub.ui.fx.LocalTilt
+import app.orbit.hub.ui.fx.focusGlow
 import app.orbit.hub.ui.fx.glassPress
 import app.orbit.hub.ui.fx.liquidGlass
 import app.orbit.hub.ui.fx.onPrimaryGlass
@@ -39,7 +40,8 @@ enum class GlassStyle { PRIMARY, TONAL, OUTLINED }
 
 /**
  * A capsule button in Liquid Glass. PRIMARY is accent-tinted glass with a glossy highlight that
- * follows the device tilt; TONAL is clear glass; OUTLINED is only the specular border.
+ * follows the device tilt; TONAL is clear glass; OUTLINED is only the specular border. D-pad or
+ * keyboard focus draws the accent ring of [focusGlow] around the capsule.
  */
 @Composable
 fun GlassButton(
@@ -62,6 +64,7 @@ fun GlassButton(
     }
     val base = modifier
         .glassPress(interaction, 0.96f)
+        .focusGlow(GlassCapsule, scale = 1.04f)
         .defaultMinSize(minHeight = if (compact) 36.dp else 44.dp)
     val filled = when (style) {
         GlassStyle.PRIMARY -> base.clip(GlassCapsule).background(primaryBrush)

@@ -70,9 +70,12 @@ import app.orbit.hub.ui.components.TaskProgress
 import app.orbit.hub.ui.components.compactCount
 import app.orbit.hub.ui.formatBytes
 import app.orbit.hub.ui.formatDate
+import app.orbit.hub.model.FormFactor
 import app.orbit.hub.ui.fx.AppSignature
 import app.orbit.hub.ui.fx.LocalAmbientMotion
+import app.orbit.hub.ui.fx.focusGlow
 import app.orbit.hub.ui.fx.liquidGlass
+import app.orbit.hub.ui.fx.pageWidth
 import app.orbit.hub.ui.fx.rememberSignaturePlayer
 import app.orbit.hub.ui.parseColor
 import app.orbit.hub.ui.text
@@ -109,7 +112,7 @@ fun DetailsScreen(appId: String, state: HubState, vm: HubViewModel, onBack: () -
         val verified = signerFp != null && installed?.signerSha256?.equals(signerFp, ignoreCase = true) == true
         val downloads = state.downloads[app.id]
 
-        LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(state = list, modifier = Modifier.fillMaxSize().pageWidth(), contentPadding = PaddingValues(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item("header") {
                 Column(Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - collapse * 0.6f; scaleX = 1f - collapse * 0.08f; scaleY = scaleX }, horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(8.dp))
@@ -162,6 +165,7 @@ fun DetailsScreen(appId: String, state: HubState, vm: HubViewModel, onBack: () -
                     if (installed != null) add(SpecRow(stringResource(R.string.spec_installed), stringResource(R.string.spec_version_value, installed.versionName, installed.versionCode)))
                     add(SpecRow(stringResource(R.string.spec_size), formatBytes(app.latest.build.size)))
                     add(SpecRow(stringResource(R.string.spec_min_android), androidName(app.latest.minSdk)))
+                    add(SpecRow(stringResource(R.string.spec_devices), platformNames(app.platforms)))
                     add(SpecRow(stringResource(R.string.spec_released), formatDate(app.latest.createdAt, locale)))
                     if (downloads != null) add(SpecRow(stringResource(R.string.spec_downloads), compactCount(downloads)))
                     add(SpecRow(stringResource(R.string.spec_developer), Hub.DEVELOPER))
@@ -193,6 +197,17 @@ fun DetailsScreen(appId: String, state: HubState, vm: HubViewModel, onBack: () -
     }
 }
 
+/** "Phones · Tablets · Android TV" for a catalogue `platforms` set, in catalogue order. */
+@Composable
+fun platformNames(platforms: Set<String>): String {
+    val names = listOf(
+        FormFactor.PHONE to stringResource(R.string.platform_phone),
+        FormFactor.TABLET to stringResource(R.string.platform_tablet),
+        FormFactor.TV to stringResource(R.string.platform_tv),
+    )
+    return names.filter { (f, _) -> f.key in platforms }.joinToString(" · ") { it.second }
+}
+
 /** The big icon floating inside a glass tile tinted with the app's colour, with its idle signature. */
 @Composable
 private fun FloatingIcon(app: HubApp) {
@@ -205,7 +220,7 @@ private fun FloatingIcon(app: HubApp) {
     val signature = rememberSignaturePlayer()
     val interaction = remember { MutableInteractionSource() }
     Box(
-        Modifier.size(132.dp).liquidGlass(RoundedCornerShape(36.dp), tint = accent.copy(alpha = 0.18f))
+        Modifier.size(132.dp).focusGlow(RoundedCornerShape(36.dp), scale = 1.04f).liquidGlass(RoundedCornerShape(36.dp), tint = accent.copy(alpha = 0.18f))
             .clickable(interaction, indication = null) { signature.play() },
         contentAlignment = Alignment.Center,
     ) {
@@ -221,7 +236,7 @@ private fun History(app: HubApp) {
     SectionTitle(stringResource(R.string.details_history)) {
         Icon(Icons.Outlined.ExpandMore, contentDescription = null, Modifier.graphicsLayer { rotationZ = if (open) 180f else 0f })
     }
-    GlassCard(Modifier.fillMaxWidth().clickable { open = !open }, contentPadding = PaddingValues(16.dp)) {
+    GlassCard(Modifier.fillMaxWidth().focusGlow().clickable { open = !open }, contentPadding = PaddingValues(16.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val shown = if (open) app.history else app.history.take(1)
             shown.forEach { h ->

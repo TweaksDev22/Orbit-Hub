@@ -12,7 +12,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import app.orbit.hub.model.Palette
 import app.orbit.hub.model.ThemeMode
@@ -161,6 +163,24 @@ val OrbitTypography = Typography().let { t ->
     )
 }
 
+/** Every style scaled by [factor]: the 10-foot typography for televisions, read from about three metres. */
+fun Typography.scaled(factor: Float): Typography {
+    fun TextStyle.s() = copy(
+        fontSize = if (fontSize.isSpecified) fontSize * factor else fontSize,
+        lineHeight = if (lineHeight.isSpecified) lineHeight * factor else lineHeight,
+    )
+    return copy(
+        displayLarge = displayLarge.s(), displayMedium = displayMedium.s(), displaySmall = displaySmall.s(),
+        headlineLarge = headlineLarge.s(), headlineMedium = headlineMedium.s(), headlineSmall = headlineSmall.s(),
+        titleLarge = titleLarge.s(), titleMedium = titleMedium.s(), titleSmall = titleSmall.s(),
+        bodyLarge = bodyLarge.s(), bodyMedium = bodyMedium.s(), bodySmall = bodySmall.s(),
+        labelLarge = labelLarge.s(), labelMedium = labelMedium.s(), labelSmall = labelSmall.s(),
+    )
+}
+
+/** Text ~18 % larger on a television, where the screen is read from the sofa. */
+val TvTypography = OrbitTypography.scaled(1.18f)
+
 /** Resolves a [ThemeMode] against the system setting. */
 @Composable
 fun isDarkTheme(mode: ThemeMode): Boolean = when (mode) {
@@ -175,13 +195,13 @@ fun isDarkTheme(mode: ThemeMode): Boolean = when (mode) {
  * [LocalDarkTheme] so screens can pick glass strengths without re-deriving it.
  */
 @Composable
-fun OrbitTheme(themeMode: ThemeMode, palette: Palette, content: @Composable () -> Unit) {
+fun OrbitTheme(themeMode: ThemeMode, palette: Palette, tv: Boolean = false, content: @Composable () -> Unit) {
     val dark = isDarkTheme(themeMode)
     val colors = remember(palette) { PaletteColors.of(palette) }
     val base = if (dark) darkColorScheme() else lightColorScheme()
     val scheme = base.orbitBrand(dark, colors).orbitGlass(dark)
     CompositionLocalProvider(LocalDarkTheme provides dark, LocalPalette provides colors) {
-        MaterialTheme(colorScheme = scheme, typography = OrbitTypography) {
+        MaterialTheme(colorScheme = scheme, typography = if (tv) TvTypography else OrbitTypography) {
             // Material does not set a content colour itself: the whole app sits on the starfield,
             // not on a Surface, so anything outside a card would otherwise fall back to black.
             CompositionLocalProvider(LocalContentColor provides scheme.onSurface, content = content)

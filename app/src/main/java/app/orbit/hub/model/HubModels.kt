@@ -34,6 +34,20 @@ data class Release(
 
 data class HistoryEntry(val versionName: String, val createdAt: String, val notes: Localized)
 
+/**
+ * The kind of device the Hub runs on, as the catalogue's `platforms` values name them. A TV is
+ * any device whose UI mode is television (Android TV / Google TV boxes and sets); a tablet is a
+ * handheld with a smallest width of 600 dp or more; everything else is a phone.
+ */
+enum class FormFactor(val key: String) {
+    PHONE("phone"), TABLET("tablet"), TV("tv");
+
+    companion object {
+        /** What an app without `platforms` is offered on: handhelds only, never televisions. */
+        val DEFAULT_PLATFORMS: Set<String> = setOf(PHONE.key, TABLET.key)
+    }
+}
+
 data class HubApp(
     val id: String,
     val packageName: String,
@@ -54,6 +68,17 @@ data class HubApp(
     val signer: String,
     /** Ids of apps that should be installed before this one. */
     val installAfter: List<String>,
+    /**
+     * Device types this app is offered on ("phone", "tablet", "tv"); see [FormFactor]. Absent in the
+     * catalogue means [FormFactor.DEFAULT_PLATFORMS]: a TV-only app such as Orbit Stream TV is
+     * `["tv"]` and never appears on a phone, phone apps never appear on a television.
+     */
+    val platforms: Set<String> = FormFactor.DEFAULT_PLATFORMS,
+    /**
+     * True while the app is in the catalogue before its first build exists (`latest` is then a
+     * placeholder with an empty sha256). Hidden everywhere; the channel worker drops it too.
+     */
+    val pending: Boolean = false,
     val latest: Release,
     val history: List<HistoryEntry>,
     /** Repository or web page for the app, if any. */
@@ -94,6 +119,8 @@ data class HubPrefs(
     /** Prefer Huawei variants when a release offers them. Null = detect automatically. */
     val huaweiVariant: Boolean? = null,
     val introSeen: Boolean = false,
+    /** Testers only (About, after tapping the version five times): list apps made for other device types. */
+    val showAllPlatforms: Boolean = false,
 )
 
 data class HubState(
@@ -111,11 +138,23 @@ data class HubState(
     val lastChecked: Long = 0L,
     /** app id -> total downloads across all its GitHub Releases; absent while unknown. */
     val downloads: Map<String, Long> = emptyMap(),
+    /** The device this Hub runs on; decides which catalogue apps are offered. */
+    val formFactor: FormFactor = FormFactor.PHONE,
 ) {
     fun status(app: HubApp): AppStatus {
         val inst = installed[app.id] ?: return AppStatus.NOT_INSTALLED
         return if (app.latest.versionCode > inst.versionCode) AppStatus.UPDATE else AppStatus.UP_TO_DATE
     }
+
+    /**
+     * True when [app] should be offered on this device: it has a build, and either its `platforms`
+     * include this [formFactor] or the tester switch [HubPrefs.showAllPlatforms] is on.
+     */
+    fun isOffered(app: HubApp): Boolean =
+        !app.pending && app.latest.build.sha256.isNotBlank() && (prefs.showAllPlatforms || formFactor.key in app.platforms)
+
+    /** The catalogue apps offered on this device, in catalogue order (empty without a catalogue). */
+    val apps: List<HubApp> get() = catalog?.apps?.filter(::isOffered).orEmpty()
 }
 
 enum class AppStatus { NOT_INSTALLED, UPDATE, UP_TO_DATE }
