@@ -7,9 +7,10 @@
  *                        (which cannot filter by "platforms") apps not made for phones are dropped too
  *   /dl/<tag>/<file>     302 to a short-lived GitHub download URL for that release asset
  *   /stats               { "<app id>": downloads } summed over every .apk asset (cached 10 minutes)
+ *   /link                the sign-in page for televisions, from the private repository (cached 5 minutes)
  *   /health              "ok"
  *
- * Every route except /health must be signed by Orbit Hub when APP_KEY is configured:
+ * Every route except /health and /link (opened in a browser) must be signed by Orbit Hub when APP_KEY is configured:
  *   X-Orbit-Ts:  unix seconds
  *   X-Orbit-Sig: hex(HMAC-SHA256(APP_KEY, "GET\n" + pathname + "\n" + ts))
  * The GitHub token never leaves this worker; clients only ever see pre-signed asset URLs that
@@ -25,6 +26,9 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     if (request.method !== "GET" && request.method !== "HEAD") return text("method not allowed", 405);
     if (path === "/health") return text("ok");
+    if (path === "/link") {
+      try { return await linkPage(env, ctx); } catch (e) { return text("unavailable", 502); }
+    }
 
     const auth = await verify(request, path, env);
     if (!auth.ok) return text(auth.reason, 401);
@@ -94,6 +98,21 @@ async function cachedJson(env, ctx, key, pathname, seconds, accept) {
   const body = await res.text();
   ctx.waitUntil(cache.put(cacheKey, new Response(body, { headers: { "content-type": "application/json", "cache-control": `public, max-age=${seconds}` } })));
   return JSON.parse(body);
+}
+
+/** A page anybody may open; its text is cached so visitors never turn into GitHub calls. */
+async function linkPage(env, ctx) {
+  const page = await cachedJson(env, ctx, "link", `/repos/${env.CHANNEL_REPO}/contents/pages/link.html?ref=main`, 300);
+  const html = new TextDecoder().decode(Uint8Array.from(atob(page.content.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  return new Response(html, {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "public, max-age=300",
+      "content-security-policy": "frame-ancestors 'none'",
+      "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+    },
+  });
 }
 
 /** The Hub version from its user agent ("OrbitHub/1.0.3"), as [major, minor, patch]; null for other clients. */
