@@ -33,7 +33,7 @@ fun appIconRes(appId: String): Int? = when (appId) {
     "stream" -> R.drawable.ic_app_stream
     "stream-tv" -> R.drawable.ic_app_stream_tv
     "apkorbit" -> R.drawable.ic_app_apkorbit
-    "hub" -> R.drawable.ic_app_hub
+    "hub", "hub-tv" -> R.drawable.ic_app_hub
     else -> null
 }
 
@@ -46,7 +46,7 @@ private fun defaultTint(appId: String): Color = when (appId) {
     "stream" -> Color(0xFF1E3A8A)
     "stream-tv" -> Color(0xFF0F2A6B)
     "apkorbit" -> Color(0xFF151D57)
-    "hub" -> Color(0xFF312E81)
+    "hub", "hub-tv" -> Color(0xFF312E81)
     else -> Color(0xFF2E3A8F)
 }
 

@@ -62,6 +62,7 @@ import app.orbit.hub.ui.fx.rememberDeviceTilt
 import app.orbit.hub.ui.fx.rememberHubHaptics
 import app.orbit.hub.ui.screens.AboutScreen
 import app.orbit.hub.ui.screens.DetailsScreen
+import app.orbit.hub.ui.screens.HandoffScreen
 import app.orbit.hub.ui.screens.HomeScreen
 import app.orbit.hub.ui.screens.IntroScreen
 import app.orbit.hub.ui.screens.SetupScreen
@@ -75,9 +76,8 @@ import dev.chrisbanes.haze.rememberHazeState
  * The whole UI: theme, starfield (the Haze blur source), navigation between the screens,
  * snackbars for failures and messages, the install-permission prompt and the haptic cues.
  *
- * On a television ([FormFactor.TV]) the same screens run in the 10-foot variant: larger type,
- * the content inset by the overscan margin, no backdrop blur (TV boxes are slow at it; the glass
- * keeps its tinted fill, borders and highlights) and no tilt, while the orbits keep turning.
+ * On a television ([FormFactor.TV]) there is one screen left, [HandoffScreen]: it installs Orbit Hub TV
+ * (src/tv), which carries the television apps. It is drawn larger, inset by the overscan margin, without blur or tilt.
  */
 @Composable
 fun HubRoot(vm: HubViewModel) {
@@ -96,7 +96,7 @@ fun HubRoot(vm: HubViewModel) {
             Starfield(tilt.value, dark, canvasModifier = if (tv) Modifier else Modifier.hazeSource(haze)) {
                 val inset = if (tv) Modifier.padding(horizontal = TvOverscanHorizontal, vertical = TvOverscanVertical) else Modifier
                 Box(Modifier.fillMaxSize().then(inset)) {
-                    if (!state.prefs.introSeen) {
+                    if (!state.prefs.introSeen && !state.handsOver) {
                         IntroScreen(state.prefs, vm::setLanguage, vm::markIntroSeen)
                     } else {
                         Screens(state, vm)
@@ -187,7 +187,7 @@ private fun Screens(state: app.orbit.hub.model.HubState, vm: HubViewModel) {
             label = "screens",
         ) { screen ->
             when (screen) {
-                Screen.Intro, Screen.Home -> HomeScreen(state, vm, ::openDetails, { nav.push(Screen.Setup) }, { nav.push(Screen.Settings) })
+                Screen.Intro, Screen.Home -> if (state.handsOver) HandoffScreen(state, vm) else HomeScreen(state, vm, ::openDetails, { nav.push(Screen.Setup) }, { nav.push(Screen.Settings) })
                 is Screen.Details -> DetailsScreen(screen.appId, state, vm) { nav.pop() }
                 Screen.Setup -> SetupScreen(state, vm) { nav.pop() }
                 Screen.Settings -> SettingsScreen(state, vm, { nav.pop() }) { nav.push(Screen.About) }

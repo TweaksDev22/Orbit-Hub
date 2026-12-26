@@ -12,6 +12,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import app.orbit.hub.BuildConfig
 import app.orbit.hub.HubApp
 import app.orbit.hub.R
 import app.orbit.hub.data.CatalogFormatException
@@ -67,7 +68,7 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     /** Phone, tablet or TV: decides which catalogue apps [HubState.apps] offers. Read before [_state]. */
     private val formFactor = HubRepository.formFactor(application)
 
-    private val _state = MutableStateFlow(HubState(formFactor = formFactor))
+    private val _state = MutableStateFlow(HubState(formFactor = formFactor, tvEdition = BuildConfig.TV))
     val state: StateFlow<HubState> = _state.asStateFlow()
 
     private val _events = MutableSharedFlow<HubEvent>(extraBufferCapacity = 16)
@@ -309,8 +310,6 @@ class HubViewModel(application: Application) : AndroidViewModel(application) {
     fun setWifiOnly(value: Boolean) { viewModelScope.launch { repo.prefs.setWifiOnly(value) } }
     fun setNotifyUpdates(value: Boolean) { viewModelScope.launch { repo.prefs.setNotifyUpdates(value) } }
     fun setHuaweiVariant(value: Boolean?) { viewModelScope.launch { repo.prefs.setHuaweiVariant(value) } }
-    /** Testers: also list the apps made for other device types (a TV app on a phone, phone apps on a TV). */
-    fun setShowAllPlatforms(value: Boolean) { viewModelScope.launch { repo.prefs.setShowAllPlatforms(value) } }
 
     fun setAutoCheck(value: Boolean) {
         viewModelScope.launch {

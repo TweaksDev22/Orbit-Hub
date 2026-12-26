@@ -11,17 +11,19 @@ import kotlinx.coroutines.runBlocking
 
 /**
  * Application entry: owns the process-wide [HubRepository], creates the "updates" notification channel,
- * restores the saved app language and schedules the periodic update check.
+ * restores the saved app language and schedules the periodic update check (phone edition).
  */
 class HubApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
         val repo = repository(this)
-        UpdateWorker.createChannel(this)
         // Tiny DataStore file; reading it synchronously here keeps the first Activity in the right locale.
         val prefs = runBlocking { repo.prefs.current() }
         applyLocale(prefs.language)
+        // Televisions do not show notifications of installed apps: Orbit Hub TV looks for updates when it opens.
+        if (BuildConfig.TV) return
+        UpdateWorker.createChannel(this)
         if (prefs.autoCheck) UpdateWorker.schedule(this) else UpdateWorker.cancel(this)
     }
 

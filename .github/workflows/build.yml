@@ -2,23 +2,28 @@ name: "Build Orbit Hub"
 permissions:
   contents: write
 
-# Builds the Hub app, signs it with the Orbit key when the SIGNING_* secrets exist (else it keeps
-# a debug signature) and, on a manual run, publishes it as the GitHub Release hub-<version>:
-# the only public download of this repository. The other Orbit apps are published to the private
+# Builds both editions (Orbit Hub for phones and tablets, Orbit Hub TV), signs them with the Orbit key when
+# the SIGNING_* secrets exist (else they keep a debug signature) and, on a manual run, publishes them as the
+# GitHub Releases hub-<version> and hub-tv-<version>: the only public downloads of this repository. The other Orbit apps are published to the private
 # channel, never here.
 #
 # Secrets: SIGNING_KEYSTORE_BASE64, SIGNING_KEYSTORE_PASSWORD (alias "orbit"), HUB_APP_KEY (shared
 # with the channel worker), CHANNEL_WRITE_TOKEN (Contents: read/write on orbit-channel; lets a
 # published, Orbit-signed Hub also appear in the channel so installed Hubs update themselves).
 # Optional repository variable CHANNEL_URL overrides the worker URL.
-# What's new comes from RELEASE_NOTES.md (English, then "<!-- ar -->", then Arabic).
+# What's new comes from RELEASE_NOTES.md and RELEASE_NOTES_TV.md (English, then "<!-- ar -->", then Arabic).
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: "Create / update the GitHub Release hub-<version>"
+        description: "Create / update the GitHub Release hub-<version> / hub-tv-<version>"
         type: boolean
         default: true
+      edition:
+        description: "Which edition to publish"
+        type: choice
+        options: [both, phone, tv]
+        default: both
   push:
     branches: [main]
     paths: ["app/**", "gradle/**", "*.gradle.kts", "gradle.properties", ".github/workflows/build.yml"]
@@ -26,9 +31,16 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && 1 || 2 }}
+      matrix:
+        include:
+          - { edition: phone, task: Phone, id: hub, file: Orbit-Hub, name: Orbit Hub, notes: RELEASE_NOTES.md }
+          - { edition: tv, task: Tv, id: hub-tv, file: Orbit-Hub-TV, name: Orbit Hub TV, notes: RELEASE_NOTES_TV.md }
     env:
       # Only a manual run publishes: a push to main just builds.
-      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && (inputs.edition == 'both' || inputs.edition == matrix.edition) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,7 +60,7 @@ jobs:
           [ -n "$APP_KEY" ] || echo "::warning::HUB_APP_KEY is not set: this build cannot talk to a worker that requires signatures."
           ARGS=(-PsignAsDebug "-PappKey=$APP_KEY")
           [ -n "$CHANNEL_URL" ] && ARGS+=("-PchannelUrl=$CHANNEL_URL")
-          ./gradlew :app:assembleRelease "${ARGS[@]}"
+          ./gradlew :app:test${{ matrix.task }}DebugUnitTest :app:assemble${{ matrix.task }}Release "${ARGS[@]}"
 
       - name: "Sign"
         id: sign
@@ -57,7 +69,7 @@ jobs:
           KEYSTORE_PASS: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          APK="$(find app/build/outputs/apk/release -name '*.apk' | head -1)"
+          APK="$(find app/build/outputs/apk/${{ matrix.edition }}/release -name '*.apk' | head -1)"
           BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
           BADGING="$("$BT/aapt2" dump badging "$APK")"
           VERSION="$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$BADGING" | head -1)"
@@ -66,23 +78,23 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             "$BT/zipalign" -f -p 4 "$APK" "$RUNNER_TEMP/aligned.apk"
             KEY_PASS="$KEYSTORE_PASS" "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KEYSTORE_PASS \
-              --ks-key-alias orbit --key-pass env:KEY_PASS --out "out/Orbit-Hub-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
+              --ks-key-alias orbit --key-pass env:KEY_PASS --out "out/${{ matrix.file }}-$VERSION.apk" "$RUNNER_TEMP/aligned.apk"
             rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/aligned.apk" out/*.idsig
             SIGNER=orbit
           else
             echo "::warning::No signing secrets: the APK keeps the debug signature of this runner."
-            cp "$APK" "out/Orbit-Hub-$VERSION.apk"
+            cp "$APK" "out/${{ matrix.file }}-$VERSION.apk"
             SIGNER=debug
           fi
           (cd out && sha256sum *.apk > "SHA256SUMS-$VERSION.txt")
-          "$BT/apksigner" verify --print-certs "out/Orbit-Hub-$VERSION.apk" | grep -m1 SHA-256
+          "$BT/apksigner" verify --print-certs "out/${{ matrix.file }}-$VERSION.apk" | grep -m1 SHA-256
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "signer=$SIGNER" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
-          name: orbit-hub
+          name: ${{ matrix.id }}
           path: out/
           retention-days: 1
 
@@ -90,15 +102,15 @@ jobs:
         if: env.PUBLISH == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: hub-${{ steps.sign.outputs.version }}
-          name: Orbit Hub ${{ steps.sign.outputs.version }}
-          make_latest: true
+          tag_name: ${{ matrix.id }}-${{ steps.sign.outputs.version }}
+          name: ${{ matrix.name }} ${{ steps.sign.outputs.version }}
+          make_latest: ${{ matrix.edition == 'phone' }}
           generate_release_notes: false
           body: |
-            **Orbit Hub ${{ steps.sign.outputs.version }}** — download `Orbit-Hub-${{ steps.sign.outputs.version }}.apk` below (Android 7.0+), then install every other Orbit app from inside the Hub.
+            **${{ matrix.name }} ${{ steps.sign.outputs.version }}** — download `${{ matrix.file }}-${{ steps.sign.outputs.version }}.apk` below (Android 7.0+), then install every other Orbit app from inside the Hub.
             Signed with the `${{ steps.sign.outputs.signer }}` key. SHA-256 in `SHA256SUMS-${{ steps.sign.outputs.version }}.txt`. Guide: [English](https://github.com/${{ github.repository }}#readme) · [العربية](https://github.com/${{ github.repository }}/blob/main/README.ar.md)
 
-            **Orbit Hub ${{ steps.sign.outputs.version }}** — حمّل الملف أدناه (أندرويد 7.0 فأحدث)، ثم ثبّت باقي تطبيقات Orbit من داخل Hub.
+            **${{ matrix.name }} ${{ steps.sign.outputs.version }}** — حمّل الملف أدناه (أندرويد 7.0 فأحدث)، ثم ثبّت باقي تطبيقات Orbit من داخل Hub.
           files: out/*
 
       - name: "Check Orbit channel token"
@@ -129,4 +141,4 @@ jobs:
       - name: "Publish to Orbit channel"
         if: steps.chan.outputs.enabled == 'true'
         run: |
-          channel/tools/ci-publish.sh --app hub --apk "out/Orbit-Hub-${{ steps.sign.outputs.version }}.apk" --notes RELEASE_NOTES.md
+          channel/tools/ci-publish.sh --app ${{ matrix.id }} --apk "out/${{ matrix.file }}-${{ steps.sign.outputs.version }}.apk" --notes ${{ matrix.notes }}

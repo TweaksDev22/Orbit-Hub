@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orbit Hub TV</string>
+    <string name="tv_section_apps">برامج التلفزيون</string>
+    <string name="tv_section_orbit">أساسيات Orbit</string>
+    <string name="tv_update_all">تحديث الكل (%1$d)</string>
+    <string name="tv_refreshing">جارٍ التحقق…</string>
+    <string name="tv_loading">جارٍ تحميل التطبيقات…</string>
+    <string name="tv_empty">لا توجد تطبيقات لهذا التلفزيون بعد.</string>
+    <string name="tv_check_updates">التحقق من التحديثات</string>
+    <string name="tv_permission_body">يطلب التلفزيون هذا الإذن مرة واحدة. في الشاشة التالية فعّل Orbit Hub TV، ثم اضغط رجوع: يكمل التثبيت تلقائيًا.</string>
+    <string name="tv_permission_on">مسموح: يستطيع Orbit Hub TV تثبيت التطبيقات.</string>
+    <string name="tv_old_hub">ما زال Orbit Hub القديم على هذا التلفزيون ولم تعد بحاجة إليه</string>
+</resources>

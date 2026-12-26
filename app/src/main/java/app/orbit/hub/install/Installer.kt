@@ -39,11 +39,13 @@ object Installer {
     /** Opens the system page where the user allows this app to install packages. */
     fun requestInstallPermission(activity: Activity) {
         if (Build.VERSION.SDK_INT < 26) return
-        val intent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${activity.packageName}".toUri())
-        try {
-            activity.startActivity(intent)
-        } catch (e: ActivityNotFoundException) {
-            activity.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+        // Some televisions lack the first page or the first two.
+        for (intent in listOf(
+            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${activity.packageName}".toUri()),
+            Intent(Settings.ACTION_SECURITY_SETTINGS),
+            Intent(Settings.ACTION_SETTINGS),
+        )) {
+            try { activity.startActivity(intent); return } catch (e: ActivityNotFoundException) { continue }
         }
     }
 
@@ -134,9 +136,10 @@ object Installer {
         }
     }
 
-    /** Launches [pkg]; false when it is not installed or has no launcher activity. */
+    /** Launches [pkg] (a TV-only app has just a Leanback entry); false when it is not installed or has none. */
     fun open(context: Context, pkg: String): Boolean {
-        val intent = context.packageManager.getLaunchIntentForPackage(pkg)?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return false
+        val pm = context.packageManager
+        val intent = (pm.getLaunchIntentForPackage(pkg) ?: pm.getLeanbackLaunchIntentForPackage(pkg))?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return false
         return try {
             context.startActivity(intent); true
         } catch (e: ActivityNotFoundException) {

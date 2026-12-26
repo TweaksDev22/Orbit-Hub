@@ -1,6 +1,7 @@
 package app.orbit.hub.work
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -47,7 +48,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (!prefs.notifyUpdates || !canNotify(applicationContext)) return Result.success()
 
         val installed = repo.installedApps(catalog)
-        // Only the apps offered on this device (its form factor, or everything for testers) are announced.
+        // Only the apps offered on this device are announced.
         val state = HubState(catalog = catalog, installed = installed, prefs = prefs, formFactor = HubRepository.formFactor(applicationContext))
         val notified = repo.prefs.notified()
         val lang = prefs.language ?: Locale.getDefault().language
@@ -96,6 +97,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             return NotificationManagerCompat.from(context).areNotificationsEnabled()
         }
 
+        // The phone edition declares the permission; Orbit Hub TV never schedules this worker.
+        @SuppressLint("MissingPermission", "NotificationPermission")
         private fun notify(context: Context, appId: String, appName: String, versionName: String) {
             if (!canNotify(context)) return
             val open = Intent(context, MainActivity::class.java)

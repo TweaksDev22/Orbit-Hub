@@ -119,8 +119,6 @@ data class HubPrefs(
     /** Prefer Huawei variants when a release offers them. Null = detect automatically. */
     val huaweiVariant: Boolean? = null,
     val introSeen: Boolean = false,
-    /** Testers only (About, after tapping the version five times): list apps made for other device types. */
-    val showAllPlatforms: Boolean = false,
 )
 
 data class HubState(
@@ -140,21 +138,31 @@ data class HubState(
     val downloads: Map<String, Long> = emptyMap(),
     /** The device this Hub runs on; decides which catalogue apps are offered. */
     val formFactor: FormFactor = FormFactor.PHONE,
+    /** True in Orbit Hub TV, the edition with the remote-only interface. */
+    val tvEdition: Boolean = false,
 ) {
+    /** The phone edition on a television: it only offers Orbit Hub TV, which carries everything else. */
+    val handsOver: Boolean get() = formFactor == FormFactor.TV && !tvEdition
+
     fun status(app: HubApp): AppStatus {
         val inst = installed[app.id] ?: return AppStatus.NOT_INSTALLED
         return if (app.latest.versionCode > inst.versionCode) AppStatus.UPDATE else AppStatus.UP_TO_DATE
     }
 
     /**
-     * True when [app] should be offered on this device: it has a build, and either its `platforms`
-     * include this [formFactor] or the tester switch [HubPrefs.showAllPlatforms] is on.
+     * True when [app] should be offered on this device: it has a build and its `platforms` include this
+     * [formFactor]. Television apps therefore only exist in Orbit Hub TV, and phone apps never do.
      */
     fun isOffered(app: HubApp): Boolean =
-        !app.pending && app.latest.build.sha256.isNotBlank() && (prefs.showAllPlatforms || formFactor.key in app.platforms)
+        !app.pending && app.latest.build.sha256.isNotBlank() && formFactor.key in app.platforms &&
+            (if (tvEdition) app.id != HUB_ID else !handsOver || app.id == HUB_TV_ID)
 
     /** The catalogue apps offered on this device, in catalogue order (empty without a catalogue). */
     val apps: List<HubApp> get() = catalog?.apps?.filter(::isOffered).orEmpty()
 }
+
+/** Catalogue ids of the Hub itself, one per edition. */
+const val HUB_ID = "hub"
+const val HUB_TV_ID = "hub-tv"
 
 enum class AppStatus { NOT_INSTALLED, UPDATE, UP_TO_DATE }

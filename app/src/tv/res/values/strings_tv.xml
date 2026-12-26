@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Orbit Hub TV</string>
+    <string name="tv_section_apps">TV apps</string>
+    <string name="tv_section_orbit">Orbit essentials</string>
+    <string name="tv_update_all">Update all (%1$d)</string>
+    <string name="tv_refreshing">Checking…</string>
+    <string name="tv_loading">Loading the apps…</string>
+    <string name="tv_empty">No apps for this television yet.</string>
+    <string name="tv_check_updates">Check for updates</string>
+    <string name="tv_permission_body">Your television asks for this once. On the next screen, turn on Orbit Hub TV, then press Back: the install continues by itself.</string>
+    <string name="tv_permission_on">Allowed: Orbit Hub TV can install apps.</string>
+    <string name="tv_old_hub">The older Orbit Hub is still on this television and no longer needed</string>
+</resources>

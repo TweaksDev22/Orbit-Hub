@@ -61,8 +61,6 @@ import app.orbit.hub.ui.theme.LocalPalette
 /** The developer's GitHub profile. */
 const val DEVELOPER_URL = "https://github.com/${Hub.DEVELOPER}"
 
-/** How many taps on the version line unlock the tester options. */
-private const val TESTER_TAPS = 5
 
 /**
  * Version, Hub update check, developer credit, fingerprint, links and the licence note. Tapping
@@ -77,8 +75,6 @@ fun AboutScreen(state: HubState, vm: HubViewModel, onBack: () -> Unit) {
     val hubStatus = hub?.let { state.status(it) }
     val task = state.tasks["hub"]
     val fingerprint = state.installed["hub"]?.signerSha256 ?: hub?.let { state.catalog?.signers?.get(it.signer) }
-    var taps by remember { mutableIntStateOf(0) }
-    val tester = state.prefs.showAllPlatforms || taps >= TESTER_TAPS
     Column(Modifier.fillMaxSize()) {
         HubTopBar(stringResource(R.string.about_title), onBack)
         Column(
@@ -91,7 +87,6 @@ fun AboutScreen(state: HubState, vm: HubViewModel, onBack: () -> Unit) {
             Text(
                 stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.clickable(remember { MutableInteractionSource() }, indication = null) { if (taps < TESTER_TAPS) taps++ },
             )
             Text(stringResource(R.string.by_developer, Hub.DEVELOPER), style = MaterialTheme.typography.labelLarge, color = pal.accent)
             Spacer(Modifier.height(4.dp))
@@ -130,23 +125,6 @@ fun AboutScreen(state: HubState, vm: HubViewModel, onBack: () -> Unit) {
                 Column {
                     LinkRow(Icons.Outlined.BugReport, stringResource(R.string.about_report_hub)) { vm.report("hub") }
                     LinkRow(Icons.Outlined.Lightbulb, stringResource(R.string.about_suggest)) { openUrl(context, FEATURE_REQUEST_URL) }
-                }
-            }
-
-            if (tester) {
-                SectionTitle(stringResource(R.string.about_tester))
-                GlassCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)) {
-                    Column {
-                        val device = stringResource(
-                            when (state.formFactor) {
-                                FormFactor.PHONE -> R.string.platform_phone
-                                FormFactor.TABLET -> R.string.platform_tablet
-                                FormFactor.TV -> R.string.platform_tv
-                            },
-                        )
-                        Text(stringResource(R.string.about_device_type, device), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 6.dp))
-                        ToggleRow(stringResource(R.string.about_show_all_platforms), stringResource(R.string.about_show_all_platforms_sub), state.prefs.showAllPlatforms, vm::setShowAllPlatforms)
-                    }
                 }
             }
 

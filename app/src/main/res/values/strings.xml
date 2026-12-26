@@ -174,10 +174,6 @@
     <string name="about_feedback">Feedback</string>
     <string name="about_report_hub">Report a problem with Orbit Hub</string>
     <string name="about_suggest">Suggest a feature</string>
-    <string name="about_tester">Tester options</string>
-    <string name="about_device_type">This device is treated as: %1$s. Each app is offered only on the devices it is made for.</string>
-    <string name="about_show_all_platforms">Show apps for other devices</string>
-    <string name="about_show_all_platforms_sub">Also lists apps made for phones, tablets or Android TV that this device is not. For testers; installs may fail.</string>
     <string name="about_licenses">Orbit Hub is open source under the Apache License 2.0. Orbit Services and Companion are built on microG GmsCore (Apache 2.0); Orbit Manager is built on ReVanced Manager with the Morphe patcher (GPLv3). Orbit is an independent project, not affiliated with or endorsed by Google.</string>
 
     <!-- Install permission -->

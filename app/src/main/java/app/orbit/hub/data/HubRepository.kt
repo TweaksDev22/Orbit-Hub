@@ -166,7 +166,8 @@ class HubRepository(context: Context) {
     }
 
     companion object {
-        const val USER_AGENT = "OrbitHub/${BuildConfig.VERSION_NAME}"
+        /** The worker reads the phone edition's version from it; the television edition names itself differently on purpose. */
+        val USER_AGENT = (if (BuildConfig.TV) "OrbitHubTV/" else "OrbitHub/") + BuildConfig.VERSION_NAME
         private const val FRESH_MS = 15 * 60 * 1000L
         private const val DOWNLOADS_FRESH_MS = 60 * 60 * 1000L
 
@@ -206,12 +207,12 @@ class HubRepository(context: Context) {
 
         /**
          * The device type this Hub runs on, as the catalogue's `platforms` name them: television when
-         * the UI mode is [Configuration.UI_MODE_TYPE_TELEVISION] (or the device declares Leanback),
+         * the UI mode is [Configuration.UI_MODE_TYPE_TELEVISION] (or the device declares Leanback, or this is Orbit Hub TV),
          * tablet from a smallest width of 600 dp, phone otherwise.
          */
         fun formFactor(context: Context): FormFactor {
             val uiMode = context.getSystemService(UiModeManager::class.java)?.currentModeType
-            val tv = uiMode == Configuration.UI_MODE_TYPE_TELEVISION ||
+            val tv = BuildConfig.TV || uiMode == Configuration.UI_MODE_TYPE_TELEVISION ||
                 context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
             return when {
                 tv -> FormFactor.TV

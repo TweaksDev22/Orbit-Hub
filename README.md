@@ -11,7 +11,7 @@
 [**🇸🇦 العربية — اقرأ هذا الدليل بالعربية**](README.ar.md)
 
 [![Build Orbit Hub](https://github.com/TweaksDev22/Orbit-Hub/actions/workflows/build.yml/badge.svg)](https://github.com/TweaksDev22/Orbit-Hub/actions/workflows/build.yml)
-![Hub version](https://img.shields.io/badge/Hub-1.0.3-5B5BFF)
+![Hub version](https://img.shields.io/badge/Hub-1.0.4-5B5BFF)
 ![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?logo=android&logoColor=white)
 ![Android TV](https://img.shields.io/badge/Android%20TV-Leanback-3DDC84?logo=androidtv&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.3-7F52FF?logo=kotlin&logoColor=white)
@@ -21,10 +21,10 @@
 
 [![Latest release](https://img.shields.io/github/v/release/TweaksDev22/Orbit-Hub?label=latest)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/TweaksDev22/Orbit-Hub/total?label=downloads&color=5B5BFF)](https://github.com/TweaksDev22/Orbit-Hub/releases)
-[![Orbit Hub downloads](https://img.shields.io/github/downloads/TweaksDev22/Orbit-Hub/hub-1.0.3/total?label=Orbit%20Hub%20downloads)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
+[![Orbit Hub downloads](https://img.shields.io/github/downloads/TweaksDev22/Orbit-Hub/hub-1.0.4/total?label=Orbit%20Hub%20downloads)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
 ![Visitors](https://komarev.com/ghpvc/?username=TweaksDev22-Orbit-Hub&label=visitors&color=22D3EE&style=flat)
 
-[![Download Orbit Hub](https://img.shields.io/badge/Download-Orbit_Hub_1.0.3-5B5BFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
+[![Download Orbit Hub](https://img.shields.io/badge/Download-Orbit_Hub_1.0.4-5B5BFF?style=for-the-badge&logo=android&logoColor=white)](https://github.com/TweaksDev22/Orbit-Hub/releases/latest)
 
 Orbit Services, Orbit Companion, Orbit Manager, Orbit Files, Orbit Stream, Orbit Stream TV and APKOrbit are installed **from inside Orbit Hub** — read their specifications below, then let the Hub download, verify and install them.
 
@@ -51,9 +51,10 @@ Orbit gives patched apps the Google services they need — Google sign‑in, pus
 | **Orbit Stream** | `app.orbit.stream` | 0.6.1 | ≈ 83 MB | 7.0 (API 24), arm64 only | 📱 📟 | Orbit Hub | Media hub for the open addon protocol, with a libVLC player (experimental) |
 | **Orbit Stream TV** | `app.orbit.stream.tv` | first build pending | — | 7.0 (API 24), arm64 only | 📺 | Orbit Hub (on Android TV) | Orbit Stream for Android TV / Google TV, built for the remote |
 | **APKOrbit** | `com.apkorbit.store` | 0.22.1 | ≈ 6 MB | 8.0 (API 26) | 📱 📟 | Orbit Hub | A glassy store for Google Play apps, signed in through Orbit Services |
-| **Orbit Hub** | `app.orbit.hub` | 1.0.3 | see [latest release](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | 7.0 (API 24) | 📱 📟 📺 | [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | Downloads, verifies, installs and updates all of the above |
+| **Orbit Hub** | `app.orbit.hub` | 1.0.4 | see [latest release](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | 7.0 (API 24) | 📱 📟 | [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) | Downloads, verifies, installs and updates all of the above |
+| **Orbit Hub TV** | `app.orbit.hub.tv` | 1.0.0 | see [its release](https://github.com/TweaksDev22/Orbit-Hub/releases/tag/hub-tv-1.0.0) | 7.0 (API 24) | 📺 | [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/tag/hub-tv-1.0.0) | The same for televisions, made for the remote |
 
-**Devices:** 📱 phones · 📟 tablets · 📺 Android TV / Google TV. Every app is listed in Orbit Hub, but **only on the devices it is made for**: a Hub on a phone never offers Orbit Stream TV, a Hub on a television offers Orbit Stream TV and not the phone apps (see [On Android TV](#-on-android-tv)).
+**Devices:** 📱 phones · 📟 tablets · 📺 Android TV / Google TV. Every app is offered **only on the devices it is made for**: the television apps are in **Orbit Hub TV**, everything for phones and tablets is in **Orbit Hub** (see [On Android TV](#-on-android-tv)).
 
 Services and Companion also ship a **Huawei build** for Huawei / Honor phones and the HarmonyOS 卓易通 Android container. The Hub picks it for you automatically. The Hub download counter comes from GitHub Releases; the owner also sees full traffic analytics in the repository's **Insights → Traffic**.
 
@@ -260,17 +261,17 @@ The app this repository builds. It fetches the Orbit catalogue from the private 
 |---|---|
 | **Developer** | [TweaksDev22](https://github.com/TweaksDev22) |
 | **Package** | `app.orbit.hub` |
-| **Latest** | 1.0.3 |
+| **Latest** | 1.0.4 |
 | **Download** | [GitHub Releases](https://github.com/TweaksDev22/Orbit-Hub/releases/latest) — the only public download of the family |
-| **Android** | 7.0 (API 24) and newer · targets Android 16 (API 36) · phones, tablets and Android TV / Google TV (Leanback launcher, remote only) |
+| **Android** | 7.0 (API 24) and newer · targets Android 16 (API 36) · phones and tablets (televisions: Orbit Hub TV, `app.orbit.hub.tv`) |
 | **Architecture** | Kotlin 2.3 · Jetpack Compose · Material 3 |
 | **Languages** | English, Arabic — full RTL, switchable in Settings |
 | **Permissions** | Internet, network state, install packages, notifications |
 | **Signer** | Separate key today; moving to the Orbit key |
 
 - 🗂️ **Catalogue of every Orbit app** in three groups — Core (Services, Companion), Tools (Manager, Files, Stream, Stream TV, APKOrbit) and the Hub itself — with description, features, permissions and specifications for each.
-- 📺 **The right apps for the device:** each catalogue entry names the devices it is for (phone, tablet, TV); a phone never sees Orbit Stream TV, a television never sees the phone‑only apps. Testers can switch this off in About (tap the version five times).
-- 🎮 **Android TV:** runs from the Leanback launcher with the remote only — D‑pad focus through the whole app with a glass focus ring, 10‑foot text sizes, overscan‑safe margins, a Refresh button instead of pull‑to‑refresh, and the orbit animation without backdrop blur so it stays light on TV boxes.
+- 📺 **The right apps for the device:** each catalogue entry names the devices it is for. Orbit Hub lists the phone and tablet apps, Orbit Hub TV the television apps.
+- 🎮 **Orbit Hub TV:** a separate app for Android TV / Google TV with its own interface for the remote: the app under the remote described large, solid white focus, *Update all*, and no blur or background animation so it stays quick on slow boxes.
 - 🔍 **Detects installed versions** and shows *Not installed*, *Update available* or *Up to date* per app.
 - ⬇️ **Downloads with progress and resume**, with Cancel and Retry.
 - 🔏 **SHA‑256 and signing‑certificate verification** of every APK before it is installed; if an installed app was signed by a different key, the Hub tells you to uninstall it first.
@@ -300,11 +301,11 @@ The order is always **Orbit Services → Orbit Companion → Orbit Manager**; Or
 
 ### 📺 On Android TV
 
-1. Sideload `Orbit-Hub-<version>.apk` onto the TV or box (a USB stick and a file manager, `adb install`, or any "send files to TV" app) and open **Orbit Hub** from the Leanback launcher — it carries a TV banner and needs no touchscreen.
-2. Allow **Install unknown apps** for Orbit Hub when the TV asks (Settings → Apps → Security & restrictions → Unknown sources on most Android TV builds).
-3. The Hub lists only the apps made for televisions: **Orbit Stream TV** under Tools, plus Orbit Services and Orbit Companion if you want Google sign‑in for patched apps on the TV. The phone apps (Orbit Manager, Orbit Files, Orbit Stream, APKOrbit) are not offered there.
-4. Move with the D‑pad — the focused card, button or moon lights up with the glass ring — and press the centre button to open details or install. The installer confirmation is the system dialog, as on a phone.
-5. Updates work the same way: the Hub checks every 12 hours and shows *Update available*; the **Refresh** button in the top bar checks now.
+1. Sideload `Orbit-Hub-TV-<version>.apk` from [its release](https://github.com/TweaksDev22/Orbit-Hub/releases/tag/hub-tv-1.0.0) onto the TV or box (a USB stick and a file manager, `adb install`, or any "send files to TV" app) and open **Orbit Hub TV**. If the older Orbit Hub is already on the television, it offers Orbit Hub TV itself; it can be uninstalled afterwards.
+2. Allow **Install unknown apps** for Orbit Hub TV when the TV asks (Settings → Apps → Security & restrictions → Unknown sources on most Android TV builds). The install continues by itself when you come back.
+3. It lists only the apps made for televisions, plus Orbit Services and Orbit Companion if you want Google sign‑in for patched apps on the TV.
+4. Move with the D‑pad and press the centre button to open an app's page, then **Install**. The confirmation is the system dialog, as on a phone.
+5. Orbit Hub TV looks for updates whenever it opens; **Update all** installs them one after another.
 
 ### Huawei / HarmonyOS
 

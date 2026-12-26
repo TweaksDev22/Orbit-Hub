@@ -57,7 +57,7 @@ fun rememberSignaturePlayer(): SignaturePlayer {
  * Each app has its own: signal rings (services), key and lock (companion), gears and a stitch
  * (manager), orbiting documents (files), a play triangle with orbiting film frames (stream), a TV
  * screen switching on with a play triangle (stream-tv), a parcel dropping into a store tray
- * (apkorbit), a lap of the four moons (hub), a ring pulse otherwise.
+ * (apkorbit), a lap of the four moons (hub, hub-tv), a ring pulse otherwise.
  */
 @Composable
 fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifier = Modifier, idle: Boolean = false) {
@@ -77,7 +77,7 @@ fun AppSignature(appId: String, progress: Float, color: Color, modifier: Modifie
             "stream" -> playAndFrames(t, color, alpha)
             "stream-tv" -> screenOn(t, color, alpha)
             "apkorbit" -> storeDrop(t, color, alpha)
-            "hub" -> moonLap(t, color, alpha)
+            "hub", "hub-tv" -> moonLap(t, color, alpha)
             else -> ringPulse(t, color, alpha)
         }
     }

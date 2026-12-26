@@ -14,8 +14,6 @@ android {
         applicationId = "app.orbit.hub"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.3"
         vectorDrawables.useSupportLibrary = true
 
         // The channel worker that serves the catalogue and download links (see channel-worker/).
@@ -24,6 +22,24 @@ android {
         val appKey = (project.findProperty("appKey") as String?) ?: ""
         buildConfigField("String", "CHANNEL_URL", "\"$channelUrl\"")
         buildConfigField("String", "APP_KEY", "\"$appKey\"")
+    }
+
+    // One engine (src/main), two interfaces: the phone edition and Orbit Hub TV (docs in README).
+    flavorDimensions += "edition"
+    productFlavors {
+        create("phone") {
+            dimension = "edition"
+            versionCode = 5
+            versionName = "1.0.4"
+            buildConfigField("boolean", "TV", "false")
+        }
+        create("tv") {
+            dimension = "edition"
+            applicationIdSuffix = ".tv"
+            versionCode = 1
+            versionName = "1.0.0"
+            buildConfigField("boolean", "TV", "true")
+        }
     }
 
     signingConfigs {
@@ -49,6 +65,12 @@ android {
         compose = true
         buildConfig = true
     }
+
+    lint {
+        error += "MissingTranslation"
+    }
+
+    testOptions { unitTests.isIncludeAndroidResources = true }
 
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin", "META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*")
@@ -81,4 +103,23 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
     debugImplementation(libs.compose.ui.tooling)
+
+    testImplementation(libs.junit)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.robolectric)
+    testImplementation(libs.compose.ui.test.junit4)
+}
+
+// Robolectric would download its Android runtime itself, outside Gradle's cache and proxy: Gradle fetches it instead.
+val robolectricRuntime: Configuration by configurations.creating { isTransitive = false }
+dependencies { robolectricRuntime(libs.robolectric.android) }
+val robolectricJars by tasks.registering(Sync::class) {
+    from(robolectricRuntime)
+    into(layout.buildDirectory.dir("robolectric"))
+}
+tasks.withType<Test>().configureEach {
+    dependsOn(robolectricJars)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric").get().asFile.path)
+    maxHeapSize = "2g"
 }
