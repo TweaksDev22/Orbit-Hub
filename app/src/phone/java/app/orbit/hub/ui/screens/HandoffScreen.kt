@@ -3,6 +3,7 @@ package app.orbit.hub.ui.screens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ fun HandoffScreen(state: HubState, vm: HubViewModel) {
     val app = state.apps.firstOrNull { it.id == HUB_TV_ID }
     val task = state.tasks[HUB_TV_ID]
     val button = remember { FocusRequester() }
+    val buttonSize = Modifier.size(280.dp, 48.dp) // the gloss of a glass button fills whatever it is given
     LaunchedEffect(app == null, task == null) {
         repeat(20) { withFrameNanos { }; if (runCatching { button.requestFocus() }.getOrDefault(false)) return@LaunchedEffect }
     }
@@ -43,10 +45,10 @@ fun HandoffScreen(state: HubState, vm: HubViewModel) {
             style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         when {
-            app == null -> GlassButton(stringResource(R.string.cd_refresh), { vm.refresh(force = true) }, Modifier.focusRequester(button))
+            app == null -> GlassButton(stringResource(R.string.cd_refresh), { vm.refresh(force = true) }, buttonSize.focusRequester(button))
             task != null -> TaskProgress(task, { vm.cancel(app.id) }, { vm.retry(app.id) }, { vm.dismissTask(app.id) }, Modifier.widthIn(max = 640.dp))
-            state.status(app) == AppStatus.NOT_INSTALLED -> GlassButton(stringResource(R.string.action_install), { vm.install(app.id) }, Modifier.focusRequester(button))
-            else -> GlassButton(stringResource(R.string.action_open), { vm.open(app.id) }, Modifier.focusRequester(button))
+            state.status(app) == AppStatus.NOT_INSTALLED -> GlassButton(stringResource(R.string.action_install), { vm.install(app.id) }, buttonSize.focusRequester(button))
+            else -> GlassButton(stringResource(R.string.action_open), { vm.open(app.id) }, buttonSize.focusRequester(button))
         }
     }
 }
