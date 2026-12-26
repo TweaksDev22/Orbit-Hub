@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -44,6 +43,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -113,8 +113,8 @@ fun TvHome(state: HubState, actions: TvActions, focusedApp: String?, onFocused: 
                 if (row.isEmpty()) continue
                 item(title) {
                     Column {
-                        Text(stringResource(title), Modifier.padding(start = TvOverscanHorizontal, top = 8.dp), style = MaterialTheme.typography.titleMedium)
-                        LazyRow(contentPadding = PaddingValues(horizontal = TvOverscanHorizontal, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+                        Text(stringResource(title), Modifier.padding(start = TvOverscanHorizontal, top = 6.dp), style = MaterialTheme.typography.titleMedium)
+                        LazyRow(contentPadding = PaddingValues(horizontal = TvOverscanHorizontal, vertical = 9.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                             items(row, key = { it.id }) { app ->
                                 Tile(
                                     app, state.status(app), state.tasks[app.id], if (app.id == landing) Modifier.focusRequester(start) else Modifier,
@@ -132,11 +132,11 @@ fun TvHome(state: HubState, actions: TvActions, focusedApp: String?, onFocused: 
 @Composable
 private fun Hero(app: HubApp, state: HubState, modifier: Modifier) {
     val status = state.status(app)
-    Row(modifier.fillMaxWidth().height(148.dp), horizontalArrangement = Arrangement.spacedBy(26.dp), verticalAlignment = Alignment.CenterVertically) {
-        AppIcon(app.id, app, size = 112.dp)
+    Row(modifier.fillMaxWidth().height(122.dp), horizontalArrangement = Arrangement.spacedBy(26.dp), verticalAlignment = Alignment.CenterVertically) {
+        AppIcon(app.id, app, size = 100.dp)
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(app.name.text(), style = MaterialTheme.typography.headlineMedium, maxLines = 1)
-            Text(app.tagline.text(), Modifier.widthIn(max = 640.dp), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(app.tagline.text(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 StatusPill(status)
                 Text(versionLine(app, state.installed[app.id], status) + "  ·  " + formatBytes(app.latest.build.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -154,6 +154,7 @@ fun StatusPill(status: AppStatus) = when (status) {
 }
 
 private val TileShape = RoundedCornerShape(18.dp)
+private val TileBase = Color(0xFF12183C)
 
 /** One app: its colour, icon, name and state. A white frame and a larger size mark the one under the remote. */
 @Composable
@@ -164,18 +165,18 @@ private fun Tile(app: HubApp, status: AppStatus, task: TaskState?, modifier: Mod
     val name = app.name.text()
     Column(
         modifier
-            .size(width = 212.dp, height = 116.dp)
+            .size(width = 212.dp, height = 98.dp)
             .onFocusChanged { if (it.isFocused && !focused) onFocused(); focused = it.isFocused }
             .graphicsLayer { scaleX = scale; scaleY = scale }
             .clip(TileShape)
-            .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.55f), Color(0xFF12183C))))
+            .background(Brush.linearGradient(listOf(tint.copy(alpha = 0.55f).compositeOver(TileBase), TileBase)))
             .border(if (focused) 3.dp else 1.dp, if (focused) Color.White else Color.White.copy(alpha = 0.14f), TileShape)
             .semantics { contentDescription = name }
             .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
-            .padding(14.dp),
+            .padding(horizontal = 14.dp, vertical = 11.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            AppIcon(app.id, app, size = 44.dp)
+            AppIcon(app.id, app, size = 40.dp)
             when (status) {
                 AppStatus.UPDATE -> Icon(Icons.Outlined.SystemUpdateAlt, contentDescription = stringResource(R.string.status_update), Modifier.size(24.dp), tint = OrbitColors.Amber)
                 AppStatus.UP_TO_DATE -> Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(R.string.status_up_to_date), Modifier.size(24.dp), tint = OrbitColors.Emerald)

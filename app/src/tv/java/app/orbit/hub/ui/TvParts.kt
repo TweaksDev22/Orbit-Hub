@@ -63,7 +63,7 @@ fun TvBackdrop(content: @Composable BoxScope.() -> Unit) {
             val sky = Brush.verticalGradient(listOf(pal.spaceTop, pal.spaceBottom))
             val nebula = Brush.radialGradient(listOf(pal.nebula.copy(alpha = 0.26f), Color.Transparent), Offset(size.width * 0.2f, 0f), size.width * 0.6f)
             val aurora = Brush.radialGradient(listOf(pal.accent.copy(alpha = 0.12f), Color.Transparent), Offset(size.width * 0.95f, size.height), size.width * 0.5f)
-            val stars = List(90) { Triple(Offset(rnd.nextFloat() * size.width, rnd.nextFloat() * size.height), (0.5f + rnd.nextFloat()) * density, 0.15f + rnd.nextFloat() * 0.5f) }
+            val stars = List(90) { Triple(Offset(rnd.nextFloat() * size.width, rnd.nextFloat() * size.height), (0.5f + rnd.nextFloat()) * density, 0.08f + rnd.nextFloat() * 0.28f) }
             onDrawBehind {
                 drawRect(sky); drawRect(nebula); drawRect(aurora)
                 for ((at, radius, alpha) in stars) drawCircle(Color.White, radius, at, alpha)

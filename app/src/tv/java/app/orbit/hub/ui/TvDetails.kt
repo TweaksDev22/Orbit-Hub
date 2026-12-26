@@ -119,7 +119,7 @@ private fun Reader(modifier: Modifier, onFocus: (Boolean) -> Unit, content: @Com
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(22.dp)
     Column(
-        modifier.fillMaxHeight().testTag("reader").clip(shape).background(Color.White.copy(alpha = if (focused) 0.12f else 0.07f))
+        modifier.fillMaxHeight().testTag("reader").clip(shape).background(if (focused) Color(0xFF242B58) else Color(0xFF191F45))
             .border(if (focused) 3.dp else 1.dp, if (focused) Color.White else Color.White.copy(alpha = 0.10f), shape)
             .onFocusChanged { focused = it.isFocused; onFocus(it.isFocused) }
             .onKeyEvent { e ->
